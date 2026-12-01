@@ -1875,6 +1875,10 @@ MonoBehaviour:
     m_Localized: "Sortiere neue Gegenst\xE4nde ein, um eine Belohnung zu erhalten"
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: "SPRACHE W\xC4HLEN"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

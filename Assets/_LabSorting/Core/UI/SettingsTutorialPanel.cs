@@ -23,6 +23,8 @@ namespace LabSorting.UI
         public LabSoundscape soundscape;
         public string preferencesPrefix="LabSorting.";
         public bool autoTutorial=true;
+        public bool promptForLanguage=true;
+        public bool StartupReady {get;private set;}
         public bool IsOpen {get;private set;}
         public bool ShowingTutorial {get;private set;}
         public int TutorialPage {get;private set;}
@@ -38,11 +40,29 @@ namespace LabSorting.UI
         };
         // Scenes with a GuidedTutorial use it on first launch; the cards stay available as "How to play".
         GuidedTutorial Guided=>GetComponent<GuidedTutorial>();
-        void Start()
+        System.Collections.IEnumerator Start()
         {
             GraphicsQualityPanel.Install(this);
             LabLanguagePanel.Install(this);
-            root.SetActive(false);LoadPreferences();if(!autoTutorial)return;
+            root.SetActive(false);LoadPreferences();
+            if(promptForLanguage)
+            {
+                // Own the input gate before loading finishes, so gameplay and the tour
+                // cannot begin while language selection is still being prepared.
+                bool wasBlocked=session.player.blocked&&!session.player.NetworkBlocked&&!session.player.TutorialBlocked;
+                var cursor=Cursor.lockState;bool visible=Cursor.visible;
+                session.player.SetBlocked(true);
+                while(!session.Initialized||!Services.LabLocalization.Ready||Services.LabLocalization.IsLoading||session.player.NetworkBlocked)yield return null;
+                if(!Services.LabLocalization.HasSavedChoice)
+                {
+                    Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+                    var languages=GetComponent<LabLanguagePanel>();languages.ShowStartup();
+                    while(languages.IsStartupFlow)yield return null;
+                }
+                session.player.SetBlocked(wasBlocked);Cursor.lockState=cursor;Cursor.visible=visible;
+            }
+            StartupReady=true;
+            if(!autoTutorial)yield break;
             var guided=Guided;
             if(guided){if(!guided.Completed)guided.Begin(false);}
             else if(!TutorialCompleted)OpenTutorial(false);
@@ -71,7 +91,7 @@ namespace LabSorting.UI
             session.CancelHold();session.player.SetBlocked(true);Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
             IsOpen=true;root.SetActive(true);root.transform.SetAsLastSibling();
         }
-        public void OpenSettings(){if((session.player.TutorialBlocked||session.player.PickTutorialLocked))return;var completion=GetComponent<LabCompletionPanel>();if(completion&&completion.IsOpen)return;Show();ShowingTutorial=false;title.text="SETTINGS";settingsContent.SetActive(true);tutorialContent.SetActive(false);RefreshSettings();}
+        public void OpenSettings(){if(!StartupReady||session.player.TutorialBlocked||session.player.PickTutorialLocked)return;var completion=GetComponent<LabCompletionPanel>();if(completion&&completion.IsOpen)return;Show();ShowingTutorial=false;title.text="SETTINGS";settingsContent.SetActive(true);tutorialContent.SetActive(false);RefreshSettings();}
         public void ReplayTutorial(){var guided=Guided;if(guided){Close();guided.Begin(true);}else OpenTutorial(true);}
         public void PlayAgain()
         {

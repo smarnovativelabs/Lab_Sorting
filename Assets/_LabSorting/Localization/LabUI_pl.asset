@@ -1878,6 +1878,10 @@ MonoBehaviour:
     m_Localized: "Uporz\u0105dkuj nowe przedmioty, aby zdoby\u0107 nagrod\u0119"
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: "WYBIERZ J\u0118ZYK"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

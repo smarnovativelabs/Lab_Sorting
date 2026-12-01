@@ -10486,6 +10486,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &61500923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13791,6 +13793,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &81923222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14317,6 +14321,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &84441029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17109,6 +17115,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &99890191
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18496,6 +18504,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &103498847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19785,6 +19795,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &111039565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20703,6 +20715,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &113940300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25729,6 +25743,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &137633750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27852,6 +27868,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &146325750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27986,6 +28004,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &147278250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31259,6 +31279,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &164409845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50200,6 +50222,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &265448076
 GameObject:
   m_ObjectHideFlags: 0
@@ -50583,6 +50607,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &266045625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51147,6 +51173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &268890729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52846,6 +52874,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &276764862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54800,6 +54830,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &287445823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56888,6 +56920,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &300389426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57315,6 +57349,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &301415967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58976,6 +59012,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &309649925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60088,6 +60126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &314197106
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65115,6 +65155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &340352938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67145,6 +67187,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &350629411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67754,6 +67798,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &354634033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74068,6 +74114,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &387360088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78626,6 +78674,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &406849587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -79088,6 +79138,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &409103921
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -79565,6 +79617,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &411367656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85213,6 +85267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &448534495
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85947,6 +86003,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &450947129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89373,6 +89431,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &472387728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89929,6 +89989,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!65 &475171948
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -91375,6 +91437,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &481449128
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92936,6 +93000,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &490494410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96634,6 +96700,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &505868341
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97008,6 +97076,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &507085459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100826,7 +100896,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 2.030303
+  m_PixelsPerUnitMultiplier: 3.3939395
 --- !u!222 &517942091
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -105147,6 +105217,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &538902549
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106248,6 +106320,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &543331302
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107126,6 +107200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &547167279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108849,6 +108925,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &554894466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -109631,6 +109709,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &557881967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -111222,6 +111302,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &567349400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116660,6 +116742,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &599148786
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -117353,6 +117437,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &603226934
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -119741,6 +119827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &613247508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -120522,6 +120610,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &615763934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121888,6 +121978,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &621935917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122246,6 +122338,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &623547052
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -126771,6 +126865,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &650051702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130323,6 +130419,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &669930011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131396,6 +131494,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &673914656
 GameObject:
   m_ObjectHideFlags: 0
@@ -133963,6 +134063,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &689649173
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -135022,6 +135124,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &694695989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -143534,6 +143638,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &742290941
 GameObject:
   m_ObjectHideFlags: 0
@@ -143794,6 +143900,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &743367646
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -148961,6 +149069,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &768164266
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -151209,6 +151319,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &781115354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156029,6 +156141,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &804413184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -158190,6 +158304,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &817407656
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -158471,6 +158587,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &818048712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166258,6 +166376,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &861066593
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -166912,6 +167032,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &865032951
 GameObject:
   m_ObjectHideFlags: 0
@@ -167295,6 +167417,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &865629860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167432,6 +167556,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &866636592
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -170354,6 +170480,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &885568729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173413,6 +173541,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &904952861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -175214,6 +175344,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &911993097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177139,6 +177271,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &920487623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182535,6 +182669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &953731123
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -183053,6 +183189,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &957365333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185162,6 +185300,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &970880912
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -185987,6 +186127,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &975895428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190406,6 +190548,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &999160877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -200813,6 +200957,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1049389573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -201480,6 +201626,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1052372824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203057,6 +203205,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1062010165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -207245,6 +207395,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1085460920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208571,6 +208723,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1092083808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209705,6 +209859,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1096491849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221844,6 +222000,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1136548145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223961,6 +224119,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1148987389
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -224377,6 +224537,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1150817783
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -227001,6 +227163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1161017142
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229186,6 +229350,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1171366006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230880,6 +231046,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1182989815
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -231600,6 +231768,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1185067884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -233473,6 +233643,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1194514736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -234713,6 +234885,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1201735694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -237169,6 +237343,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1214857350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237583,6 +237759,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1216087895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238179,6 +238357,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1218968918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -241032,6 +241212,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1233556614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242668,6 +242850,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1245835934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248374,6 +248558,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1278398094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -249338,6 +249524,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1282358436
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -253607,6 +253795,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1308812684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -254560,6 +254750,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1311999554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256538,6 +256730,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1319570435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -259911,6 +260105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1334535036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -268037,6 +268233,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1346954645
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -271661,6 +271859,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1371446536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -277393,6 +277593,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1413060007
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -283623,6 +283825,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1449490744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285293,6 +285497,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1463113037
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -289966,6 +290172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1491878390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -290324,6 +290532,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1495453232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291030,6 +291240,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1499418833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292267,6 +292479,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1507332184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -300068,6 +300282,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1553338413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300372,6 +300588,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1554703529
 GameObject:
   m_ObjectHideFlags: 0
@@ -300464,6 +300682,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1555022226
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -300787,6 +301007,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1556000164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -301280,6 +301502,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1558908591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -302436,7 +302660,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 2.030303
+  m_PixelsPerUnitMultiplier: 3.3939395
 --- !u!222 &1566524727
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -303194,6 +303418,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1570642957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304954,6 +305180,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1583879196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -305173,6 +305401,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1584766637
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -305600,6 +305830,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1587907946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305692,6 +305924,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1588456902
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -305938,6 +306172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1589511095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307506,6 +307742,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1595624005
 GameObject:
   m_ObjectHideFlags: 0
@@ -314073,6 +314311,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1606980527
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -314258,6 +314498,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1607278016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -314427,6 +314669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1608025421
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315555,6 +315799,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1612720621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316096,6 +316342,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1615549583
 GameObject:
   m_ObjectHideFlags: 0
@@ -317656,6 +317904,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1625145450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -318362,6 +318612,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1627508860
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -320300,6 +320552,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1637383255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -320743,6 +320997,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1638629300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -321904,6 +322160,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1644614459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322227,6 +322485,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1646119782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326928,6 +327188,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1669367455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327405,6 +327667,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1671911022
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -327684,6 +327948,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1672338454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329638,6 +329904,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1680045921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330739,6 +331007,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1683869707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332434,6 +332704,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1694504638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -333254,6 +333526,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1698295320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -333465,6 +333739,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1701065759
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -333634,6 +333910,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1702151702
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -335751,6 +336029,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1715904144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -341075,6 +341355,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1738678915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343323,6 +343605,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1753374848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347026,6 +347310,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1772202372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348506,6 +348792,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1779211633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350637,6 +350925,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1786417533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352568,6 +352858,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1796236112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355735,6 +356027,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1813912015
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -356170,6 +356464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1814915244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359621,6 +359917,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1836471930
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -364401,6 +364699,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1861831839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -367377,6 +367677,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1874628274
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -367602,6 +367904,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1876104756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -372262,6 +372566,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1905609711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372858,6 +373164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1910207047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -373445,6 +373753,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &1912739083
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -377192,6 +377502,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1934726382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377438,6 +377750,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1935975017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379998,6 +380312,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1949755836
 GameObject:
   m_ObjectHideFlags: 0
@@ -380253,6 +380569,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1949918585
 GameObject:
   m_ObjectHideFlags: 0
@@ -380303,6 +380621,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1949918588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383748,6 +384068,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1 &1971942915
 GameObject:
   m_ObjectHideFlags: 0
@@ -384309,6 +384631,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &1975377664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -387838,6 +388162,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &1992952522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -393061,6 +393387,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2016348562
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -394842,6 +395170,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &2024862421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -395581,6 +395911,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!222 &2027805569
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -402791,6 +403123,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &2065977655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403336,6 +403670,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2068027439
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411163,6 +411499,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2104710087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411563,6 +411901,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2106176390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -416641,6 +416981,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!114 &2134267364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417799,6 +418141,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2137796731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -419518,6 +419862,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f6e163734a3d34ab26fb18c95f5449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabLocalizedLabel
+  ignoreTranslation: 0
+  translationKey: 
 --- !u!1001 &2144665410
 PrefabInstance:
   m_ObjectHideFlags: 0

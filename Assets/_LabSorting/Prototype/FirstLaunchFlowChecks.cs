@@ -10,19 +10,37 @@ namespace LabSorting.Prototype
     public static class FirstLaunchFlowChecks
     {
         const string Prefix="LabSorting.FlowTest.";
+        static bool backedLanguage,hadLanguage;static string previousLanguage;
         static void Check(bool ok,string text){if(!ok)throw new Exception("FIRST FLOW: "+text);Debug.Log("FIRST FLOW PASS: "+text);}
-        public static void Cleanup(){foreach(string key in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);}
+        public static void Cleanup(){foreach(string key in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);if(backedLanguage){if(hadLanguage)PlayerPrefs.SetString(Services.LabLocalization.PreferenceKey,previousLanguage);else PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);backedLanguage=false;PlayerPrefs.Save();}}
         public static void Configure()
         {
-            Cleanup();var tour=UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();tour.autoPlay=true;tour.completionKey=Prefix+"Tour";
+            var tour=UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();tour.autoPlay=true;tour.completionKey=Prefix+"Tour";
+            tour.settings.promptForLanguage=true;
             tour.settings.autoTutorial=false;tour.settings.preferencesPrefix=Prefix;
             tour.GetComponent<GuidedTutorial>().preferencesPrefix=Prefix;
             typeof(FirstLaunchTour).GetField("tutorialAfterTour",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(tour,true);
+        }
+        public static void PrepareLanguage()
+        {
+            Cleanup();hadLanguage=PlayerPrefs.HasKey(Services.LabLocalization.PreferenceKey);
+            previousLanguage=PlayerPrefs.GetString(Services.LabLocalization.PreferenceKey);backedLanguage=true;
+            PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);
         }
         public static IEnumerator Run()
         {
             var tour=UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();var s=tour.session;var g=tour.GetComponent<GuidedTutorial>();var sound=tour.GetComponent<LabSoundscape>();
             tour.SendMessage("OnApplicationFocus",true);sound.SendMessage("OnApplicationFocus",true);s.player.SendMessage("OnApplicationFocus",true);
+            yield return CurrentGameplayChecks.Until(()=>tour.settings.GetComponent<LabLanguagePanel>()&&tour.settings.GetComponent<LabLanguagePanel>().IsStartupFlow,"First launch waits for language",30);
+            var language=tour.settings.GetComponent<LabLanguagePanel>();
+            Check(language.IsOpen&&!tour.IsRunning&&!g.IsRunning&&s.player.blocked,"Language precedes tour, tutorial and gameplay");
+            Check(!tour.settings.root.activeSelf&&!tour.settings.IsOpen,"Full Settings stays hidden at startup");
+            Check(Services.LabLocalization.Code==Services.LabLocalization.ResolveStartupCode("",Application.systemLanguage),"Device language or English is preselected");
+            Check(!language.CloseButton.gameObject.activeSelf,"Startup waits for Apply rather than dismissing silently");
+            SortingSmokeChecks.Capture(s,"Logs/Startup-language.png");
+            language.SelectOption(5);language.ApplyButton.onClick.Invoke();
+            yield return CurrentGameplayChecks.Until(()=>tour.settings.StartupReady,"Apply finishes loading before startup handoff",30);
+            Check(Services.LabLocalization.Code=="ar"&&Services.LabLocalization.HasSavedChoice&&!language.IsOpen,"Arabic loaded and saved before tour begins");
             float deadline=Time.realtimeSinceStartup+8;while(!tour.IsRunning&&Time.realtimeSinceStartup<deadline)yield return null;
             Check(tour.IsRunning&&!g.IsRunning&&s.player.blocked,"Loading hands control to tour before tutorial");
             Check(tour.gameplayUI.alpha==0,"Gameplay panels hidden throughout environment introduction");

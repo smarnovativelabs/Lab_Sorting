@@ -16,6 +16,56 @@ namespace LabSorting.Prototype
     public static class LocalizationChecks
     {
         static void Check(bool ok,string message){if(!ok)throw new Exception("LOCALIZATION: "+message);Debug.Log("LOCALIZATION PASS: "+message);}
+        public const string StartupTestPrefix="LabSorting.StartupLanguageTest.";
+        public static void ConfigureStartup(bool incomplete)
+        {
+            var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();
+            settings.promptForLanguage=true;settings.autoTutorial=true;settings.preferencesPrefix=StartupTestPrefix;
+            var guided=settings.GetComponent<GuidedTutorial>();guided.preferencesPrefix=StartupTestPrefix;
+            PlayerPrefs.SetInt(StartupTestPrefix+"GuidedDone",incomplete?0:1);
+            PlayerPrefs.SetInt(StartupTestPrefix+"GuidedStep",(int)GuidedTutorial.Step.Look);
+            var tour=settings.GetComponent<FirstLaunchTour>();tour.autoPlay=true;tour.completionKey=StartupTestPrefix+"Tour";
+            PlayerPrefs.SetInt(tour.completionKey,1);PlayerPrefs.Save();
+        }
+        public static void CleanupStartup()
+        {
+            foreach(string suffix in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","TutorialDone","RackTurnShown.v1"})PlayerPrefs.DeleteKey(StartupTestPrefix+suffix);
+        }
+        public static IEnumerator StartupScenario(string scenario)
+        {
+            var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();
+            yield return CurrentGameplayChecks.Until(()=>settings.StartupReady||(settings.GetComponent<LabLanguagePanel>()&&settings.GetComponent<LabLanguagePanel>().IsStartupFlow),"Startup language decision: "+scenario,30);
+            var panel=settings.GetComponent<LabLanguagePanel>();var session=settings.session;
+            var guided=settings.GetComponent<GuidedTutorial>();var tour=settings.GetComponent<FirstLaunchTour>();
+            if(scenario=="saved"||scenario=="unfinished")
+            {
+                Check(settings.StartupReady&&!panel.IsOpen&&!settings.IsOpen,"Saved language skips all startup settings: "+scenario);
+                Check(LabLocalization.Code=="ar","Selected Arabic survives a real Play Mode restart: "+scenario);
+                Check(!tour.IsRunning,"Completed intro does not replay: "+scenario);
+                Check(scenario=="unfinished"?guided.IsRunning&&guided.Current==GuidedTutorial.Step.Look:!guided.IsRunning,"Tutorial completion/resume state respected: "+scenario);
+                settings.SendMessage("OnApplicationPause",true);settings.SendMessage("OnApplicationPause",false);yield return null;
+                Check(!panel.IsOpen&&!settings.IsOpen,"Background/resume does not reopen settings: "+scenario);
+                yield break;
+            }
+            Check(panel.IsOpen&&panel.IsStartupFlow&&!settings.StartupReady&&session.player.blocked,"Unconfirmed user is gated: "+scenario);
+            Check(!settings.root.activeSelf&&!tour.IsRunning&&!guided.IsRunning,"Only language selection is shown: "+scenario);
+            settings.OpenSettings();Check(!settings.IsOpen,"Full Settings cannot interrupt language gate");
+            Check(!LabLocalization.HasSavedChoice,"Device detection is not mistaken for a saved choice: "+scenario);
+            if(scenario=="interrupted")
+            {
+                panel.SelectOption(12);panel.Cancel();
+                Check(panel.IsOpen&&!LabLocalization.HasSavedChoice,"Unapplied selection is not saved on close/interruption");yield break;
+            }
+            int cash=session.Cash,sorted=session.SortedCount,capacity=session.capacity,search=session.SearchCredits,magnet=session.MagnetCredits;
+            panel.SelectOption(5);panel.ApplyButton.onClick.Invoke();panel.ApplyButton.onClick.Invoke();
+            yield return CurrentGameplayChecks.Until(()=>settings.StartupReady,"Startup Apply handoff: "+scenario,30);
+            Check(LabLocalization.Code=="ar"&&LabLocalization.HasSavedChoice&&!LabLocalization.IsLoading,"Apply has loaded and saved Arabic: "+scenario);
+            Check(!panel.IsOpen&&!settings.IsOpen&&!tour.IsRunning&&!guided.IsRunning&&!session.player.blocked,"Returning player continues without replaying onboarding: "+scenario);
+            Check(cash==session.Cash&&sorted==session.SortedCount&&capacity==session.capacity&&search==session.SearchCredits&&magnet==session.MagnetCredits,"Language handoff preserves progress and supplies: "+scenario);
+            settings.OpenSettings();panel.Show();yield return null;
+            Check(panel.IsOpen&&panel.CloseButton.gameObject.activeSelf,"Manual language picker restores its close button");
+            panel.Cancel();settings.Close();
+        }
         static IEnumerator Wait(string code)
         {
             float until=Time.realtimeSinceStartup+20;while((!LabLocalization.Ready||LabLocalization.IsLoading||LabLocalization.Code!=code)&&Time.realtimeSinceStartup<until)yield return null;
@@ -27,10 +77,47 @@ namespace LabSorting.Prototype
             float until=Time.realtimeSinceStartup+25;while(!LabLocalization.Ready&&Time.realtimeSinceStartup<until)yield return null;
             LabLocalization.Select("en");yield return Wait("en");
             var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();settings.OpenSettings();yield return new WaitForSecondsRealtime(.5f);
+            var quality=settings.settingsContent.GetComponent<GraphicsQualityPanel>();
+            Check(quality&&!settings.settingsContent.transform.Find("Graphics Quality"),"Graphics choices stay inline without an extra panel");
+            string qualityKey=LabSorting.Player.LabDeviceQuality.PreferenceKey;
+            bool hadQuality=PlayerPrefs.HasKey(qualityKey);int savedQuality=PlayerPrefs.GetInt(qualityKey);
+            var previousQuality=LabSorting.Player.LabDeviceQuality.Choice;
+            try
+            {
+                for(int i=0;i<4;i++)
+                {
+                    var choice=(LabSorting.Player.LabQuality)i;
+                    var button=settings.settingsContent.transform.Find("Quality_"+choice).GetComponent<Button>();
+                    Check(button.IsInteractable()&&button.gameObject.activeInHierarchy,"Inline quality button visible: "+choice);
+                    var point=RectTransformUtility.WorldToScreenPoint(null,button.transform.position);
+                    var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},hits);
+                    Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Quality button receives taps: "+choice);
+                    button.onClick.Invoke();yield return null;
+                    Check(LabSorting.Player.LabDeviceQuality.Choice==choice&&PlayerPrefs.GetInt(qualityKey)==i,"Quality applies and saves: "+choice);
+                    Check(LabSorting.Player.LabDeviceQuality.Active==(i==0?LabSorting.Player.LabDeviceQuality.Recommended:choice),"Actual quality follows choice: "+choice);
+                    Check(button.image.color.r>.9f&&button.image.color.g>.6f,"Selected quality is highlighted: "+choice);
+                }
+                settings.Close();settings.OpenSettings();yield return null;
+                Check(LabSorting.Player.LabDeviceQuality.Choice==LabSorting.Player.LabQuality.High,"Quality survives settings reopen");
+                foreach(string name in new[]{"PrivacyPolicy","RestorePurchases"})
+                    Check(((RectTransform)settings.settingsContent.transform.Find(name)).rect.height>=44,"Footer retains a 44-unit tap target: "+name);
+            }
+            finally
+            {
+                LabSorting.Player.LabDeviceQuality.Select(previousQuality);
+                if(hadQuality)PlayerPrefs.SetInt(qualityKey,savedQuality);else PlayerPrefs.DeleteKey(qualityKey);PlayerPrefs.Save();
+            }
             var picker=settings.settingsContent.GetComponentInChildren<LanguageDropdown>(true);
             Check(picker.dropdown.interactable,"Settings dropdown is enabled");
             picker.dropdown.Show();yield return new WaitForSecondsRealtime(.3f);
             Check(settings.root.GetComponentsInChildren<Toggle>().Length>0,"Actual dropdown creates clickable language rows");
+            var initialList=picker.dropdown.transform.Find("Dropdown List");
+            var arabic=initialList.GetComponentsInChildren<Text>().Single(t=>t.text==ArabicSupport.ArabicFixer.Fix(LabLocalization.NativeNames[5],true,false));
+            Canvas.ForceUpdateCanvases();
+            Check(arabic.cachedTextGenerator.vertexCount>4,"Arabic dropdown option renders actual glyphs");
+            var viewport=initialList.GetComponent<ScrollRect>().viewport;
+            var arabicCorners=new Vector3[4];arabic.rectTransform.GetWorldCorners(arabicCorners);
+            Check(viewport.rect.Contains(viewport.InverseTransformPoint(arabicCorners[0]))&&viewport.rect.Contains(viewport.InverseTransformPoint(arabicCorners[2])),"Arabic is fully visible without scrolling from English");
             SortingSmokeChecks.Capture(session,"Logs/Localization-dropdown.png");picker.dropdown.Hide();yield return new WaitForSecondsRealtime(.3f);
             picker.dropdown.Show();yield return new WaitForSecondsRealtime(.3f);
             var list=picker.dropdown.transform.Find("Dropdown List");
@@ -44,6 +131,8 @@ namespace LabSorting.Prototype
             picker.dropdown.Hide();LabLocalization.Select("en");yield return Wait("en");yield return new WaitForSecondsRealtime(.3f);
             SortingSmokeChecks.Capture(session,"Logs/Localization-settings.png");
             var panel=settings.GetComponent<LabLanguagePanel>();panel.Show();yield return new WaitForSecondsRealtime(.3f);
+            var arabicGrid=panel.Options[5].GetComponentInChildren<Text>();Canvas.ForceUpdateCanvases();
+            Check(arabicGrid.cachedTextGenerator.vertexCount>4,"Arabic grid option renders actual glyphs");
             var canvas=settings.GetComponent<Canvas>();var scaler=canvas.GetComponent<CanvasScaler>();
             var camera=session.player.view;var mode=canvas.renderMode;var oldCamera=canvas.worldCamera;float plane=canvas.planeDistance,scale=canvas.scaleFactor;
             bool scalerEnabled=scaler.enabled;var target=camera.targetTexture;

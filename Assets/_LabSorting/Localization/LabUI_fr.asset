@@ -1875,6 +1875,10 @@ MonoBehaviour:
     m_Localized: "Rangez de nouveaux objets pour gagner une r\xE9compense"
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: CHOISIR LA LANGUE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

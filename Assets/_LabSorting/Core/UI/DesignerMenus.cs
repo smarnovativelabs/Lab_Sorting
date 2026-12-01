@@ -28,6 +28,17 @@ namespace LabSorting.UI
         float refreshAt;
         SupplyCommerce Commerce=>LabServiceRoot.Instance?LabServiceRoot.Instance.commerce:FindFirstObjectByType<SupplyCommerce>();
         public bool IsOpen=>pauseRoot.activeSelf||storeRoot.activeSelf;
+        void Awake()
+        {
+            if(!pauseRoot)return;
+            foreach(string name in new[]{"Settings","Store"})
+            {
+                var button=pauseRoot.transform.Find("Card/"+name);
+                var art=button?button.GetComponent<UnityEngine.UI.Image>():null;
+                if(art&&art.sprite&&art.type==UnityEngine.UI.Image.Type.Sliced)
+                    art.pixelsPerUnitMultiplier=art.sprite.rect.height/(art.rectTransform.rect.height*art.pixelsPerUnit);
+            }
+        }
         void Open(GameObject root)
         {
             if(IsOpen||session.player.blocked||session.player.PickTutorialLocked)return;

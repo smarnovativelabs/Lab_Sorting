@@ -9,6 +9,23 @@ using UnityEngine.TestTools;
 
 public class SortingIntegrationTests
 {
+    [UnityTest,Timeout(360000)] public IEnumerator StartupLanguageScenarios()
+    {
+        bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
+        var helper=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.LocalizationChecks")).First(t=>t!=null);
+        testFlowCleanup=()=>{helper.GetMethod("CleanupStartup").Invoke(null,null);if(hadLanguage)PlayerPrefs.SetString("Lab.Language",previousLanguage);else PlayerPrefs.DeleteKey("Lab.Language");PlayerPrefs.Save();};
+        EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        foreach(string scenario in new[]{"old","saved","unfinished","interrupted","retry","invalid"})
+        {
+            if(scenario=="old"||scenario=="interrupted")PlayerPrefs.DeleteKey("Lab.Language");
+            if(scenario=="invalid")PlayerPrefs.SetString("Lab.Language","unsupported-code");
+            EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+            helper.GetMethod("ConfigureStartup").Invoke(null,new object[]{scenario=="unfinished"});
+            yield return EnterPreparedPlayMode();Application.runInBackground=true;
+            yield return (IEnumerator)helper.GetMethod("StartupScenario").Invoke(null,new object[]{scenario});
+            yield return new ExitPlayMode();
+        }
+    }
     [UnityTest,Timeout(180000)] public IEnumerator LanguagePanelLayout()
     {
         bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
@@ -450,7 +467,7 @@ public class SortingIntegrationTests
         foreach(var pair in new[]{new[]{"LabSorting.UI.ServicePresentation","automaticConnectivity"},new[]{"LabSorting.Sorting.SortingSession","persistence"},new[]{"LabSorting.UI.SettingsTutorialPanel","autoTutorial"},new[]{"LabSorting.UI.LabCompletionPanel","autoShow"},new[]{"LabSorting.Sorting.ItemRecovery","automatic"}})
         {
             var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType(pair[0])).First(t=>t!=null);
-            var instance=UnityEngine.Object.FindFirstObjectByType(type);if(instance)type.GetField(pair[1]).SetValue(instance,false);
+            var instance=UnityEngine.Object.FindFirstObjectByType(type);if(instance){type.GetField(pair[1]).SetValue(instance,false);if(type.Name=="SettingsTutorialPanel")type.GetField("promptForLanguage").SetValue(instance,false);}
         }
     }
     [UnityTest,Timeout(900000)]
@@ -588,6 +605,7 @@ public class SortingIntegrationTests
           EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
           var helper=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.FirstLaunchFlowChecks")).First(t=>t!=null);
           testFlowCleanup=()=>helper.GetMethod("Cleanup").Invoke(null,null);
+          helper.GetMethod("PrepareLanguage").Invoke(null,null);
           UnityEngine.Events.UnityAction<UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode> loaded=(scene,mode)=>{if(scene.path=="Assets/Scenes/Lab_Sorting.unity"){PrepareDesignerSession();helper.GetMethod("Configure").Invoke(null,null);}};
           testSceneLoaded=loaded;UnityEngine.SceneManagement.SceneManager.sceneLoaded+=loaded;
           try

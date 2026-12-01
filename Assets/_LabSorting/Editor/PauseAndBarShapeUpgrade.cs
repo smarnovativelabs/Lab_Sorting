@@ -29,7 +29,7 @@ namespace LabSorting.Editor
             card.Find("DesignerTitle_Title").gameObject.SetActive(false);
             var title=card.Find("Title").GetComponent<UnityEngine.UI.Text>();title.rectTransform.anchoredPosition=new Vector2(0,card.sizeDelta.y*.418f);title.rectTransform.sizeDelta=new Vector2(248,48);title.fontSize=32;title.resizeTextMaxSize=32;title.text="PAUSED";
             string[] names={"Resume","Save","Settings","Store"};
-            for(int i=0;i<names.Length;i++){var button=(RectTransform)card.Find(names[i]);button.anchoredPosition=new Vector2(0,120-i*83);button.sizeDelta=new Vector2(300,66);var art=button.GetComponent<UnityEngine.UI.Image>();art.pixelsPerUnitMultiplier=art.sprite.rect.height/66;}
+            for(int i=0;i<names.Length;i++){var button=(RectTransform)card.Find(names[i]);button.anchoredPosition=new Vector2(0,120-i*83);button.sizeDelta=new Vector2(300,66);var art=button.GetComponent<UnityEngine.UI.Image>();art.pixelsPerUnitMultiplier=art.sprite.rect.height/(66*art.pixelsPerUnit);}
             ((RectTransform)card.Find("Status")).anchoredPosition=new Vector2(0,-205);
             EditorSceneManager.MarkSceneDirty(hud.gameObject.scene);EditorSceneManager.SaveScene(hud.gameObject.scene);AssetDatabase.SaveAssets();
         }

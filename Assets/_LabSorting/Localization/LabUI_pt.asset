@@ -1859,6 +1859,10 @@ MonoBehaviour:
     m_Localized: Organize novos itens para ganhar uma recompensa
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: ESCOLHER IDIOMA
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

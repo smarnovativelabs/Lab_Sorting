@@ -8976,6 +8976,15 @@
         "새 아이템을 정리해 보상을 받으세요",
         "Розставляйте нові предмети, щоб отримати нагороду"
       ]
+    },
+    {
+      "key": "ui.language.choose",
+      "texts": [
+        "CHOOSE LANGUAGE", "CHOISIR LA LANGUE", "DİL SEÇ", "ESCOLHER IDIOMA",
+        "ELEGIR IDIOMA", "اختر اللغة", "SPRACHE WÄHLEN", "PILIH BAHASA",
+        "TAAL KIEZEN", "SCEGLI LINGUA", "WYBIERZ JĘZYK", "ВЫБРАТЬ ЯЗЫК",
+        "言語を選択", "언어 선택", "ВИБРАТИ МОВУ"
+      ]
     }
   ]
 }

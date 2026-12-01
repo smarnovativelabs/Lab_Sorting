@@ -2546,6 +2546,10 @@ MonoBehaviour:
     m_Key: Sort new items to earn a reward
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Key: ui.language.choose
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

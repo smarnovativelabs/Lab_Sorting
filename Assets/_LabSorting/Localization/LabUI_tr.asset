@@ -1887,6 +1887,10 @@ MonoBehaviour:
     m_Localized: "\xD6d\xFCl kazanmak i\xE7in yeni e\u015Fyalar\u0131 yerle\u015Ftir"
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: "D\u0130L SE\xC7"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

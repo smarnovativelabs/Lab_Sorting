@@ -43,12 +43,12 @@ namespace LabSorting.UI
         IEnumerator Start()
         {
             if(!autoPlay||Completed)yield break;
-            while(!session.Initialized||session.player.NetworkBlocked)yield return null;
+            while(!settings.StartupReady||!session.Initialized||session.player.NetworkBlocked)yield return null;
             if(!BeginTour())ResumeTutorial();
         }
         public bool BeginTour()
         {
-            if(IsRunning||Completed||!session.Initialized||session.player.blocked||shots==null||shots.Length<2)return false;
+            if(IsRunning||Completed||!settings.StartupReady||!session.Initialized||session.player.blocked||shots==null||shots.Length<2)return false;
             foreach(var shot in shots)if(!shot)return false;
             var camera=session.player.view;
             localPosition=camera.transform.localPosition;localRotation=camera.transform.localRotation;oldFov=camera.fieldOfView;

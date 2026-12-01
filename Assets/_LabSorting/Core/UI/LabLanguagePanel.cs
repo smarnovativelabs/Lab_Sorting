@@ -13,6 +13,8 @@ namespace LabSorting.UI
         public Button ApplyButton {get;private set;}
         public Button[] Options {get;private set;}
         public bool IsOpen=>Root&&Root.activeSelf;
+        public bool IsStartupFlow {get;private set;}
+        bool applying;
         SettingsTutorialPanel settings;Font font;int pending;int revision=-1;Text heading,hint,applyText;
         static readonly Color Navy=new Color(.025f,.07f,.22f), Gold=new Color(1,.77f,.2f);
         public static void Install(SettingsTutorialPanel settings)
@@ -33,10 +35,10 @@ namespace LabSorting.UI
             // Keep a generous square hit target around the original settings close icon.
             var close=(RectTransform)owner.closeButton.transform;close.sizeDelta=Vector2.one*72;
             if(owner.closeButton.image){owner.closeButton.image.preserveAspect=true;owner.closeButton.image.raycastTarget=true;}
-            var open=ButtonAt(owner.settingsContent.transform,"AllLanguages",new Vector2(0,-53),new Vector2(104,44),"ALL");
+            var open=ButtonAt(owner.settingsContent.transform,"AllLanguages",new Vector2(-44,-134),new Vector2(224,44),"CHOOSE LANGUAGE");
             // Place the language-grid shortcut in the former MORE SOON slot.
             var soon=owner.settingsContent.transform.Find("LanguageSoon");
-            if(soon){open.GetComponent<RectTransform>().anchoredPosition=((RectTransform)soon).anchoredPosition;soon.gameObject.SetActive(false);}
+            if(soon)soon.gameObject.SetActive(false);
             var languageLabel=owner.settingsContent.transform.Find("LanguageLabel") as RectTransform;
             if(languageLabel)
             {
@@ -46,7 +48,7 @@ namespace LabSorting.UI
                 languageLabel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,right-left);
                 languageLabel.anchoredPosition=new Vector2((left+right)*.5f,languageLabel.anchoredPosition.y);
             }
-            open.GetComponentInChildren<Text>().fontSize=18;open.GetComponentInChildren<Text>().resizeTextMaxSize=18;open.GetComponentInChildren<Text>().gameObject.AddComponent<LabLocalizedLabel>();
+            open.GetComponentInChildren<Text>().fontSize=18;open.GetComponentInChildren<Text>().resizeTextMaxSize=18;open.GetComponentInChildren<Text>().gameObject.AddComponent<LabLocalizedLabel>().translationKey="ui.language.choose";
             open.onClick.AddListener(Show);
             Root=Rect("LanguagePanel",owner.root.transform,Vector2.zero,Vector2.zero).gameObject;
             var full=(RectTransform)Root.transform;full.anchorMin=Vector2.zero;full.anchorMax=Vector2.one;full.offsetMin=full.offsetMax=Vector2.zero;
@@ -76,11 +78,42 @@ namespace LabSorting.UI
         }
         public void Show()
         {
-            if(!settings.IsOpen||settings.ShowingTutorial||!LabLocalization.Ready)return;
+            if(IsStartupFlow||!settings.IsOpen||settings.ShowingTutorial||!LabLocalization.Ready)return;
             pending=Mathf.Max(0,Array.IndexOf(LabLocalization.Codes,LabLocalization.Code));Root.SetActive(true);Root.transform.SetAsLastSibling();Refresh();Fit();
         }
-        public void Cancel(){if(Root)Root.SetActive(false);}
-        public void Apply(){if(LabLocalization.Select(LabLocalization.Codes[pending]))Cancel();}
+        public void ShowStartup()
+        {
+            if(IsStartupFlow||!LabLocalization.Ready)return;
+            IsStartupFlow=true;
+            // A sibling overlay shows only languages; the full Settings window stays closed.
+            Root.transform.SetParent(settings.root.transform.parent,false);
+            CloseButton.gameObject.SetActive(false);
+            pending=Mathf.Max(0,Array.IndexOf(LabLocalization.Codes,LabLocalization.Code));
+            Root.SetActive(true);Root.transform.SetAsLastSibling();Refresh();Fit();
+        }
+        public void Cancel(){if(!IsStartupFlow&&Root)Root.SetActive(false);}
+        public void Apply()
+        {
+            if(applying)return;
+            string code=LabLocalization.Codes[pending];
+            if(!LabLocalization.Select(code))return;
+            if(IsStartupFlow)StartCoroutine(FinishStartup(code));else Cancel();
+        }
+        System.Collections.IEnumerator FinishStartup(string code)
+        {
+            applying=true;ApplyButton.interactable=false;foreach(var option in Options)option.interactable=false;
+            // Selection preloads asynchronously; release the tour/tutorial only after
+            // the selected table is active and its labels have had a frame to refresh.
+            yield return null;
+            while(LabLocalization.IsLoading)yield return null;
+            if(LabLocalization.Ready&&LabLocalization.Code==code)
+            {
+                yield return null;
+                Root.SetActive(false);Root.transform.SetParent(settings.root.transform,false);
+                CloseButton.gameObject.SetActive(true);IsStartupFlow=false;
+            }
+            applying=false;ApplyButton.interactable=true;foreach(var option in Options)option.interactable=true;
+        }
         public void SelectOption(int index){if(index>=0&&index<Options.Length){pending=index;Refresh();}}
         void Refresh()
         {
@@ -95,8 +128,8 @@ namespace LabSorting.UI
         void Update()
         {
             if(!IsOpen)return;
-            if(!settings.IsOpen||settings.ShowingTutorial){Cancel();return;}
-            if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Cancel();
+            if(!IsStartupFlow&&(!settings.IsOpen||settings.ShowingTutorial)){Cancel();return;}
+            if(!IsStartupFlow&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Cancel();
             if(revision!=LabLocalization.Revision)Refresh();Fit();
         }
         void Fit()
@@ -115,7 +148,7 @@ namespace LabSorting.UI
             if(localized)t.gameObject.AddComponent<LabLocalizedLabel>();return t;
         }
         static Sprite rounded;
-        static Sprite Rounded()
+        internal static Sprite Rounded()
         {
             if(rounded)return rounded;
             var texture=new Texture2D(32,32,TextureFormat.RGBA32,false);texture.name="Language button corners";texture.wrapMode=TextureWrapMode.Clamp;

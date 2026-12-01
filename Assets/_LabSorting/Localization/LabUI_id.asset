@@ -1856,6 +1856,10 @@ MonoBehaviour:
     m_Localized: Susun barang baru untuk mendapat hadiah
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: PILIH BAHASA
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

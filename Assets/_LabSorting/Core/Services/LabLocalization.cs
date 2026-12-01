@@ -15,6 +15,9 @@ namespace LabSorting.Services
         public static readonly string[] NativeNames = { "English", "Français", "Türkçe", "Português", "Español", "العربية", "Deutsch", "Bahasa Indonesia", "Nederlands", "Italiano", "Polski", "Русский", "日本語", "한국어", "Українська" };
         public static bool EnglishOnly => false;
         public static bool Ready => table != null;
+        // Automatic device-language detection does not write this preference. Existing
+        // manual choices therefore also count as confirmation when upgrading the game.
+        public static bool HasSavedChoice => Array.IndexOf(Codes,PlayerPrefs.GetString(PreferenceKey,""))>=0;
         public static bool IsLoading => owner && (owner.loading || owner.selection != null);
         public static int Revision { get; private set; }
         public static string Code { get; private set; } = "en";

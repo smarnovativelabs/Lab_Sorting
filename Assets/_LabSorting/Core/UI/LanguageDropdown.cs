@@ -21,7 +21,8 @@ namespace LabSorting.UI
         void BuildTemplate()
         {
             if(dropdown.template){dropdown.template.gameObject.SetActive(false);Destroy(dropdown.template.gameObject);}
-            var template=Rect("LanguageList",transform,new Vector2(0,0),new Vector2(1,0),new Vector2(.5f,1),Vector2.zero,new Vector2(0,286));
+            // Six complete rows keep Arabic visible when opening the list from English.
+            var template=Rect("LanguageList",transform,new Vector2(0,0),new Vector2(1,0),new Vector2(.5f,1),Vector2.zero,new Vector2(0,320));
             var background=template.gameObject.AddComponent<Image>();background.color=new Color(.035f,.085f,.2f,1);
             var viewport=Rect("Viewport",template,Vector2.zero,Vector2.one,new Vector2(.5f,1),Vector2.zero,Vector2.zero);
             viewport.offsetMin=new Vector2(4,4);viewport.offsetMax=new Vector2(-18,-4);viewport.gameObject.AddComponent<RectMask2D>();
@@ -72,10 +73,15 @@ namespace LabSorting.UI
         {
             if(!label||label.text==last)return;
             int index=Array.IndexOf(LabLocalization.NativeNames,label.text);
+            if(index<0&&label.text==ArabicSupport.ArabicFixer.Fix(LabLocalization.NativeNames[5],true,false))index=5;
             if(index>=0)
             {
                 string code=LabLocalization.Codes[index];label.font=LabLocalization.FontFor(code,original);
-                if(code=="ar")label.text=ArabicSupport.ArabicFixer.Fix(label.text,true,false);
+                label.alignByGeometry=true;
+                // Arabic metrics are taller than its visible ink; truncation can hide the row.
+                label.verticalOverflow=VerticalWrapMode.Overflow;
+                label.horizontalOverflow=HorizontalWrapMode.Overflow;
+                if(code=="ar")label.text=ArabicSupport.ArabicFixer.Fix(LabLocalization.NativeNames[index],true,false);
             }
             last=label.text;
         }

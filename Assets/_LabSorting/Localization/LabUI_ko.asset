@@ -1954,6 +1954,10 @@ MonoBehaviour:
       \uBC1B\uC73C\uC138\uC694"
     m_Metadata:
       m_Items: []
+  - m_Id: 7004872619180032
+    m_Localized: "\uC5B8\uC5B4 \uC120\uD0DD"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
