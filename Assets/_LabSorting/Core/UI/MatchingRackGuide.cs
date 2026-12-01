@@ -23,14 +23,18 @@ namespace LabSorting.UI
         public Vector3 MarkerWorldPoint {get;private set;}
         Image marker;RackLocationPin pin;Sprite arrow;
         RectTransform area;Camera uiCamera;CarryPresentation carry;
-        readonly List<RectTransform> blockers=new List<RectTransform>();
+        sealed class Blocker {public RectTransform rect;public CanvasGroup[] groups;}
+        readonly List<Blocker> blockers=new List<Blocker>();
+        readonly List<Rect> visibleBlockers=new List<Rect>();
+        Rect frameSafeRect;
         readonly Dictionary<SortRack,Bounds> rackGeometry=new Dictionary<SortRack,Bounds>();
         readonly Vector3[] corners=new Vector3[4];
         ItemDefinition selectedType;SortRack lastAim;int revision=-1,anchorIndex;
         float nextRefresh;Vector3 lastPosition,waypoint;bool routeValid;
-        static readonly Color Mint=new Color(.35f,1,.72f);
-        // Same mint as the pin, visible through walls, with a slow light breathe (~1.25 s, 25% dimmer at its low).
-        static readonly HighlightStyle OutlineStyle=new HighlightStyle{color=Mint,widthPixels=3,pulse=true,pulseFrequency=.8f,pulseAmount=.25f,throughWalls=true};
+        static readonly Color GuidanceGold=new Color(1f,.77f,.2f);
+        public static readonly Color RackRimColor=new Color(1f,.96f,.84f);
+        // A light rim contrasts with green rack paint; the pin and arrow share the HUD's gold accent.
+        static readonly HighlightStyle OutlineStyle=new HighlightStyle{color=RackRimColor,widthPixels=4,pulse=true,pulseFrequency=.8f,pulseAmount=.12f,throughWalls=true};
         // The one rack the pin is guiding to also gets a rim, so its shape reads from behind walls.
         public SortRack OutlinedRack {get;private set;}
         ObjectHighlight outlined;
@@ -49,8 +53,14 @@ namespace LabSorting.UI
             SortRack best=null;float bestDistance=float.PositiveInfinity;bool bestMatching=false;
             foreach(var rack in session.racks)
             {
-                if(!Eligible(session,rack,type,out float distance))continue;
+                if(!rack)continue;
                 bool matching=rack.Type==type;
+                if(bestMatching&&!matching)continue;
+                // A path can never be shorter than the straight-line distance to either approach.
+                if(best&&matching==bestMatching&&rack&&
+                    Mathf.Min(Vector3.Distance(session.player.transform.position,rack.transform.TransformPoint(new Vector3(0,0,-.9f))),
+                    Vector3.Distance(session.player.transform.position,rack.transform.TransformPoint(new Vector3(0,0,.9f))))-2.7f>=bestDistance)continue;
+                if(!Eligible(session,rack,type,out float distance))continue;
                 if(!best||(matching&&!bestMatching)||(matching==bestMatching&&distance<bestDistance))
                 {best=rack;bestMatching=matching;bestDistance=distance;}
             }
@@ -79,7 +89,7 @@ namespace LabSorting.UI
             if(!session||!session.Initialized||session.player.blocked||!session.Active||(tutorial&&tutorial.IsRunning)||!GuidedRack||!routeValid)
             {if(marker)marker.gameObject.SetActive(false);MarkerRack=null;SetOutline(null);return;}
             if(!GuidedRack.gameObject.activeInHierarchy||!GuidedRack.CanAccept(session.Active.definition)){Hide();return;}
-            EnsureMarker();MarkerRack=GuidedRack;
+            EnsureMarker();CacheBlockerRects();MarkerRack=GuidedRack;
             bool otherFloor=Mathf.Abs(GuidedRack.transform.position.y-session.player.transform.position.y)>1.8f;
             // The rim stays on from another floor too (it draws through walls and floors), so the rack's place reads
             // while the arrow follows the stair waypoint. An aimed rack already shows its green/red feedback.
@@ -105,7 +115,7 @@ namespace LabSorting.UI
             }
             MarkerWorldPoint=otherFloor?waypoint+Vector3.up*.8f:Anchor(GuidedRack,0);
             var projected=OffScreenIndicatorCore.GetScreenPosition(session.player.view,MarkerWorldPoint);
-            var safe=SafeRect();var direction=(Vector2)projected-safe.center;if(projected.z<0)direction=-direction;
+            var safe=frameSafeRect;var direction=(Vector2)projected-safe.center;if(projected.z<0)direction=-direction;
             if(direction.sqrMagnitude<1)direction=Vector2.down;
             // Arrows may move inward along their direction to clear HUD controls. Pins never do.
             for(int step=0;step<9;step++)
@@ -170,23 +180,33 @@ namespace LabSorting.UI
             return Rect.MinMaxRect(Mathf.Max(a.xMin,b.xMin,c.xMin)+6,Mathf.Max(a.yMin,b.yMin,c.yMin)+6,
                 Mathf.Min(a.xMax,b.xMax,c.xMax)-6,Mathf.Min(a.yMax,b.yMax,c.yMax)-6);
         }
-        static bool Visible(RectTransform rect)
+        void CacheBlockerRects()
         {
-            if(!rect||!rect.gameObject.activeInHierarchy)return false;
-            for(Transform t=rect;t;t=t.parent){var group=t.GetComponent<CanvasGroup>();if(group&&group.alpha<.05f)return false;}
-            return true;
+            frameSafeRect=SafeRect();visibleBlockers.Clear();
+            foreach(var blocker in blockers)
+            {
+                if(!blocker.rect||!blocker.rect.gameObject.activeInHierarchy)continue;
+                bool visible=true;
+                foreach(var group in blocker.groups)if(group&&group.alpha<.05f){visible=false;break;}
+                if(visible)visibleBlockers.Add(ScreenRect(blocker.rect));
+            }
         }
         bool ClearOfUI(Rect rect)
         {
-            var safe=SafeRect();if(!safe.Contains(rect.min)||!safe.Contains(rect.max))return false;
+            var safe=frameSafeRect;if(!safe.Contains(rect.min)||!safe.Contains(rect.max))return false;
             float gap=8*Screen.height/720f;rect.xMin-=gap;rect.xMax+=gap;rect.yMin-=gap;rect.yMax+=gap;
             var center=session.player.view.pixelRect.center;
             if(rect.Overlaps(new Rect(center-Vector2.one*22,Vector2.one*44)))return false;
             if(carry&&carry.HeldScreenRect.width>0&&rect.Overlaps(carry.HeldScreenRect))return false;
-            foreach(var blocker in blockers)if(Visible(blocker)&&rect.Overlaps(ScreenRect(blocker)))return false;
+            foreach(var blocker in visibleBlockers)if(rect.Overlaps(blocker))return false;
             return true;
         }
-        void AddBlocker(Transform t){if(t is RectTransform rect&&!blockers.Contains(rect))blockers.Add(rect);}
+        void AddBlocker(Transform t)
+        {
+            if(!(t is RectTransform rect))return;
+            foreach(var blocker in blockers)if(blocker.rect==rect)return;
+            blockers.Add(new Blocker{rect=rect,groups=rect.GetComponentsInParent<CanvasGroup>(true)});
+        }
         void EnsureMarker()
         {
             if(marker)return;
@@ -200,10 +220,10 @@ namespace LabSorting.UI
             if(hud){if(hud.selectedCard)AddBlocker(hud.selectedCard.transform);if(hud.inventoryPanel)AddBlocker(hud.inventoryPanel.transform);if(hud.progress)AddBlocker(hud.progress.transform);if(hud.inventorySummary)AddBlocker(hud.inventorySummary.transform);}
             var controls=canvas.GetComponent<ControlSizes>();if(controls)AddBlocker(controls.joystick);
             var go=new GameObject("Pixel Play rack indicator",typeof(RectTransform),typeof(Image),typeof(UnityEngine.UI.Outline));go.transform.SetParent(area,false);
-            marker=go.GetComponent<Image>();marker.sprite=arrow;marker.raycastTarget=false;marker.color=Mint;
-            var outline=go.GetComponent<UnityEngine.UI.Outline>();outline.effectColor=new Color(.015f,.06f,.08f,1);outline.effectDistance=Vector2.one*2;
+            marker=go.GetComponent<Image>();marker.sprite=arrow;marker.raycastTarget=false;marker.color=GuidanceGold;
+            var outline=go.GetComponent<UnityEngine.UI.Outline>();outline.effectColor=new Color(.025f,.07f,.22f,1);outline.effectDistance=Vector2.one*2;
             var pinObject=new GameObject("Rack location pin",typeof(RectTransform),typeof(RackLocationPin),typeof(UnityEngine.UI.Outline));pinObject.transform.SetParent(go.transform,false);
-            pin=pinObject.GetComponent<RackLocationPin>();pin.color=Mint;pin.raycastTarget=false;
+            pin=pinObject.GetComponent<RackLocationPin>();pin.color=GuidanceGold;pin.raycastTarget=false;
             var p=pin.rectTransform;p.anchorMin=Vector2.zero;p.anchorMax=Vector2.one;p.offsetMin=p.offsetMax=Vector2.zero;
             var rim=pinObject.GetComponent<UnityEngine.UI.Outline>();rim.effectColor=outline.effectColor;rim.effectDistance=Vector2.one*1.5f;
         }
@@ -215,7 +235,7 @@ namespace LabSorting.UI
             if(outlined)outlined.SetRequest(this,HighlightChannel.Task,OutlineStyle);
         }
         // Created once per rack on first guidance; only the rack body is outlined, never its contents.
-        static ObjectHighlight RackOutline(SortRack rack)
+        public static ObjectHighlight RackOutline(SortRack rack)
         {
             var highlight=rack.GetComponent<ObjectHighlight>();if(highlight)return highlight;
             var frame=new List<Renderer>();
@@ -226,6 +246,7 @@ namespace LabSorting.UI
             if(frame.Count==1&&rack.outlineMesh)prepared=new[]{OutlineMeshCache.Acquire(rack.outlineMesh)};
             else if(frame.Exists(r=>r.isPartOfStaticBatch))return null;
             highlight=rack.gameObject.AddComponent<ObjectHighlight>();highlight.Configure(frame.ToArray(),null,prepared);
+            var rim=rack.GetComponent<Outline>();if(rim)rim.SetReadableFeedback(true,false);
             return highlight;
         }
         void Hide(){if(label){label.text="";label.gameObject.SetActive(false);}if(marker)marker.gameObject.SetActive(false);SetOutline(null);MarkerRack=null;GuidedRack=null;selectedType=null;routeValid=false;nextRefresh=0;}

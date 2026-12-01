@@ -1007,6 +1007,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &3661285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9943,6 +9944,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &58995702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16750,6 +16752,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &98431497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31857,6 +31860,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &170437122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50695,6 +50699,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &266178936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52295,6 +52300,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &274509693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56315,6 +56321,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &297500078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99877,6 +99884,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &515651284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106058,6 +106066,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &542797070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108581,6 +108590,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &554090107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112229,6 +112239,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &569281842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121216,6 +121227,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &618027885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131458,6 +131470,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &673914659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142197,6 +142210,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &733423873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148611,6 +148625,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &766083451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155750,6 +155765,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &803256371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156668,6 +156684,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &809475500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164463,6 +164480,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &849870285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182133,6 +182151,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &952157788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183652,6 +183671,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &959961209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184893,6 +184913,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &970354691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189390,6 +189411,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &993963499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193618,6 +193640,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1014995192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196552,6 +196575,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1030824344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226443,6 +226467,7 @@ MonoBehaviour:
   invalid: {fileID: 0}
   compatible: {fileID: 0}
   outlineMesh: {fileID: -5495902117074765545, guid: a275912a12e0b614eaf1d7b6d2dd4f2b, type: 3}
+  readablePlacement: 0
 --- !u!114 &1156612930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226537,6 +226562,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1156875670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226854,6 +226880,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1158708668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229352,6 +229379,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1172702273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230099,7 +230127,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.15
+  m_PixelsPerUnitMultiplier: 2.0961537
 --- !u!222 &1178392251
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -250654,6 +250682,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1290671075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -262964,6 +262993,7 @@ GameObject:
   - component: {fileID: 1343579473}
   - component: {fileID: 1343579475}
   - component: {fileID: 1343579477}
+  - component: {fileID: 1343579478}
   m_Layer: 0
   m_Name: SortingSession
   m_TagString: Untagged
@@ -267163,6 +267193,7 @@ MonoBehaviour:
   saveName: lab-sorting-designer-v2.json
   batchPlacement: 1
   reach: 3.5
+  smartPlace: 1
   tossRange: 9
   tossBonus: 2
   tossStreakForDouble: 3
@@ -267345,8 +267376,11 @@ MonoBehaviour:
   targetCamera: {fileID: 318528353}
   minimumItems: 200
   cellSize: 16
+  coalesceUnshadowedBatches: 1
   minScreenRadiusPixels: 2.5
   farLodDistance: 8
+  midLodDistance: 2.5
+  warmupOnStart: 1
 --- !u!114 &1343579475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267372,6 +267406,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.Sorting.RackPlacementPreview
   previewMaterial: {fileID: 2100000, guid: f83fe8405c12bfe4fab575109629091e, type: 2}
+--- !u!114 &1343579478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343579467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33c7300d7ac89db4bae927320fdf1c74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LabSorting.UI.LabRackRoutes
+  bakedData: {fileID: 23800000, guid: 63b8585743fc609449c73010d473a67d, type: 2}
 --- !u!1 &1343729820
 GameObject:
   m_ObjectHideFlags: 0
@@ -268260,6 +268307,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1348136769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273919,6 +273967,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1388165787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277010,6 +277059,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1410956601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292615,6 +292665,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1510134129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312863,6 +312914,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1602525059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316376,6 +316428,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1616638987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319257,6 +319310,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1630892883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329777,6 +329831,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1680624386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331263,6 +331318,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1686865933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331657,6 +331713,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1689346628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339625,6 +339682,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1732672408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352066,6 +352124,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1793666192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -356560,6 +356619,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1818160121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362108,6 +362168,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1853797633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363468,6 +363529,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &1857525993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382711,6 +382773,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabSorting.Player.CarryPresentation
   view: {fileID: 318528353}
+  heldFillIntensity: 0
 --- !u!1001 &1965919950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -399429,6 +399492,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &2045213958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -402580,7 +402644,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1731214223, guid: a6b44fa70735c4e4ba7c613d801b5e44, type: 3}
+  m_Sprite: {fileID: 1279888773, guid: 93637de024ac95a439a2c1c0648d48bf, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -402589,7 +402653,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 2.4814816
+  m_PixelsPerUnitMultiplier: 3.6
 --- !u!222 &2065356234
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -403575,6 +403639,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &2069198509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419026,6 +419091,7 @@ MonoBehaviour:
   invalid: {fileID: 2100000, guid: 450c42513c609d146b551c17a7238bc8, type: 2}
   compatible: {fileID: 2100000, guid: 2880ec5d32a63a943beab82992ad1c79, type: 2}
   outlineMesh: {fileID: 2133907236723161202, guid: 6cf8a39bbc6415d499e47e1d2e349ad7, type: 3}
+  readablePlacement: 1
 --- !u!114 &2143541167
 MonoBehaviour:
   m_ObjectHideFlags: 0

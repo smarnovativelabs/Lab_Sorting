@@ -19,9 +19,11 @@ namespace IAmJanitor.Rendering.Highlighting
                 return existing.Mesh;
             }
 
-            Mesh outline = Build(source);
-            if (outline != source) outline.UploadMeshData(true);
-            Entries.Add(source, new Entry { Mesh = outline, Users = 1, Owned = outline != source });
+            Mesh baked = PreparedOutlineMeshes.Find(source);
+            Mesh outline = baked ? baked : Build(source);
+            bool owned = !baked && outline != source;
+            if (owned) outline.UploadMeshData(true);
+            Entries.Add(source, new Entry { Mesh = outline, Users = 1, Owned = owned });
             return outline;
         }
 

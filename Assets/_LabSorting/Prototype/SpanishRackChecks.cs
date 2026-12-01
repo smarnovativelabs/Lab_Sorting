@@ -94,7 +94,7 @@ namespace LabSorting.Prototype
                 var rack=s.racks.First(r=>r.SizeBased);var item=s.items.First(i=>rack.CanAccept(i.definition));
                 var renderers=rack.GetComponentsInChildren<Renderer>(true).Where(r=>r!=rack.indicator&&r!=rack.labelIcon&&!r.GetComponentInParent<SortItem>()&&!r.GetComponent<TextMesh>()).ToArray();
                 var materials=renderers.Select(r=>r.sharedMaterials).ToArray();var itemMaterial=item.visual.sharedMaterial;
-                rack.Preview(item.definition);Check(renderers.All(r=>r.sharedMaterials.All(m=>m==rack.valid)),"Whole rack valid green");
+                rack.Preview(item.definition);Check(renderers.Select((r,i)=>r.sharedMaterials.SequenceEqual(materials[i])).All(v=>v)&&rack.GetComponent<RackTargetFeedback>().Highlighted,"Valid target keeps shelf textures with a coloured rim");
                 Check(item.visual.sharedMaterial==itemMaterial,"Item textures unchanged");
                 Check(s.TryPick(item),"Pick preview item");DG.Tweening.DOTween.CompleteAll();
                 typeof(SortingSession).GetProperty("TargetRack").SetValue(s,rack);
@@ -107,7 +107,7 @@ namespace LabSorting.Prototype
                 Check(s.TryPlace(rack),"Place preview item");DG.Tweening.DOTween.CompleteAll();
                 Check(Vector3.Distance(item.transform.position,expected.position)<.001f,"Actual placement matches preview");
                 var other=s.items.First(i=>i.definition!=item.definition);rack.Preview(other.definition);
-                Check(renderers.All(r=>r.sharedMaterials.All(m=>m==rack.invalid)),"Wrong type makes whole rack red");
+                Check(renderers.Select((r,i)=>r.sharedMaterials.SequenceEqual(materials[i])).All(v=>v)&&rack.GetComponent<RackTargetFeedback>().Highlighted,"Wrong target keeps shelf textures with a warning rim");
                 SortingSmokeChecks.Capture(s,"Logs/FullRackRed.png");camera.transform.SetPositionAndRotation(previousCameraPosition,previousCameraRotation);
                 rack.Preview(null);Check(renderers.Select((r,i)=>r.sharedMaterials.SequenceEqual(materials[i])).All(v=>v),"Original rack materials restored");
                 s.player.SetBlocked(true);preview.SendMessage("LateUpdate");Check(!preview.Visible,"Modal hides ghost");s.player.SetBlocked(false);

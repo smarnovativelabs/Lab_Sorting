@@ -44,14 +44,16 @@ namespace LabSorting.Prototype
                 Check(Vector2.Distance(new Vector2(rect.center.x,rect.yMin),screen)<2,label+": pin tip anchored to rack world point");
             }
         }
-        // The pin's rack (and only that rack) gets a mint rim that stays visible through walls.
+        // The pin's rack (and only that rack) gets a contrasting rim that stays visible through walls.
         static void Outlined(MatchingRackGuide guide,SortRack rack,string label)
         {
             if(!rack){Check(!guide.OutlinedRack,label+": no rack outline");return;}
             var highlight=rack.GetComponent<ObjectHighlight>();
             // Static batching must not leave the rim on the scene's combined mesh (drawn at the world origin).
             var body=rack.GetComponentsInChildren<MeshRenderer>(true).First(rack.IsFrameRenderer);
-            var rims=rack.GetComponentsInChildren<Renderer>(true).Where(r=>r.name.StartsWith("__QuickOutline")).ToArray();
+            var effects=rack.GetComponentsInChildren<Renderer>(true).Where(r=>r.name.StartsWith("__QuickOutline")).ToArray();
+            var rims=effects.Where(r=>r.name!="__QuickOutlineContrast").ToArray();
+            Check(effects.Where(r=>r.name=="__QuickOutlineContrast").All(r=>!r.enabled),label+": dark border is depth-tested and disabled for through-wall guidance");
             Check(rims.Length>0&&rims.All(r=>r.enabled&&Vector3.Distance(r.bounds.center,body.bounds.center)<.25f&&r.sharedMaterials.Length<=2),label+": outline drawn on the rack body mesh ("+body.bounds.center+" vs "+string.Join(";",rims.Select(r=>r.name+" en="+r.enabled+" "+r.bounds.center+" m="+r.sharedMaterials.Length))+")");
             Check(guide.OutlinedRack==rack&&highlight&&highlight.IsThroughWallHighlighted,label+": guided rack has through-wall outline");
             Check(UnityEngine.Object.FindObjectsByType<ObjectHighlight>(FindObjectsSortMode.None).Count(h=>h.IsHighlighted)==1,label+": exactly one rack outlined");

@@ -9,6 +9,50 @@ using UnityEngine.TestTools;
 
 public class SortingIntegrationTests
 {
+    [UnityTest,Timeout(180000)] public IEnumerator LanguagePanelLayout()
+    {
+        bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
+        testFlowCleanup=()=>{if(hadLanguage)PlayerPrefs.SetString("Lab.Language",previousLanguage);else PlayerPrefs.DeleteKey("Lab.Language");PlayerPrefs.Save();};
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.LocalizationChecks")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Layout").Invoke(null,null);yield return new ExitPlayMode();
+    }
+    [UnityTest,Timeout(300000)] public IEnumerator FifteenLanguagesAndSettings()
+    {
+        bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
+        testFlowCleanup=()=>{if(hadLanguage)PlayerPrefs.SetString("Lab.Language",previousLanguage);else PlayerPrefs.DeleteKey("Lab.Language");PlayerPrefs.Save();};
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.LocalizationChecks")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Run").Invoke(null,null);yield return new ExitPlayMode();
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+        yield return EnterPreparedPlayMode();
+        var service=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Services.LabLocalization")).First(t=>t!=null);
+        float deadline=Time.realtimeSinceStartup+30;
+        while(!(bool)service.GetProperty("Ready").GetValue(null)&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.AreEqual("es",service.GetProperty("Code").GetValue(null),"Saved language survives a fresh play session");
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest,Timeout(240000)] public IEnumerator SingleHoverScaleAndLifecycle()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.HoverPresentationChecks")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Run").Invoke(null,null);yield return new ExitPlayMode();
+    }
+    [UnityTest,Timeout(240000)] public IEnumerator MobilePolishAndIncrementalBatches()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.MobilePolishChecks")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Run").Invoke(null,null);yield return new ExitPlayMode();
+    }
     [UnityTest,Timeout(360000)] public IEnumerator RackGuidanceUpgrade()
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
@@ -378,6 +422,15 @@ public class SortingIntegrationTests
     }
     static EnterPlayMode EnterPreparedPlayMode()
     {
+        // Addressables schedules its Editor reset on delayCall when leaving Play Mode.
+        // Background test runs do not reliably pump Inspector delay calls. Finish only
+        // this pending package reset before starting another session without domain reload.
+        var delayed=EditorApplication.delayCall;
+        if(delayed!=null)
+            foreach(EditorApplication.CallbackFunction callback in delayed.GetInvocationList())
+                if(callback.Method.DeclaringType?.FullName=="UnityEngine.AddressableAssets.Addressables"&&
+                   callback.Method.Name=="EnableReinitializeAddressablesFlag")
+                {EditorApplication.delayCall-=callback;callback();}
         // Reflection-based fixture assignments need prefab overrides as well as
         // scene dirtiness, or scene reload can restore the authored first-run gates.
         var fixtureTypes=new[]{"FirstLaunchTour","SettingsTutorialPanel","GuidedTutorial","ServicePresentation","SortingSession","LabCompletionPanel","ItemRecovery","StressCatalog","LabStartup"};

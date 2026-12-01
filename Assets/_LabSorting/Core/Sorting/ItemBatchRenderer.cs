@@ -13,6 +13,8 @@ namespace LabSorting.Sorting
         public Camera targetCamera;
         [Min(1)] public int minimumItems=200;
         [Min(1)] public float cellSize=16;
+        [Tooltip("Combine unshadowed instances across cells after individual frustum/size culling. Reduces small draw submissions without hiding more items.")]
+        public bool coalesceUnshadowedBatches=true;
         public int SubmittedBatches {get;private set;}
         public int BatchedItems {get;private set;}
         public int FallbackItems {get;private set;}
@@ -37,7 +39,7 @@ namespace LabSorting.Sorting
         Camera warmupCamera;
         public double PrepareMilliseconds {get;private set;}
         const int Limit=256;
-        sealed class Source {public SortItem item;public Renderer renderer;public Mesh mesh;public Material normal,search;public bool forceOff;}
+        sealed class Source {public SortItem item;public Renderer renderer;public Mesh mesh;public Material normal,search;public bool forceOff;public Group group;public Action changed;}
         struct Key:IEquatable<Key>
         {
             public Mesh mesh;public Material material;public int x,z,layer;public ShadowCastingMode shadows;public bool receive;public LightProbeUsage probes;public uint renderingLayer;
@@ -45,7 +47,7 @@ namespace LabSorting.Sorting
             public override bool Equals(object o)=>o is Key k&&Equals(k);
             public override int GetHashCode()=>HashCode.Combine(mesh,material,x,z,layer,shadows,receive,HashCode.Combine(probes,renderingLayer));
         }
-        sealed class Group {public readonly List<Matrix4x4[]> chunks=new List<Matrix4x4[]>();public readonly List<Vector4> spheres=new List<Vector4>();public int count;public Bounds bounds;public void Add(Matrix4x4 matrix,Bounds b){int chunk=count/Limit;if(chunk==chunks.Count)chunks.Add(new Matrix4x4[Limit]);chunks[chunk][count%Limit]=matrix;var sphere=new Vector4(b.center.x,b.center.y,b.center.z,b.extents.magnitude);if(count<spheres.Count)spheres[count]=sphere;else spheres.Add(sphere);if(count++==0)bounds=b;else bounds.Encapsulate(b);}}
+        sealed class Group {public readonly HashSet<Source> members=new HashSet<Source>();public readonly List<Matrix4x4[]> chunks=new List<Matrix4x4[]>();public readonly List<Vector4> spheres=new List<Vector4>();public int count;public Bounds bounds;public void Add(Matrix4x4 matrix,Bounds b){int chunk=count/Limit;if(chunk==chunks.Count)chunks.Add(new Matrix4x4[Limit]);chunks[chunk][count%Limit]=matrix;var sphere=new Vector4(b.center.x,b.center.y,b.center.z,b.extents.magnitude);if(count<spheres.Count)spheres[count]=sphere;else spheres.Add(sphere);if(count++==0)bounds=b;else bounds.Encapsulate(b);}}
         readonly Matrix4x4[] scratch=new Matrix4x4[Limit];
         bool SphereVisible(Vector3 center,float radius)
         {
@@ -53,6 +55,10 @@ namespace LabSorting.Sorting
             return true;
         }
         readonly List<Source> sources=new List<Source>();
+        readonly HashSet<Source> changedSources=new HashSet<Source>();
+        readonly HashSet<Group> changedGroups=new HashSet<Group>();
+        public int LastUpdatedSources {get;private set;}
+        public int LastRebuiltGroups {get;private set;}
         readonly Dictionary<Key,Group> groups=new Dictionary<Key,Group>();
         readonly Dictionary<Material,Material[]> materials=new Dictionary<Material,Material[]>();
         readonly Plane[] planes=new Plane[6];
@@ -78,8 +84,9 @@ namespace LabSorting.Sorting
                     pair=new[]{new Material(shared[0]),new Material(shared[0])};foreach(var m in pair){m.enableInstancing=true;m.hideFlags=HideFlags.DontSave;}
                     pair[1].SetColor("_BaseColor",Color.Lerp(shared[0].GetColor("_BaseColor"),new Color(.4f,1f,.7f),.55f));materials.Add(shared[0],pair);
                 }
-                sources.Add(new Source{item=item,renderer=renderer,mesh=filter.sharedMesh,normal=pair[0],search=pair[1],forceOff=renderer.forceRenderingOff});
-                item.VisualChanged+=MarkDirty;
+                var source=new Source{item=item,renderer=renderer,mesh=filter.sharedMesh,normal=pair[0],search=pair[1],forceOff=renderer.forceRenderingOff};
+                source.changed=()=>changedSources.Add(source);sources.Add(source);
+                item.VisualChanged+=source.changed;
             }
         }
         void OnEnable(){RenderPipelineManager.beginCameraRendering+=BeginCamera;Camera.onPreCull+=BeforeCamera;}
@@ -131,23 +138,35 @@ namespace LabSorting.Sorting
                 float strength=.80f+.18f*Mathf.Sin(Time.unscaledTime*4);
                 foreach(var pair in materials)pair.Value[1].SetColor("_BaseColor",Color.Lerp(pair.Key.GetColor("_BaseColor"),new Color(1f,.72f,.12f),strength));
             }
-            if(dirty)
+            if(dirty){foreach(var source in sources)changedSources.Add(source);dirty=false;}
+            LastUpdatedSources=changedSources.Count;LastRebuiltGroups=0;
+            if(changedSources.Count>0)
             {
-            BatchedItems=0;FallbackItems=session&&session.items!=null?session.items.Length:0;
-            foreach(var group in groups.Values)group.count=0;
-            foreach(var source in sources)
+            foreach(var source in changedSources)
             {
+                if(source.group!=null){source.group.members.Remove(source);changedGroups.Add(source.group);source.group=null;}
                 var item=source.item;var renderer=source.renderer;if(!item||!renderer)continue;
                 bool active=item.gameObject.activeInHierarchy&&renderer.enabled&&!source.forceOff;
                 bool batch=active&&item.location!=ItemLocation.Hand&&!item.Moving&&!item.Hovered&&!item.Searched&&!item.IsShining&&!item.CompletionFloating;
                 item.SetBatchHighlight(active&&item.location!=ItemLocation.Hand&&!item.Moving);
                 renderer.forceRenderingOff=source.forceOff||batch;if(!batch)continue;
                 var center=renderer.bounds.center;
-                var key=new Key{mesh=source.mesh,material=item.Searched?source.search:source.normal,x=Mathf.FloorToInt(center.x/Mathf.Max(1,cellSize)),z=Mathf.FloorToInt(center.z/Mathf.Max(1,cellSize)),layer=renderer.gameObject.layer,shadows=renderer.shadowCastingMode,receive=renderer.receiveShadows,probes=renderer.lightProbeUsage,renderingLayer=renderer.renderingLayerMask};
+                // Each instance is culled below before submitting a draw. Spatial cells
+                // unnecessarily split the same mesh/material into many tiny draws. Keep
+                // cells for shadow casters, whose offscreen instances must be submitted.
+                bool combine=coalesceUnshadowedBatches&&renderer.shadowCastingMode==ShadowCastingMode.Off;
+                var key=new Key{mesh=source.mesh,material=item.Searched?source.search:source.normal,x=combine?0:Mathf.FloorToInt(center.x/Mathf.Max(1,cellSize)),z=combine?0:Mathf.FloorToInt(center.z/Mathf.Max(1,cellSize)),layer=renderer.gameObject.layer,shadows=renderer.shadowCastingMode,receive=renderer.receiveShadows,probes=renderer.lightProbeUsage,renderingLayer=renderer.renderingLayerMask};
                 if(!groups.TryGetValue(key,out var group)){group=new Group();groups.Add(key,group);}
-                group.Add(renderer.localToWorldMatrix,renderer.bounds);BatchedItems++;FallbackItems--;
+                group.members.Add(source);source.group=group;changedGroups.Add(group);
             }
-            dirty=false;
+            changedSources.Clear();LastRebuiltGroups=changedGroups.Count;
+            foreach(var group in changedGroups)
+            {
+                group.count=0;
+                foreach(var source in group.members)if(source.renderer)group.Add(source.renderer.localToWorldMatrix,source.renderer.bounds);
+            }
+            changedGroups.Clear();BatchedItems=0;foreach(var group in groups.Values)BatchedItems+=group.count;
+            FallbackItems=(session&&session.items!=null?session.items.Length:0)-BatchedItems;
             }
             GeometryUtility.CalculateFrustumPlanes(targetCamera,planes);
             var cameraPosition=targetCamera.transform.position;
@@ -197,7 +216,7 @@ namespace LabSorting.Sorting
             PrepareMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
         }
         void RestoreSources(){foreach(var source in sources){if(source.renderer)source.renderer.forceRenderingOff=source.forceOff;if(source.item)source.item.SetBatchHighlight(false);}}
-        void Release(){RestoreSources();foreach(var source in sources)if(source.item)source.item.VisualChanged-=MarkDirty;sources.Clear();groups.Clear();foreach(var pair in materials.Values)foreach(var m in pair)if(m)Destroy(m);materials.Clear();registered=null;dirty=true;}
+        void Release(){RestoreSources();foreach(var source in sources)if(source.item)source.item.VisualChanged-=source.changed;sources.Clear();changedSources.Clear();changedGroups.Clear();groups.Clear();foreach(var pair in materials.Values)foreach(var m in pair)if(m)Destroy(m);materials.Clear();registered=null;dirty=true;}
         void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeginCamera;Camera.onPreCull-=BeforeCamera;EndWarmup();Release();}
     }
 }

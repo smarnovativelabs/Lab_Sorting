@@ -13,6 +13,7 @@ namespace LabSorting.Sorting
         public void PlayCompletionFloat(float delay,float height)
         {
             StopCompletionFloat();
+            Highlight(false);
             var mesh=visual?visual.GetComponent<MeshFilter>():null;
             if(!mesh||!mesh.sharedMesh||!visual.enabled)return;
             ClearShine();Highlight(false);

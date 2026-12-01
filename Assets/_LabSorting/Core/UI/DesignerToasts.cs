@@ -38,6 +38,9 @@ namespace LabSorting.UI
         void Awake()
         {
             if(!toast)return;card=(RectTransform)toast.transform;rest=card.anchoredPosition;restY=rest.y;
+            var art=card.GetComponent<UnityEngine.UI.Image>();
+            if(art&&art.sprite&&art.type==UnityEngine.UI.Image.Type.Sliced&&card.rect.height>0)
+                art.pixelsPerUnitMultiplier=art.sprite.rect.height/(card.rect.height*art.pixelsPerUnit);
             if((keepBelow==null||keepBelow.Length==0)&&card.parent)
             {
                 var found=new System.Collections.Generic.List<RectTransform>();

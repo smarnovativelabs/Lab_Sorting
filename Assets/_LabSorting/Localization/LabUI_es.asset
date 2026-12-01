@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5191090190
-    m_Localized: COLOCAR
+    m_Localized: Colocar
     m_Metadata:
       m_Items: []
   - m_Id: 5191090191
@@ -39,15 +39,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5178507269
-    m_Localized: AJUSTES
+    m_Localized: Ajustes
     m_Metadata:
       m_Items: []
   - m_Id: 5178507273
-    m_Localized: SIGUIENTE
+    m_Localized: Siguiente
     m_Metadata:
       m_Items: []
   - m_Id: 5191090192
-    m_Localized: "ATR\xC1S"
+    m_Localized: "Atr\xE1s"
     m_Metadata:
       m_Items: []
   - m_Id: 5191090193
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5191090198
-    m_Localized: QUITAR ANUNCIOS
+    m_Localized: Eliminar anuncios
     m_Metadata:
       m_Items: []
   - m_Id: 5170118661
@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5191090199
-    m_Localized: RESTAURAR COMPRAS
+    m_Localized: Restaurar compras
     m_Metadata:
       m_Items: []
   - m_Id: 5191090200
@@ -91,15 +91,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5191090202
-    m_Localized: "POL\xCDTICA DE PRIVACIDAD"
+    m_Localized: "pol\xEDtica de privacidad"
     m_Metadata:
       m_Items: []
   - m_Id: 5170118663
-    m_Localized: No disponible
+    m_Localized: NO DISPONIBLE
     m_Metadata:
       m_Items: []
   - m_Id: 5191090178
-    m_Localized: CAPACIDAD
+    m_Localized: Capacidad de Carga
     m_Metadata:
       m_Items: []
   - m_Id: 5191090186
@@ -191,11 +191,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039236
-    m_Localized: Ordenados
+    m_Localized: ORDENADOS
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039237
-    m_Localized: ordenados
+    m_Localized: ORDENADOS
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039238
@@ -203,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039239
-    m_Localized: restantes
+    m_Localized: Restantes
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039240
@@ -219,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039243
-    m_Localized: En mano
+    m_Localized: Inventario
     m_Metadata:
       m_Items: []
   - m_Id: 5123981316
@@ -303,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039252
-    m_Localized: RECOGIDOS
+    m_Localized: Recolectado
     m_Metadata:
       m_Items: []
   - m_Id: 5077843986
@@ -323,7 +323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5098815499
-    m_Localized: Dinero insuficiente
+    m_Localized: No hay suficiente dinero
     m_Metadata:
       m_Items: []
   - m_Id: 5103009794
@@ -560,8 +560,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039296
-    m_Localized: 'En ordenador: WASD para moverte y arrastra para mirar. Ajusta la
-      sensibilidad en Ajustes.'
+    m_Localized: "En ordenador: usa WASD para moverte y arrastra para mirar alrededor.
+      Ajusta la sensibilidad de c\xE1mara en Ajustes."
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039297
@@ -662,7 +662,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039319
-    m_Localized: "Sensibilidad de c\xE1mara"
+    m_Localized: "SENSIBILIDAD DE C\xC1MARA"
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039320
@@ -738,7 +738,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5040095239
-    m_Localized: "\xA1Recompensa a\xF1adida!"
+    m_Localized: "\xA1Recompensa Agregada!"
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039338
@@ -782,7 +782,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039346
-    m_Localized: Capacidad
+    m_Localized: CAPACIDAD
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039347
@@ -798,7 +798,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039350
-    m_Localized: DINERO
+    m_Localized: Dinero
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039351
@@ -810,7 +810,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039353
-    m_Localized: Espacio
+    m_Localized: ESPACIO
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039354
@@ -818,7 +818,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039355
-    m_Localized: PAQUETE GRANDE
+    m_Localized: Paquete Grande
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039356
@@ -874,7 +874,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039367
-    m_Localized: estante
+    m_Localized: ESTANTE
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039368
@@ -958,7 +958,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039388
-    m_Localized: "Bombona de ox\xEDgeno"
+    m_Localized: "Botella de ox\xEDgeno"
     m_Metadata:
       m_Items: []
   - m_Id: 8216963039389
@@ -1102,7 +1102,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89665032536065
-    m_Localized: GUARDAR
+    m_Localized: Guardar
     m_Metadata:
       m_Items: []
   - m_Id: 89665032536066
@@ -1158,7 +1158,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 119384100683777
-    m_Localized: Venda en carrete
+    m_Localized: Rollo de venda
     m_Metadata:
       m_Items: []
   - m_Id: 119384100683778
@@ -1186,7 +1186,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 119384100683784
-    m_Localized: "Raci\xF3n en paquete verde"
+    m_Localized: Paquete de raciones verde
     m_Metadata:
       m_Items: []
   - m_Id: 119384100683785
@@ -1314,15 +1314,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 363709468360704
-    m_Localized: TAREA
+    m_Localized: OBJETIVO
     m_Metadata:
       m_Items: []
   - m_Id: 415328998375424
-    m_Localized: SEARCH resalta los objetos sueltos iguales al que sostienes.
+    m_Localized: BUSCAR resalta los objetos sueltos iguales al que sostienes.
     m_Metadata:
       m_Items: []
   - m_Id: 415329031929856
-    m_Localized: "MAGNET atrae m\xE1s objetos iguales al que sostienes hasta llenar
+    m_Localized: "IM\xC1N atrae m\xE1s objetos iguales al que sostienes hasta llenar
       tus manos."
     m_Metadata:
       m_Items: []
@@ -1332,7 +1332,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 419138730835968
-    m_Localized: VELOCIDAD
+    m_Localized: Velocidad de Movimiento
     m_Metadata:
       m_Items: []
   - m_Id: 428718248542208
@@ -1384,10 +1384,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 454837408481284
-    m_Localized: 'Conservas dinero, herramientas, capacidad
-
-      e historial de
-      partidas completadas.'
+    m_Localized: "Efectivo, herramientas, mejoras de capacidad y\nel historial de
+      finalizaci\xF3n permanece guardado."
     m_Metadata:
       m_Items: []
   - m_Id: 454837408481285
@@ -1411,17 +1409,451 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2612985347031040
-    m_Localized: SEARCH resalta objetos iguales durante al menos 30 segundos.
+    m_Localized: BUSCAR resalta objetos iguales durante al menos 30 segundos.
     m_Metadata:
       m_Items: []
   - m_Id: 2612985347031041
-    m_Localized: "MAGNET recoge objetos iguales. \xBFManos llenas? Coloca o suelta
+    m_Localized: "IM\xC1N recoge objetos iguales. \xBFManos llenas? Coloca o suelta
       uno."
     m_Metadata:
       m_Items: []
   - m_Id: 2612985347031042
     m_Localized: "Pulsa + para comprar espacios o ver un anuncio. \xBFSin dinero?
-      USE CASH abre la tienda."
+      USAR DINERO abre la tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945628909846528
+    m_Localized: Elige tu idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258560
+    m_Localized: APLICAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258561
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258562
+    m_Localized: Sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258563
+    m_Localized: "M\xDASICA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258564
+    m_Localized: "VIBRACI\xD3N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258565
+    m_Localized: RATAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258566
+    m_Localized: EN PAUSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258567
+    m_Localized: Comprar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258568
+    m_Localized: TIENDA ABIERTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258569
+    m_Localized: NO, GRACIAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258570
+    m_Localized: MEJOR VALOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258571
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258572
+    m_Localized: REINTENTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258573
+    m_Localized: "SIN CONEXI\xD3N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258574
+    m_Localized: OPCIONES DE PRIVACIDAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258575
+    m_Localized: "CLASIFICACI\xD3N DE LABORATORIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258576
+    m_Localized: "USOS DEL IM\xC1N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258577
+    m_Localized: "USOS DE B\xDASQUEDA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258578
+    m_Localized: RANURAS PARA TRANSPORTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258579
+    m_Localized: "GR\xC1FICOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258580
+    m_Localized: "CALIDAD GR\xC1FICA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258581
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258582
+    m_Localized: BAJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258583
+    m_Localized: MEDIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258584
+    m_Localized: ALTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258585
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258586
+    m_Localized: BAJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258587
+    m_Localized: MEDIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258588
+    m_Localized: ALTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258589
+    m_Localized: 'Recomendado:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258590
+    m_Localized: 'Activo:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258591
+    m_Localized: 'TODO ENCONTRADO:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258592
+    m_Localized: Hecho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258593
+    m_Localized: Establecer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258594
+    m_Localized: "Toque ELEGIR para tomar este art\xEDculo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258595
+    m_Localized: Mirando un elemento cercano...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258596
+    m_Localized: "CAPACIDAD es la cantidad de art\xEDculos que puedes llevar. El
+      + ofrece espacios adicionales para dinero en efectivo o un anuncio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258597
+    m_Localized: "Cada estante tiene capacidad para un tipo de art\xEDculo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258598
+    m_Localized: "Seleccione un art\xEDculo transportado para guiar la B\xDASQUEDA
+      y el IM\xC1N."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258599
+    m_Localized: "Utilice + al lado de Art\xEDculos recopilados para agregar ranuras
+      de transporte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258600
+    m_Localized: "Comprobando conexi\xF3n..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258601
+    m_Localized: "Comprobando conexi\xF3n..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258602
+    m_Localized: "Conect\xE1ndose a la tienda..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258603
+    m_Localized: Contactando con la tienda...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258604
+    m_Localized: Restaurando compras...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258605
+    m_Localized: Compras restauradas. Anuncios eliminados.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258606
+    m_Localized: No hay compras para restaurar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258607
+    m_Localized: "La restauraci\xF3n fall\xF3. Int\xE9ntelo m\xE1s tarde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258608
+    m_Localized: "Restauraci\xF3n cancelada o fallida. Por favor int\xE9ntalo de
+      nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258609
+    m_Localized: "Las opciones de privacidad de anuncios se abren en dispositivos
+      m\xF3viles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258610
+    m_Localized: Se requiere Internet para jugar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258611
+    m_Localized: Vuelve a conectarte y luego toca REINTENTAR.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258612
+    m_Localized: "Comprobando conexi\xF3n a Internet..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258613
+    m_Localized: Espere o toque REINTENTAR.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258614
+    m_Localized: Tu progreso se guarda. Vuelva a conectarse para continuar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258615
+    m_Localized: Comparte tu experiencia en la tienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258616
+    m_Localized: "Sus comentarios nos ayudan a mejorar la clasificaci\xF3n de laboratorio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258617
+    m_Localized: "\xA1Has ordenado todos los elementos de este laboratorio!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258618
+    m_Localized: "No se pudo guardar la nueva ejecuci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258619
+    m_Localized: Su laboratorio completo no ha cambiado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258620
+    m_Localized: "Por favor int\xE9ntalo de nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258621
+    m_Localized: "La compra a\xFAn est\xE1 pendiente. Puedes seguir jugando; La entrega
+      finalizar\xE1 cuando la tienda responda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258622
+    m_Localized: "Compra pendiente. Su recompensa ser\xE1 entregada despu\xE9s de
+      la confirmaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258623
+    m_Localized: 'BAJO: objetivo de 30 FPS, sin sombras en tiempo real'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258624
+    m_Localized: 'MEDIO / ALTO: objetivo de 60 FPS'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258625
+    m_Localized: Auto elige una calidad inicial para su dispositivo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258626
+    m_Localized: "\xBFManos llenas? Colocar o soltar un art\xEDculo. SOLTAR libera
+      un elemento seleccionado por toque."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258627
+    m_Localized: "Toque una categor\xEDa de inventario para seleccionarla. Apunta
+      a un estante verde y toca COLOCAR para enviar los art\xEDculos que coinciden
+      en sus ranuras disponibles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258628
+    m_Localized: "El fantasma muestra la primera ranura. El primer art\xEDculo asigna
+      todo el bastidor. Recoge todos sus elementos de nuevo para restablecerlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258629
+    m_Localized: "B\xDASQUEDA describe los elementos sueltos coincidentes durante
+      al menos 30 segundos. IM\xC1N recopila elementos coincidentes en espacios libres."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258630
+    m_Localized: "Compre herramientas y m\xE1quinas tragamonedas con efectivo o mire
+      un anuncio. \xBFPoco efectivo? USAR DINERO abre la Tienda. EL PROGRESO DEL
+      ART\xCDCULO muestra lo que queda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258631
+    m_Localized: "Se agot\xF3 el tiempo de conexi\xF3n de privacidad. Reintentando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258632
+    m_Localized: 'Bastidores organizados: elementos coincidentes movidos juntos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258633
+    m_Localized: usos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258634
+    m_Localized: Espacios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258635
+    m_Localized: Dinero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258636
+    m_Localized: TODO ENCONTRADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258637
+    m_Localized: SOLTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258638
+    m_Localized: "\xA1Gracias por jugar!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258639
+    m_Localized: VER ANUNCIO +50 EN EFECTIVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258640
+    m_Localized: "TAMA\xD1O DE ACCI\xD3N 100%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258641
+    m_Localized: "IM\xC1N +"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258642
+    m_Localized: "TAMA\xD1O DEL JOYSTICK 100%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258643
+    m_Localized: "Art\xEDculos recolectados 0 / 10"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258644
+    m_Localized: BUSCAR +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258645
+    m_Localized: VELOCIDAD DE MOVIMIENTO 1.00x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258646
+    m_Localized: Efectivo, herramientas, mejoras de capacidad y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258647
+    m_Localized: "el historial de finalizaci\xF3n permanece guardado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452864
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452865
+    m_Localized: Elige tu idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452866
+    m_Localized: APLICAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797837205504
+    m_Localized: TODOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797992394752
+    m_Localized: USAR DINERO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950117935005696
+    m_Localized: EN MANO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280384
+    m_Localized: MANOS VACIAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280385
+    m_Localized: "Cantidad de B\xFAsquedas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280386
+    m_Localized: Cantidad de Imanes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280387
+    m_Localized: Aumente su capacidad de carga permanente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280388
+    m_Localized: Oferta con Dinero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280389
+    m_Localized: Oferta de Anuncio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280390
+    m_Localized: "v\xEDdeo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843983
+    m_Localized: "SELECCIONAR ART\xCDCULO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175616
+    m_Localized: Tutorial completo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6956587795726336
+    m_Localized: Ordena objetos nuevos para obtener una recompensa
     m_Metadata:
       m_Items: []
   references:

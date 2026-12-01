@@ -60,7 +60,7 @@ namespace LabSorting.Prototype
             }
             finally{blocked=false;delivery.Retry();delivery.Flush();Writer(s,new DurableSaveWriter(s.SavePath));}
             Check(s.Restore(before),"Restore enclosing test checkpoint");s.Save();Check(s.FlushSaves(),"Enclosing checkpoint durable");
-            Check(LabLocalization.EnglishOnly&&UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code=="en","English-only release uses English");LabLocalization.NextLanguage();Check(UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code=="en","Language switching disabled for current release");
+            Check(!LabLocalization.EnglishOnly&&UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.Locales.Count==15,"All 15 language choices remain available after save recovery");
         }
     }
 }

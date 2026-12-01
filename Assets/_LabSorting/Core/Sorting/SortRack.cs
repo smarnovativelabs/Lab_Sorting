@@ -44,6 +44,8 @@ namespace LabSorting.Sorting
         public Material neutral, valid, invalid, compatible;
         [Tooltip("Rack body mesh for the guide outline. Static batching swaps MeshFilter meshes for a combined mesh at runtime.")]
         public Mesh outlineMesh;
+        [Tooltip("Fill eye-level shelves and front rows first. Capacity and saved slot IDs stay unchanged.")]
+        public bool readablePlacement;
         public bool CompatibleHint {get;private set;}
         ItemDefinition previewType;
         RackTargetFeedback targetFeedback;
@@ -121,20 +123,34 @@ namespace LabSorting.Sorting
             if(index<0 || index>=CapacityFor(type)) throw new ArgumentOutOfRangeException(nameof(index));
             var shelfEuler=type?Quaternion.Euler(type.shelfEuler):Quaternion.identity;
             if(!SizeBased) { var slot=slots[index]; return new Pose(slot.position,slot.rotation*shelfEuler); }
-            for(int i=0;i<shelves.Length;i++)
+            for(int order=0;order<shelves.Length;order++)
             {
+                int i=ShelfAtOrder(order);
                 if(!Layout(type,i,out var grid)) continue;
                 int count=grid.columns*grid.rows;
                 if(index>=count) { index-=count; continue; }
                 var shelf=shelves[i]; var b=grid.bounds;
-                // Fill the back row first, left to right as seen from the front (-Z). Spread evenly over the shelf.
+                // Readable racks fill front rows first; legacy layouts retain their back-first order.
                 int row=index/grid.columns, column=index%grid.columns;
                 float x=grid.columns>1?Mathf.Lerp(shelf.x.x+b.extents.x,shelf.x.y-b.extents.x,column/(float)(grid.columns-1)):(shelf.x.x+shelf.x.y)*.5f;
-                float z=grid.rows>1?Mathf.Lerp(shelf.z.y-b.extents.z,shelf.z.x+b.extents.z,row/(float)(grid.rows-1)):(shelf.z.x+shelf.z.y)*.5f;
+                float z=grid.rows>1?Mathf.Lerp(shelf.z.y-b.extents.z,shelf.z.x+b.extents.z,(readablePlacement?grid.rows-1-row:row)/(float)(grid.rows-1)):
+                    readablePlacement?shelf.z.x+b.extents.z:(shelf.z.x+shelf.z.y)*.5f;
                 var local=new Vector3(x-b.center.x,shelf.height+SurfaceOffset-b.min.y,z-b.center.z);
                 return new Pose(transform.TransformPoint(local),transform.rotation*grid.rotation);
             }
             throw new ArgumentOutOfRangeException(nameof(index),"Rack point "+index+" does not exist for "+(type?type.displayName:"no type"));
+        }
+        int ShelfAtOrder(int order)
+        {
+            if(!readablePlacement)return order;
+            // Stable ranking without allocations; shelf count is small. Prefer roughly waist height.
+            for(int i=0;i<shelves.Length;i++)
+            {
+                float score=Mathf.Abs(shelves[i].height-1.0f);int rank=0;
+                for(int j=0;j<shelves.Length;j++){float other=Mathf.Abs(shelves[j].height-1.0f);if(other<score||(other==score&&j<i))rank++;}
+                if(rank==order)return i;
+            }
+            return order;
         }
         bool Layout(ItemDefinition type,int shelfIndex,out Grid grid)
         {
@@ -157,8 +173,9 @@ namespace LabSorting.Sorting
             if(!SizeBased){delay=Capacity>1?index*1.05f/(Capacity-1):0;return;}
             int totalRows=0,rowStart=0;
             for(int i=0;i<shelves.Length;i++)if(Layout(Type,i,out var g))totalRows+=g.rows;
-            for(int i=0;i<shelves.Length;i++)
+            for(int order=0;order<shelves.Length;order++)
             {
+                int i=ShelfAtOrder(order);
                 if(!Layout(Type,i,out var g))continue;
                 int count=g.columns*g.rows;
                 if(index>=count){index-=count;rowStart+=g.rows;continue;}
@@ -188,7 +205,7 @@ namespace LabSorting.Sorting
             RackLabelDepth.Apply(label);
             label.text=ratsOnly?"RATS\n"+Count+" / "+Capacity:Type?Type.displayName+"\n"+Count+" / "+Capacity:SizeBased?"EMPTY / NEW ITEM":"EMPTY / NEW ITEM\n0 / "+Capacity;
             if(AvailabilityHint.Length>0)label.text+="  |  "+AvailabilityHint;
-            label.text=LabSorting.Services.LabLocalization.Text(label.text);
+            LabSorting.UI.LabLocalizedWorldText.Apply(label,label.text);
             languageRevision=LabSorting.Services.LabLocalization.Revision;
         }
         public void SetCompatibleHint(bool value){if(CompatibleHint==value)return;CompatibleHint=value;ApplyIndicator();}

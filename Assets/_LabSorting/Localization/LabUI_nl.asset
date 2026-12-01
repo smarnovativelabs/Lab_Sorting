@@ -1,0 +1,1867 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: LabUI_nl
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 373158e928ff66144a66e092cf5965be, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5031706625
+    m_Localized: "Lab laden\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5040095239
+    m_Localized: Beloning toegevoegd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843973
+    m_Localized: Selecteer eerst een gedragen item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843974
+    m_Localized: 'Zoekopdracht al actief: kosteloos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843977
+    m_Localized: Ontvang zoekopdrachten met contant geld, een beloonde advertentie
+      of in de winkel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843981
+    m_Localized: 'Voorraad vol: er is geen magneetgebruik verbruikt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843984
+    m_Localized: Wacht tot het ophalen is voltooid. Er zijn geen kosten aan verbonden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843986
+    m_Localized: GEEN PASSEND VOORWERP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843987
+    m_Localized: Ontvang magneetgebruik met contant geld, een beloonde advertentie
+      of in de winkel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843988
+    m_Localized: "Er wordt niets verzameld \u2013 geen kosten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843991
+    m_Localized: "Maximale capaciteit bereikt \u2014 geen kosten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843992
+    m_Localized: Ontvang een slot met contant geld, een beloonde advertentie of de
+      winkel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082038272
+    m_Localized: KORTE DOELEN VOLTOOID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232576
+    m_Localized: Sorteerdoel voltooid!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232577
+    m_Localized: Rek compleet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815493
+    m_Localized: Eerste categorie compleet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815494
+    m_Localized: Lab 50% gesorteerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815495
+    m_Localized: Lab volledig gesorteerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815496
+    m_Localized: Voltooi elk itemtype
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815498
+    m_Localized: ALLE MIJLPALEN VOLTOOID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815499
+    m_Localized: NIET genoeg geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5103009794
+    m_Localized: Vooruitgang opgeslagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398400
+    m_Localized: Geen beschikbaar item binnen bereik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398401
+    m_Localized: 'Handen vol: plaats of gooi een voorwerp'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398404
+    m_Localized: Kies eerst een item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398405
+    m_Localized: Richt op een rek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398407
+    m_Localized: Rek vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398408
+    m_Localized: Te groot voor dit rek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5123981316
+    m_Localized: VOL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175617
+    m_Localized: LAAT LOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175618
+    m_Localized: TOSS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564224
+    m_Localized: Selecteer artikel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564232
+    m_Localized: CAPACITEIT MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564235
+    m_Localized: ZOEKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564236
+    m_Localized: MAGNEET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564237
+    m_Localized: DRAAI OM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564240
+    m_Localized: VOOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118661
+    m_Localized: ADVERTENTIES VERWIJDERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118663
+    m_Localized: NIET BESCHIKBAAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507269
+    m_Localized: INSTELLINGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507270
+    m_Localized: WELKOM BIJ LAB SORTEREN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507272
+    m_Localized: Laten we sorteren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507273
+    m_Localized: Volgende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701570
+    m_Localized: leeg rek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701571
+    m_Localized: "Leeg rek \u2014 wijs het geselecteerde item toe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090176
+    m_Localized: Toegevoegd aan uw benodigdheden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090177
+    m_Localized: Er is niet genoeg geld of de capaciteit is vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090178
+    m_Localized: Draagcapaciteit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090186
+    m_Localized: MAXIMALE CAPACITEIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090187
+    m_Localized: GEBRUIK 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090189
+    m_Localized: PAK OP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090190
+    m_Localized: Plaatsen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090191
+    m_Localized: GOOI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090192
+    m_Localized: Rug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090193
+    m_Localized: OVERSLAAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090194
+    m_Localized: HOE TE SPELEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090195
+    m_Localized: HERHAAL-TUTORIAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090196
+    m_Localized: RESET INSTELLINGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090197
+    m_Localized: WINKEL & PRIVACY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090198
+    m_Localized: Verwijder Advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090199
+    m_Localized: Herstel Aankopen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090200
+    m_Localized: PROBEER VERBINDING OPNIEUW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090201
+    m_Localized: PRIVACYOPTIES VOOR ADVERTENTIES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090202
+    m_Localized: Privacybeleid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090203
+    m_Localized: 'Analyse: AAN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090204
+    m_Localized: 'Analyse: UIT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090205
+    m_Localized: 'Toeschrijving: AAN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090206
+    m_Localized: 'Toeschrijving: UIT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090207
+    m_Localized: 'Crashrapporten: AAN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090208
+    m_Localized: 'Crashrapporten: UIT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090209
+    m_Localized: Markeer het geselecteerde itemtype ergens in het lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090210
+    m_Localized: Breng bijpassende losse items in handen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090211
+    m_Localized: "Voeg \xE9\xE9n permanent draagslot toe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090212
+    m_Localized: Gebruik contant geld voor zoek-, magneet- en extra draagvakken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216912707584
+    m_Localized: VORIGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844928
+    m_Localized: KRIJG HET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844929
+    m_Localized: VERDER ONTDEKKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844930
+    m_Localized: LAB GEORGANISEERD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039232
+    m_Localized: ITEM VOORUITGANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039233
+    m_Localized: ITEMS GESORTEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039234
+    m_Localized: ITEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039235
+    m_Localized: GESORTEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039236
+    m_Localized: GESORTEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039237
+    m_Localized: GESORTEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039238
+    m_Localized: Resterend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039239
+    m_Localized: Resterend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039240
+    m_Localized: in de hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039241
+    m_Localized: GESELECTEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039242
+    m_Localized: SELECTEER EEN ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039243
+    m_Localized: Inventaris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039244
+    m_Localized: VRIJE VAKKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039245
+    m_Localized: VRIJ VAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039246
+    m_Localized: LEEG / NIEUW ARTIKEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039247
+    m_Localized: Verkeerd artikel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039248
+    m_Localized: Dit rek houdt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039249
+    m_Localized: Geen voorwerpen op de vloer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039250
+    m_Localized: resterend - geen kosten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039251
+    m_Localized: beschikbaar - gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039252
+    m_Localized: Verzameld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039253
+    m_Localized: Magneet verzameld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039254
+    m_Localized: "Capaciteit ge\xFCpgraded naar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039255
+    m_Localized: "Opslaan uitgesteld \u2014 opnieuw proberen. Houd het spel open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039256
+    m_Localized: Geplukt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039257
+    m_Localized: Geselecteerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039258
+    m_Localized: Geplaatst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039259
+    m_Localized: Gelaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039260
+    m_Localized: Mooi schot!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039261
+    m_Localized: Hersteld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039262
+    m_Localized: verloren voorwerp(en) naar het veilige gebied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039263
+    m_Localized: BONUSDOEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039264
+    m_Localized: Sorteer nieuwe artikelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039265
+    m_Localized: CAPACITEIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039266
+    m_Localized: VAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039267
+    m_Localized: weinig contant geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039268
+    m_Localized: LINKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039269
+    m_Localized: JUIST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039270
+    m_Localized: Selecteer een artikel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039271
+    m_Localized: "categorie\xEBn georganiseerd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039272
+    m_Localized: mijlpalen ontgrendeld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039273
+    m_Localized: Contant saldo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039274
+    m_Localized: Voltooiingsmijlpaal veiliggesteld!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039275
+    m_Localized: Gebruik de joystick om door het laboratorium te lopen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039276
+    m_Localized: Sleep aan de rechterkant van het scherm om rond te kijken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039277
+    m_Localized: sleep met muis of touchpad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039278
+    m_Localized: Tik op KIES om het item te pakken waar je op mikt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039279
+    m_Localized: Richt de + op een voorwerp op de vloer. PAK OP verschijnt wanneer
+      je hem kunt pakken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039280
+    m_Localized: Haal eerst een artikel op.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039281
+    m_Localized: Tik op PLAATS. Het eerste item in een rek bepaalt wat er in dat
+      rek past.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039282
+    m_Localized: Loop naar het gemarkeerde rek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039283
+    m_Localized: m), richt dan de + ergens op.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039284
+    m_Localized: Zoek een leeg rek op deze verdieping, of een rek met hetzelfde item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039285
+    m_Localized: Haal eerst een ander artikel op.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039286
+    m_Localized: "Tik op LAAT LOS om \xE9\xE9n item voorzichtig naar voren te gooien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039287
+    m_Localized: Je item zakt naar voren als er ruimte is.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039288
+    m_Localized: Leuk! Dit rek bevat nu dat itemtype.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039289
+    m_Localized: "LAAT LOS gooit \xE9\xE9n item voorzichtig naar voren. Selecteer
+      een type in uw hand om ZOEKEN of MAGNEET te gebruiken. Ontvang tools met contant
+      geld, optionele beloningsvideo's of in de winkel. Tik op BEKREGEN om door te
+      gaan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039290
+    m_Localized: Goed gedaan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039291
+    m_Localized: Sorteer nu elk item om het lab te voltooien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039292
+    m_Localized: STAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039293
+    m_Localized: STELLING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039294
+    m_Localized: BEWEGEN & KIJKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039295
+    m_Localized: Gebruik de linkerjoystick om te bewegen. Sleep de rechterkant om
+      rond te kijken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039296
+    m_Localized: 'Op de computer: beweeg met WASD en sleep om rond te kijken. Pas
+      de cameragevoeligheid aan in Instellingen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039297
+    m_Localized: KIES & DROP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039298
+    m_Localized: "Richt op een omlijnd item. Tik op KIES voor \xE9\xE9n item, of
+      houd ingedrukt om meer van dat type te verzamelen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039299
+    m_Localized: "Handen beginnen met 10 slots. LAAT LOS laat \xE9\xE9n geselecteerd
+      item per tik vallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039300
+    m_Localized: SORTEER UW REKKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039301
+    m_Localized: Tik op een voorraadcategorie om deze te selecteren. Richt op een
+      groen rek en tik op Plaatsen of houd deze ingedrukt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039302
+    m_Localized: Het eerste item wijst het hele rek toe. Kies een back-up van alle
+      items om deze opnieuw in te stellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039303
+    m_Localized: GEREEDSCHAPPEN & BELONINGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039304
+    m_Localized: ZOEK en MAGNEET gebruiken de door u geselecteerde categorie overal
+      in het laboratorium. Volledige handen brengen nooit kosten in rekening voor
+      de magneet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039305
+    m_Localized: Kleine mijlpaalbeloningen helpen je vooruitgang te boeken. Ontvang
+      tools met contant geld, optionele beloningsvideo's of in de winkel. ITEM VOORTGANG
+      laat zien wat er overblijft.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039306
+    m_Localized: Wijzigingen worden automatisch opgeslagen. Sluit dit paneel om uw
+      kijksnelheid te testen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039307
+    m_Localized: Alleen bedieningselementen voor wijzigingen en feedback resetten;
+      de sorteervoortgang blijft veilig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039308
+    m_Localized: Het resterende omvat vloeritems en items in je hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039309
+    m_Localized: Advertenties verwijderen schakelt automatische advertenties uit.
+      Beloningsvideo's blijven optioneel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039310
+    m_Localized: 'Offline: sorteren is nog steeds mogelijk.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039311
+    m_Localized: Taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039312
+    m_Localized: Analyses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039313
+    m_Localized: Toeschrijving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039314
+    m_Localized: Crashrapporten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039315
+    m_Localized: 'GELUID: AAN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039316
+    m_Localized: 'GELUID: UIT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039317
+    m_Localized: 'HAPTIEK: AAN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039318
+    m_Localized: 'HAPTICS: UIT'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039319
+    m_Localized: CAMERAGEVOELIGHEID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039320
+    m_Localized: langzaam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039321
+    m_Localized: standaard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039322
+    m_Localized: snel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039323
+    m_Localized: Winkel niet beschikbaar. Probeer het later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039324
+    m_Localized: Winkel niet beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039325
+    m_Localized: Aankoop geannuleerd of mislukt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039326
+    m_Localized: Aankoop in afwachting van goedkeuring.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039327
+    m_Localized: Aankoop afgeleverd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039328
+    m_Localized: Aankoopbevestiging in behandeling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039329
+    m_Localized: Kan openstaande aankopen niet herstellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039330
+    m_Localized: Levering van aankoop in afwachting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039331
+    m_Localized: Advertenties verwijderd. Optionele beloningsvideo's blijven beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039332
+    m_Localized: Aankoop opslaan. De bezorging wordt opnieuw geprobeerd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039333
+    m_Localized: Aankoopverificatie in behandeling. Probeer het later opnieuw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039334
+    m_Localized: Winkel openen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039335
+    m_Localized: Er is geen video beschikbaar of de capaciteit is vol.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039336
+    m_Localized: Beloningsvideo bekijken...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039337
+    m_Localized: Video niet beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039338
+    m_Localized: Beloning sparen. Wacht alstublieft.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039339
+    m_Localized: Video gesloten. Beloning vereist voltooiing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039340
+    m_Localized: Video kon niet worden afgespeeld. Geen beloning gebruikt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039341
+    m_Localized: Winkel niet beschikbaar of al in bezit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039342
+    m_Localized: Herstel aangevraagd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039343
+    m_Localized: Herstellen niet beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039344
+    m_Localized: Herstelverificatie in behandeling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039345
+    m_Localized: Video- en winkelaanbiedingen zijn momenteel niet beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039346
+    m_Localized: CAPACITEIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039347
+    m_Localized: Slottokens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039348
+    m_Localized: 'Gebruikt in eigendom:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039349
+    m_Localized: Contant geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039350
+    m_Localized: Contant geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039351
+    m_Localized: Zoeken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039352
+    m_Localized: Magneet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039353
+    m_Localized: VAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039354
+    m_Localized: KOOP 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039355
+    m_Localized: Groot Pakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039356
+    m_Localized: PAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039357
+    m_Localized: BEEK AD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039358
+    m_Localized: GEBRUIK VOOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039359
+    m_Localized: 1 toegevoegd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039360
+    m_Localized: Ontvangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039361
+    m_Localized: 'Zoeken:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039362
+    m_Localized: op de vloer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039363
+    m_Localized: gevonden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039364
+    m_Localized: Ten eerste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039365
+    m_Localized: artikelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039366
+    m_Localized: TOSS erin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039367
+    m_Localized: STELLING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039368
+    m_Localized: Antibioticum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039369
+    m_Localized: Verbandrollen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039370
+    m_Localized: Batterijen groot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039371
+    m_Localized: Batterijen Klein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039372
+    m_Localized: Bloedzak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039373
+    m_Localized: Bloedmonsterbuisje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039374
+    m_Localized: Desinfecterende spray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039375
+    m_Localized: Noodgereedschapsset Blauw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039376
+    m_Localized: Noodgereedschapsset Groen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039377
+    m_Localized: Gezichtsmasker doos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039378
+    m_Localized: EHBO doos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039379
+    m_Localized: Zaklamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039380
+    m_Localized: Voedselrantsoenen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039381
+    m_Localized: Gasmasker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039382
+    m_Localized: Flessen handdesinfecterend middel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039383
+    m_Localized: IV-zak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039384
+    m_Localized: Medische testkit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039385
+    m_Localized: Medicijnfles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039386
+    m_Localized: Grote microscoop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039387
+    m_Localized: Microscoop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039388
+    m_Localized: Zuurstoffles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039389
+    m_Localized: Pijnstiller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039390
+    m_Localized: Eiwitreep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039391
+    m_Localized: Radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039392
+    m_Localized: Chirurgische handschoenendoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039393
+    m_Localized: Reageerbuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039394
+    m_Localized: Thermische deken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039395
+    m_Localized: Thermometer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039396
+    m_Localized: Vitamine fles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039397
+    m_Localized: Portofoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039398
+    m_Localized: Waterzuivering
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755960463360
+    m_Localized: CAMERAGEVOELIGHEID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753684721664
+    m_Localized: Vakken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636224
+    m_Localized: verloren voorwerpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636225
+    m_Localized: verloren voorwerp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636226
+    m_Localized: naar het veilige gebied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636227
+    m_Localized: WASD beweeg / sleep naar rechts om te kijken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636228
+    m_Localized: E-pick / F-plaats / Q-drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636229
+    m_Localized: Tabcyclus vastgehouden item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636230
+    m_Localized: R zoeken / M magneet / U upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636231
+    m_Localized: Kan het lab niet laden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657347518464
+    m_Localized: Kies een item en wijs vervolgens een leeg rek toe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238720
+    m_Localized: Privacyservice niet beschikbaar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238721
+    m_Localized: Voor deze sessie is geen privacyformulier vereist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18270999134208
+    m_Localized: BOVENVERDIEPING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660160
+    m_Localized: LAGERE VERDIEPING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660161
+    m_Localized: DEZELFDE VERDIEPING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660162
+    m_Localized: HIER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660163
+    m_Localized: Categorie compleet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966596620288
+    m_Localized: DOEL VOLTOOID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966634369024
+    m_Localized: nieuwe items voor de volgende beloning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665003175936
+    m_Localized: Pauze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536064
+    m_Localized: HERVATTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536065
+    m_Localized: Opslaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536066
+    m_Localized: WINKEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536067
+    m_Localized: GROOT GELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536068
+    m_Localized: Geen gedwongen advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536069
+    m_Localized: Prijzen worden verstrekt door uw winkel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536070
+    m_Localized: Verzamelde voorwerpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536071
+    m_Localized: 'Advertentie weergeven in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536072
+    m_Localized: Seconden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536073
+    m_Localized: Video voorbereiden...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536074
+    m_Localized: Video geannuleerd. Geen beloning gebruikt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626791063552
+    m_Localized: Portofoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626849783808
+    m_Localized: Microscoop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384067129344
+    m_Localized: Paarse antibioticadoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683776
+    m_Localized: Blauwe antibioticadoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683777
+    m_Localized: Verbandrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683778
+    m_Localized: Witte verbandrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683779
+    m_Localized: Blauwgroen maskerdoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683780
+    m_Localized: Paarse maskerdoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683781
+    m_Localized: Groene EHBO-doos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683782
+    m_Localized: Rode EHBO-doos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683783
+    m_Localized: "Cr\xE8merantsoenpakket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683784
+    m_Localized: Groen rantsoenpakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683785
+    m_Localized: Blauwe medicijnfles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683786
+    m_Localized: Rode medicijnfles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683787
+    m_Localized: Gele medicijnfles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683788
+    m_Localized: Zwarte zuurstofcilinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683789
+    m_Localized: Groene zuurstofcilinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878080
+    m_Localized: Gele pijnstillerdoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878081
+    m_Localized: Groene pijnstillerdoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878082
+    m_Localized: Gele Eiwitreep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878083
+    m_Localized: Rode Eiwitreep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878084
+    m_Localized: Compacte radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878085
+    m_Localized: Brede radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878086
+    m_Localized: Blauwe handschoenendoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878087
+    m_Localized: Witte handschoenendoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878088
+    m_Localized: Rode thermische deken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878089
+    m_Localized: Camo thermische deken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878090
+    m_Localized: Hoge vitaminebuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878091
+    m_Localized: Paarse vitaminefles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878092
+    m_Localized: Blauwe watertabletten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878093
+    m_Localized: Witte watertabletten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556049334272
+    m_Localized: BIJPASSENDE REK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443136
+    m_Localized: LEEG REK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443137
+    m_Localized: DRAAI LINKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443138
+    m_Localized: DRAAI RECHTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443139
+    m_Localized: VIND TRAP OMHOOG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443140
+    m_Localized: VIND TRAP NAAR BENEDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443141
+    m_Localized: VOLG DE GLOED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443142
+    m_Localized: TE VINDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443143
+    m_Localized: LAATSTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693898665984
+    m_Localized: ALLE VOORWERPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831808
+    m_Localized: 'Nog te sorteren:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831809
+    m_Localized: van
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363709468360704
+    m_Localized: DOEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415328998375424
+    m_Localized: ZOEKEN markeert losse items, zoals degene die je vasthoudt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929856
+    m_Localized: MAGNEET trekt meer van het item dat je vasthoudt naar binnen, totdat
+      je handen vol zijn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929857
+    m_Localized: Tik op + naast Verzamelde items om slots met contant geld of een
+      beloningsvideo toe te voegen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419138730835968
+    m_Localized: Bewegingssnelheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718248542208
+    m_Localized: BIJNA KLAAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290944
+    m_Localized: links om te sorteren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290945
+    m_Localized: 'Focus: maak een rek af'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290946
+    m_Localized: 'Nadruk:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635703963648
+    m_Localized: JOYSTICK-FORMAAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100992
+    m_Localized: ACTIE GROOTTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100993
+    m_Localized: WELKOM TERUG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837353955328
+    m_Localized: OPNIEUW SPELEN?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481280
+    m_Localized: LABORATORIUM VOLLEDIG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481281
+    m_Localized: Een nieuwe sorteerrun starten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481282
+    m_Localized: Items keren terug naar de vloer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481283
+    m_Localized: Rekken en voortgang resetten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481284
+    m_Localized: 'Geld, gereedschap, capaciteitsupgrades en
+
+      voltooiingsgeschiedenis
+      blijft opgeslagen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481285
+    m_Localized: BEGIN NIEUWE RUN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481286
+    m_Localized: rekken voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530471079936
+    m_Localized: SPEEL OPNIEUW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530504634368
+    m_Localized: BLIJF ONTDEKKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985258950656
+    m_Localized: Handen vol! Plaats of laat een item vallen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031040
+    m_Localized: ZOEK overzichten die overeenkomen met losse items gedurende minimaal
+      30 seconden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031041
+    m_Localized: MAGNEET verzamelt bijpassende items. Handen vol? Plaats of laat
+      een item vallen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031042
+    m_Localized: Tik op + om slots met contant geld te kopen of een advertentie te
+      bekijken. Weinig geld? GEBRUIK CONTANT GELD opent de winkel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945628909846528
+    m_Localized: Kies uw taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258560
+    m_Localized: TOEPASSEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258561
+    m_Localized: Taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258562
+    m_Localized: Geluid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258563
+    m_Localized: MUZIEK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258564
+    m_Localized: TRILLING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258565
+    m_Localized: RATTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258566
+    m_Localized: GEPAUZEERD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258567
+    m_Localized: Kopen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258568
+    m_Localized: OPEN WINKEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258569
+    m_Localized: NEE BEDANKT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258570
+    m_Localized: BESTE WAARDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258571
+    m_Localized: DOORGAAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258572
+    m_Localized: OPNIEUW PROBEREN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258573
+    m_Localized: GEEN VERBINDING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258574
+    m_Localized: PRIVACY KEUZES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258575
+    m_Localized: TARIEF LAB SORTEREN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258576
+    m_Localized: MAGNEET GEBRUIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258577
+    m_Localized: ZOEK GEBRUIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258578
+    m_Localized: DRAAG SLOTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258579
+    m_Localized: BEELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258580
+    m_Localized: GRAFISCHE KWALITEIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258581
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258582
+    m_Localized: LAAG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258583
+    m_Localized: GEMIDDELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258584
+    m_Localized: HOOG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258585
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258586
+    m_Localized: LAAG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258587
+    m_Localized: GEMIDDELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258588
+    m_Localized: HOOG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258589
+    m_Localized: 'Aanbevolen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258590
+    m_Localized: 'Actief:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258591
+    m_Localized: 'ALLES GEVONDEN:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258592
+    m_Localized: Klaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258593
+    m_Localized: Ga zitten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258594
+    m_Localized: Tik op KIES om dit item te pakken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258595
+    m_Localized: Kijkend naar een item in de buurt...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258596
+    m_Localized: CAPACITEIT is het aantal items dat u kunt vervoeren. De + biedt
+      extra slots voor contant geld of een advertentie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258597
+    m_Localized: "Elk rek bevat \xE9\xE9n itemtype."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258598
+    m_Localized: Selecteer een gedragen item om ZOEKEN en MAGNEET te begeleiden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258599
+    m_Localized: Gebruik + naast Verzamelde voorwerpen om draagvakken toe te voegen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258600
+    m_Localized: "Verbinding controleren\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258601
+    m_Localized: Verbinding controleren...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258602
+    m_Localized: Verbinding maken met winkel...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258603
+    m_Localized: Contact opnemen met winkel...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258604
+    m_Localized: Aankopen herstellen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258605
+    m_Localized: Aankopen hersteld. Advertenties verwijderd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258606
+    m_Localized: Geen aankopen om te herstellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258607
+    m_Localized: Herstellen mislukt. Probeer het later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258608
+    m_Localized: Herstel geannuleerd of mislukt. Probeer het opnieuw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258609
+    m_Localized: Opties voor advertentieprivacy zijn geopend op mobiele apparaten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258610
+    m_Localized: Om te spelen is internet nodig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258611
+    m_Localized: Maak opnieuw verbinding en tik op OPNIEUW PROBEREN.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258612
+    m_Localized: Internetverbinding controleren...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258613
+    m_Localized: Een ogenblik geduld of tik op OPNIEUW PROBEREN.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258614
+    m_Localized: Je voortgang wordt opgeslagen. Maak opnieuw verbinding om door te
+      gaan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258615
+    m_Localized: Deel uw ervaring in de winkel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258616
+    m_Localized: Uw feedback helpt ons Lab Sorting te verbeteren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258617
+    m_Localized: Je hebt elk item in dit lab gesorteerd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258618
+    m_Localized: Kan de nieuwe run niet opslaan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258619
+    m_Localized: Je ingevulde lab blijft ongewijzigd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258620
+    m_Localized: Probeer het opnieuw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258621
+    m_Localized: De aankoop is nog in behandeling. Je kunt doorgaan met spelen; de
+      levering eindigt wanneer de winkel reageert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258622
+    m_Localized: Aankoop in behandeling. Uw beloning wordt na bevestiging geleverd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258623
+    m_Localized: 'LAAG: 30 FPS-doel, geen realtime schaduwen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258624
+    m_Localized: 'MEDIUM / HOOG: 60 FPS-doel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258625
+    m_Localized: Auto kiest een startkwaliteit voor uw apparaat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258626
+    m_Localized: "Handen vol? Plaats of laat een item vallen. LAAT LOS geeft \xE9\xE9n
+      geselecteerd item per tik vrij."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258627
+    m_Localized: Tik op een voorraadcategorie om deze te selecteren. Richt op een
+      groen rek en tik op PLAATS om bijpassende gedragen items naar de beschikbare
+      plekken te sturen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258628
+    m_Localized: Het spook toont het eerste slot. Het eerste item wijst het hele
+      rek toe. Kies een back-up van alle items om deze opnieuw in te stellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258629
+    m_Localized: ZOEK overzichten die overeenkomen met losse items gedurende minimaal
+      30 seconden. MAGNEET verzamelt overeenkomende items in vrije slots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258630
+    m_Localized: Koop gereedschap en slots met contant geld of bekijk een advertentie.
+      Weinig geld? GEBRUIK CONTANT GELD opent de winkel. ITEM VOORTGANG laat zien
+      wat er overblijft.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258631
+    m_Localized: Er is een time-out opgetreden voor de privacyverbinding. Opnieuw
+      proberen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258632
+    m_Localized: 'Rekken georganiseerd: bijpassende items samen verplaatst'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258633
+    m_Localized: gebruikt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258634
+    m_Localized: Vakken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258635
+    m_Localized: Contant geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258636
+    m_Localized: ALLES GEVONDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258637
+    m_Localized: LAAT LOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258638
+    m_Localized: Bedankt voor het spelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258639
+    m_Localized: KIJK ADVERTENTIE +50 CONTANT GELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258640
+    m_Localized: ACTIEGROOTTE 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258641
+    m_Localized: MAGNEET +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258642
+    m_Localized: JOYSTICK-FORMAAT 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258643
+    m_Localized: Verzamelde voorwerpen 0 / 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258644
+    m_Localized: ZOEKEN +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258645
+    m_Localized: BEWEGINGSSNELHEID 1,00x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258646
+    m_Localized: Geld, gereedschap, capaciteitsupgrades en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258647
+    m_Localized: voltooiingsgeschiedenis blijft opgeslagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452864
+    m_Localized: Taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452865
+    m_Localized: Kies uw taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452866
+    m_Localized: TOEPASSEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797837205504
+    m_Localized: ALLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797992394752
+    m_Localized: GEBRUIK GELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950117935005696
+    m_Localized: IN DE HAND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280384
+    m_Localized: HANDEN LEEG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280385
+    m_Localized: Aantal Zoekopdrachten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280386
+    m_Localized: Aantal Magneten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280387
+    m_Localized: Vergroot uw permanente draagcapaciteit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280388
+    m_Localized: Geldaanbod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280389
+    m_Localized: Advertentieaanbod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280390
+    m_Localized: filmpje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843983
+    m_Localized: SELECTEER ARTIKEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175616
+    m_Localized: Handleiding voltooid!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6956587795726336
+    m_Localized: Sorteer nieuwe voorwerpen om een beloning te verdienen
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

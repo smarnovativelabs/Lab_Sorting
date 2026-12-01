@@ -17,6 +17,9 @@ namespace LabSorting.Player
         public Rect HeldSafeRect {get;private set;}
         Camera heldCamera;
         Light heldLight;
+        // Ambient shading already lights carried models. A point light a few centimetres
+        // away overexposes their albedo/specular response, especially on mobile.
+        [Min(0)] public float heldFillIntensity=0;
         LabSorting.Sorting.SortItem displayedItem;
         Transform[] heldParts;
         int[] originalLayers;
@@ -35,7 +38,7 @@ namespace LabSorting.Player
             heldCamera.cullingMask=1<<heldLayer;heldCamera.useOcclusionCulling=false;
             var overlay=heldCamera.GetUniversalAdditionalCameraData();overlay.renderType=CameraRenderType.Overlay;overlay.renderPostProcessing=false;overlay.renderShadows=false;
             data.cameraStack.Add(heldCamera);
-            heldLight=go.AddComponent<Light>();heldLight.type=LightType.Point;heldLight.range=3;heldLight.intensity=.65f;heldLight.shadows=LightShadows.None;heldLight.cullingMask=1<<heldLayer;
+            heldLight=go.AddComponent<Light>();heldLight.type=LightType.Point;heldLight.range=3;heldLight.intensity=heldFillIntensity;heldLight.shadows=LightShadows.None;heldLight.cullingMask=1<<heldLayer;heldLight.enabled=false;
         }
         void RestoreHeldVisual()
         {
@@ -73,7 +76,7 @@ namespace LabSorting.Player
             {
                 heldCamera.enabled=active&&view.enabled;
                 heldCamera.aspect=view.aspect;heldCamera.fieldOfView=view.fieldOfView;heldCamera.nearClipPlane=view.nearClipPlane;heldCamera.farClipPlane=view.farClipPlane;
-                heldCamera.rect=view.rect;heldLight.enabled=heldCamera.enabled;
+                heldCamera.rect=view.rect;heldLight.intensity=heldFillIntensity;heldLight.enabled=heldCamera.enabled&&heldFillIntensity>0;
             }
         }
         void OnDisable()

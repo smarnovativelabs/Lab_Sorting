@@ -2135,6 +2135,425 @@ MonoBehaviour:
       opens the Store.
     m_Metadata:
       m_Items: []
+  - m_Id: 6945628909846528
+    m_Localized: Choose your language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258560
+    m_Localized: APPLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258561
+    m_Localized: LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258562
+    m_Localized: SOUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258563
+    m_Localized: MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258564
+    m_Localized: HAPTICS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258565
+    m_Localized: RATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258566
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258567
+    m_Localized: PURCHASE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258568
+    m_Localized: OPEN STORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258569
+    m_Localized: NO THANKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258570
+    m_Localized: BEST VALUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258571
+    m_Localized: CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258572
+    m_Localized: RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258573
+    m_Localized: NO CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258574
+    m_Localized: PRIVACY CHOICES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258575
+    m_Localized: RATE LAB SORTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258576
+    m_Localized: MAGNET USES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258577
+    m_Localized: SEARCH USES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258578
+    m_Localized: CARRY SLOTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258579
+    m_Localized: GRAPHICS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258580
+    m_Localized: GRAPHICS QUALITY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258581
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258582
+    m_Localized: LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258583
+    m_Localized: MEDIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258584
+    m_Localized: HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258585
+    m_Localized: Auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258586
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258587
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258588
+    m_Localized: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258589
+    m_Localized: 'Recommended:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258590
+    m_Localized: 'Active:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258591
+    m_Localized: 'ALL FOUND:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258592
+    m_Localized: DONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258593
+    m_Localized: Set down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258594
+    m_Localized: Tap PICK to grab this item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258595
+    m_Localized: Looking at a nearby item...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258596
+    m_Localized: CAPACITY is how many items you can carry. The + offers extra slots
+      for cash or an ad.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258597
+    m_Localized: Each rack holds one item type.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258598
+    m_Localized: Select a carried item to guide SEARCH and MAGNET.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258599
+    m_Localized: Use + beside Collected Items to add carry slots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258600
+    m_Localized: "Checking connection\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258601
+    m_Localized: Checking connection...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258602
+    m_Localized: Connecting to store...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258603
+    m_Localized: Contacting store...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258604
+    m_Localized: Restoring purchases...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258605
+    m_Localized: Purchases restored. Ads removed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258606
+    m_Localized: No purchases to restore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258607
+    m_Localized: Restore failed. Please try later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258608
+    m_Localized: Restore cancelled or unsuccessful. Please try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258609
+    m_Localized: Ad privacy options open on mobile devices.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258610
+    m_Localized: Internet is required to play.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258611
+    m_Localized: Reconnect, then tap RETRY.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258612
+    m_Localized: Checking internet connection...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258613
+    m_Localized: Please wait or tap RETRY.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258614
+    m_Localized: Your progress is saved. Reconnect to continue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258615
+    m_Localized: Share your experience on the store.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258616
+    m_Localized: Your feedback helps us improve Lab Sorting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258617
+    m_Localized: You've sorted every item in this lab!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258618
+    m_Localized: Could not save the new run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258619
+    m_Localized: Your completed lab is unchanged.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258620
+    m_Localized: Please try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258621
+    m_Localized: Purchase is still pending. You can continue playing; delivery will
+      finish when the store responds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258622
+    m_Localized: Purchase pending. Your reward will be delivered after confirmation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258623
+    m_Localized: 'LOW: 30 FPS target, no realtime shadows'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258624
+    m_Localized: 'MEDIUM / HIGH: 60 FPS target'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258625
+    m_Localized: Auto chooses a starting quality for your device.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258626
+    m_Localized: Hands full? Place or drop an item. DROP releases one selected item
+      per tap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258627
+    m_Localized: Tap an inventory category to select it. Aim at a green rack and
+      tap PLACE to send matching carried items into its available slots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258628
+    m_Localized: The ghost shows the first slot. The first item assigns the whole
+      rack. Pick all its items back up to reset it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258629
+    m_Localized: SEARCH outlines matching loose items for at least 30 seconds. MAGNET
+      collects matching items into free slots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258630
+    m_Localized: Buy tools and slots with cash or watch an ad. Low cash? USE CASH
+      opens the Store. ITEM PROGRESS shows what remains.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258631
+    m_Localized: Privacy connection timed out. Retrying.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258632
+    m_Localized: 'Racks organized: matching items moved together'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258633
+    m_Localized: uses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258634
+    m_Localized: slots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258635
+    m_Localized: cash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258636
+    m_Localized: ALL FOUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258637
+    m_Localized: Drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258638
+    m_Localized: Thanks for playing!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258639
+    m_Localized: WATCH AD +50 CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258640
+    m_Localized: ACTION SIZE  100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258641
+    m_Localized: MAGNET +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258642
+    m_Localized: JOYSTICK SIZE  100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258643
+    m_Localized: Collected Items 0 / 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258644
+    m_Localized: SEARCH +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258645
+    m_Localized: MOVE SPEED  1.00x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258646
+    m_Localized: Cash, tools, capacity upgrades and
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258647
+    m_Localized: completion history stay saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452864
+    m_Localized: LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452865
+    m_Localized: Choose your language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452866
+    m_Localized: APPLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797837205504
+    m_Localized: ALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797992394752
+    m_Localized: USE CASH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950117935005696
+    m_Localized: HOLDING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280384
+    m_Localized: HANDS EMPTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280385
+    m_Localized: SEARCH COUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280386
+    m_Localized: MAGNET COUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280387
+    m_Localized: Increase your permanent carry capacity.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280388
+    m_Localized: Cash Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280389
+    m_Localized: Ad Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280390
+    m_Localized: video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6956587795726336
+    m_Localized: Sort new items to earn a reward
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

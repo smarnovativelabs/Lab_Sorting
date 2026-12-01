@@ -20,7 +20,7 @@ namespace LabSorting.Editor
 
             var toast=(RectTransform)feedback.toast.transform;
             Pos(toast,new Vector2(.5f,.5f),new Vector2(0,72),new Vector2(520,ToastHeight));toast.localScale=Vector3.one;
-            var art=toast.GetComponent<UnityEngine.UI.Image>();art.pixelsPerUnitMultiplier=art.sprite.rect.height/ToastHeight;
+            var art=toast.GetComponent<UnityEngine.UI.Image>();art.pixelsPerUnitMultiplier=art.sprite.rect.height/(ToastHeight*art.pixelsPerUnit);
             Pos(hud.status.rectTransform,Vector2.one*.5f,Vector2.zero,new Vector2(492,28));hud.status.resizeTextMaxSize=18;
             feedback.keepBelow=new[]{Find("MockupTaskCard"),Find("MatchingRackDirection"),Find("DesignerAdPrompt")};feedback.floor=Find("Crosshair");
             feedback.toast.alpha=0;feedback.toast.blocksRaycasts=false;

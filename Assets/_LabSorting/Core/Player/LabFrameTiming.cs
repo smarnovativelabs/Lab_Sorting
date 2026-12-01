@@ -17,8 +17,7 @@ namespace LabSorting.Player
             // Sorting does not benefit from an uncapped player loop. In particular,
             // an unfocused/batch Editor can run many render frames per physics tick.
             // Mobile ignores vSyncCount; desktop uses this explicit software cap too.
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = 60;
+            LabDeviceQuality.Initialize();
         }
     }
 }

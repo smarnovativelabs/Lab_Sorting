@@ -1,0 +1,1883 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: LabUI_pl
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: 373158e928ff66144a66e092cf5965be, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5031706625
+    m_Localized: "\u0141adowanie laboratorium\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5040095239
+    m_Localized: Nagroda dodana!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843973
+    m_Localized: Najpierw wybierz przenoszony przedmiot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843974
+    m_Localized: "Wyszukiwanie jest ju\u017C aktywne \u2014 bezp\u0142atnie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843977
+    m_Localized: "Korzystaj z wyszukiwania za got\xF3wk\u0119, reklam\u0119 z nagrod\u0105
+      lub sklep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843981
+    m_Localized: "Zapasy pe\u0142ne \u2014 nie zu\u017Cyto \u017Cadnego magnesu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843984
+    m_Localized: "Poczekaj na zako\u0144czenie odbioru \u2013 bez op\u0142at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843986
+    m_Localized: "BRAK PASUJ\u0104CYCH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843987
+    m_Localized: "Zdob\u0105d\u017A magnes za got\xF3wk\u0119, reklam\u0119 z nagrod\u0105
+      lub sklep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843988
+    m_Localized: "Nic nie zosta\u0142o zebrane \u2013 bez op\u0142at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843991
+    m_Localized: "Osi\u0105gni\u0119to maksymaln\u0105 pojemno\u015B\u0107 \u2014
+      bez op\u0142at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843992
+    m_Localized: "Zdob\u0105d\u017A miejsce za got\xF3wk\u0119, reklam\u0119 z nagrod\u0105
+      lub sklep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082038272
+    m_Localized: "KR\xD3TKIE CELE UKO\u0143CZONE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232576
+    m_Localized: "Cel sortowania uko\u0144czony!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232577
+    m_Localized: Stojak gotowy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815493
+    m_Localized: "Pierwsza kategoria uko\u0144czona"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815494
+    m_Localized: Laboratorium posortowane w 50%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815495
+    m_Localized: "Laboratorium w pe\u0142ni uporz\u0105dkowane"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815496
+    m_Localized: "Uko\u0144cz dowolny typ przedmiotu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815498
+    m_Localized: "WSZYSTKIE KAMIENIE MILOWE UKO\u0143CZONE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815499
+    m_Localized: "BRAK WYSTARCZAJ\u0104CEJ GOT\xD3WKI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5103009794
+    m_Localized: "Post\u0119p zapisany"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398400
+    m_Localized: "Brak dost\u0119pnego przedmiotu w zasi\u0119gu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398401
+    m_Localized: "R\u0119ce pe\u0142ne \u2014 umie\u015B\u0107 lub rzu\u0107 przedmiot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398404
+    m_Localized: Najpierw wybierz przedmiot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398405
+    m_Localized: Celuj w stojak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398407
+    m_Localized: "P\xF3\u0142ka pe\u0142na"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398408
+    m_Localized: "Za du\u017Cy na ten stojak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5123981316
+    m_Localized: "PE\u0141NY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175617
+    m_Localized: "UPU\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175618
+    m_Localized: "Rzu\u0107!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564224
+    m_Localized: Wybierz element
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564232
+    m_Localized: "WYDAJNO\u015A\u0106 MAKS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564235
+    m_Localized: SZUKAJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564236
+    m_Localized: MAGNES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564237
+    m_Localized: "ODWR\xD3\u0106 SI\u0118"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564240
+    m_Localized: PRZED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118661
+    m_Localized: "REKLAMY USUNI\u0118TE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118663
+    m_Localized: "NIEDOST\u0118PNE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507269
+    m_Localized: USTAWIENIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507270
+    m_Localized: WITAJ W LABORATORIUM SORTOWANIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507272
+    m_Localized: Sortujmy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507273
+    m_Localized: Dalej
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701570
+    m_Localized: pusty stojak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701571
+    m_Localized: "Pusty stojak \u2014 przypisz wybrany artyku\u0142"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090176
+    m_Localized: "Dodano do twoich zapas\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090177
+    m_Localized: "Za ma\u0142o got\xF3wki lub pojemno\u015B\u0107 jest pe\u0142na"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090178
+    m_Localized: "Pojemno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090186
+    m_Localized: "MAKSYMALNA WYDAJNO\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090187
+    m_Localized: ZASTOSOWANIE 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090189
+    m_Localized: "PODNIE\u015A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090190
+    m_Localized: "Po\u0142\xF3\u017C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090191
+    m_Localized: RZUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090192
+    m_Localized: Z powrotem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090193
+    m_Localized: "POMI\u0143"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090194
+    m_Localized: "JAK GRA\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090195
+    m_Localized: "POWT\xD3RKA SAMOUCZKA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090196
+    m_Localized: ZRESETUJ USTAWIENIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090197
+    m_Localized: "SKLEP I PRYWATNO\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090198
+    m_Localized: "Usu\u0144 reklamy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090199
+    m_Localized: "Przywr\xF3\u0107 zakupy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090200
+    m_Localized: "PONOWNIE SPR\xD3BUJ PO\u0141\u0104CZENIA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090201
+    m_Localized: "OPCJE PRYWATNO\u015ACI REKLAM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090202
+    m_Localized: "Polityka prywatno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090203
+    m_Localized: "Analityka: W\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090204
+    m_Localized: "Analityka: WY\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090205
+    m_Localized: "Uznanie autorstwa: W\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090206
+    m_Localized: "Uznanie autorstwa: WY\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090207
+    m_Localized: "Raporty o awariach: W\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090208
+    m_Localized: "Raporty o awariach: WY\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090209
+    m_Localized: "Pod\u015Bwietl wybrany typ elementu w dowolnym miejscu laboratorium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090210
+    m_Localized: "We\u017A pasuj\u0105ce lu\u017Ane przedmioty w swoje r\u0119ce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090211
+    m_Localized: "Dodaj jedno sta\u0142e miejsce do przenoszenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090212
+    m_Localized: "Wykorzystaj got\xF3wk\u0119 na wyszukiwanie, magnes i dodatkowe
+      miejsca do przenoszenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216912707584
+    m_Localized: POPRZEDNI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844928
+    m_Localized: ROZUMIEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844929
+    m_Localized: KONTYNUUJ BADANIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844930
+    m_Localized: LABORATORIUM ZORGANIZOWANE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039232
+    m_Localized: "POST\u0118P ELEMENTU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039233
+    m_Localized: PRZEDMIOTY POsortowane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039234
+    m_Localized: ELEMENTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039235
+    m_Localized: "UPORZ\u0104DKOWANE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039236
+    m_Localized: "UPORZ\u0104DKOWANE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039237
+    m_Localized: "UPORZ\u0104DKOWANE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039238
+    m_Localized: "Pozosta\u0142o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039239
+    m_Localized: "Pozosta\u0142o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039240
+    m_Localized: "w r\u0119ku"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039241
+    m_Localized: WYBRANO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039242
+    m_Localized: WYBIERZ ELEMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039243
+    m_Localized: Ekwipunek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039244
+    m_Localized: WOLNE MIEJSCA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039245
+    m_Localized: WOLNE MIEJSCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039246
+    m_Localized: PUSTY / NOWY POZYCJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039247
+    m_Localized: "Z\u0142y przedmiot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039248
+    m_Localized: Ten stojak trzyma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039249
+    m_Localized: "\u017Badnych przedmiot\xF3w na pod\u0142odze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039250
+    m_Localized: "pozosta\u0142e \u2014 bez op\u0142at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039251
+    m_Localized: "dost\u0119pne \u2013 bez op\u0142at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039252
+    m_Localized: Zebrano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039253
+    m_Localized: Magnes zebrany
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039254
+    m_Localized: "Pojemno\u015B\u0107 zwi\u0119kszona do"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039255
+    m_Localized: "Zapis op\xF3\u017Aniony \u2014 ponawianie pr\xF3by. Pozostaw gr\u0119
+      otwart\u0105."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039256
+    m_Localized: Wybrane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039257
+    m_Localized: Wybrane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039258
+    m_Localized: Umieszczone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039259
+    m_Localized: Upuszczony
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039260
+    m_Localized: "Niez\u0142y strza\u0142!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039261
+    m_Localized: Ekstrakcyjny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039262
+    m_Localized: utracone przedmioty do bezpiecznego obszaru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039263
+    m_Localized: BONUSOWY CEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039264
+    m_Localized: Sortuj nowe elementy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039265
+    m_Localized: "POJEMNO\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039266
+    m_Localized: MIEJSCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039267
+    m_Localized: "niska got\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039268
+    m_Localized: LEWO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039269
+    m_Localized: PRAWO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039270
+    m_Localized: Wybierz element
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039271
+    m_Localized: zorganizowane kategorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039272
+    m_Localized: odblokowane kamienie milowe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039273
+    m_Localized: "Saldo got\xF3wkowe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039274
+    m_Localized: "Kamie\u0144 milowy uko\u0144czenia zabezpieczony!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039275
+    m_Localized: "U\u017Cyj joysticka, aby porusza\u0107 si\u0119 po laboratorium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039276
+    m_Localized: "Przeci\u0105gnij po prawej stronie ekranu, aby si\u0119 rozejrze\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039277
+    m_Localized: "przeci\u0105gnij za pomoc\u0105 myszy lub touchpada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039278
+    m_Localized: "Naci\u015Bnij WYBIERZ, aby chwyci\u0107 przedmiot, do kt\xF3rego
+      celujesz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039279
+    m_Localized: "Skieruj + na dowolny przedmiot na pod\u0142odze. PODNIE\u015A pojawia
+      si\u0119, gdy mo\u017Cesz go chwyci\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039280
+    m_Localized: "Najpierw podnie\u015B przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039281
+    m_Localized: "Kliknij MIEJSCE. O tym, co b\u0119dzie na tym stojaku, decyduje
+      pierwszy przedmiot na stojaku."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039282
+    m_Localized: "Podejd\u017A do oznaczonego stojaka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039283
+    m_Localized: "m), a nast\u0119pnie skieruj + w dowolne miejsce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039284
+    m_Localized: "Znajd\u017A pusty stojak na tym pi\u0119trze lub taki, w kt\xF3rym
+      znajduje si\u0119 ten sam przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039285
+    m_Localized: "Najpierw podnie\u015B inny przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039286
+    m_Localized: "Naci\u015Bnij UPAD\u0179, aby delikatnie rzuci\u0107 jeden przedmiot
+      do przodu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039287
+    m_Localized: "Tw\xF3j przedmiot spadnie do przodu, gdy b\u0119dzie na nim miejsce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039288
+    m_Localized: "\u0141adny! W tym stojaku znajduj\u0105 si\u0119 teraz przedmioty
+      tego typu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039289
+    m_Localized: "UPU\u015A\u0106 delikatnie rzuca jeden przedmiot do przodu. Wybierz
+      typ w d\u0142oni, aby u\u017Cy\u0107 WYSZUKIWANIA lub MAGNETU. Zdob\u0105d\u017A
+      narz\u0119dzia za got\xF3wk\u0119, opcjonalne filmy z nagrodami lub sklep.
+      Kliknij ROZUMIEM, aby kontynuowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039290
+    m_Localized: Dobrze zrobiony!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039291
+    m_Localized: "Teraz posortuj ka\u017Cdy przedmiot, aby zako\u0144czy\u0107 laboratorium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039292
+    m_Localized: KROK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039293
+    m_Localized: "REGA\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039294
+    m_Localized: "RUSZ SI\u0118 I PATRZ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039295
+    m_Localized: "Do poruszania si\u0119 u\u017Cyj lewego joysticka. Przeci\u0105gnij
+      praw\u0105 stron\u0119, aby si\u0119 rozejrze\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039296
+    m_Localized: "Na komputerze: poruszaj si\u0119 klawiszami WASD i przeci\u0105gaj,
+      aby si\u0119 rozgl\u0105da\u0107. Dostosuj czu\u0142o\u015B\u0107 kamery w
+      Ustawieniach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039297
+    m_Localized: "WYBIERZ I UPU\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039298
+    m_Localized: "Celuj w zaznaczony przedmiot. Naci\u015Bnij WYBIERZ jeden przedmiot
+      lub przytrzymaj, aby zebra\u0107 wi\u0119cej tego typu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039299
+    m_Localized: "R\u0119ce zaczynaj\u0105 si\u0119 od 10 miejsc. UPU\u015A\u0106
+      upuszcza jeden wybrany przedmiot na ka\u017Cde dotkni\u0119cie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039300
+    m_Localized: Sortuj swoje stojaki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039301
+    m_Localized: "Kliknij kategori\u0119 zasob\xF3w, aby j\u0105 wybra\u0107. Wyceluj
+      w zielony stojak i naci\u015Bnij lub przytrzymaj MIEJSCE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039302
+    m_Localized: "Pierwsza pozycja przypisuje ca\u0142y stojak. Podnie\u015B wszystkie
+      jego elementy, aby je zresetowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039303
+    m_Localized: "NARZ\u0118DZIA I NAGRODY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039304
+    m_Localized: "WYSZUKIWANIE i MAGNES korzystaj\u0105 z wybranej kategorii w dowolnym
+      miejscu laboratorium. Pe\u0142ne r\u0119ce nigdy nie pobieraj\u0105 op\u0142at
+      za magnes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039305
+    m_Localized: "Ma\u0142e nagrody za kamienie milowe pomagaj\u0105 Ci si\u0119
+      rozwija\u0107. Zdob\u0105d\u017A narz\u0119dzia za got\xF3wk\u0119, opcjonalne
+      filmy z nagrodami lub sklep. POST\u0118P ELEMENTU pokazuje, co pozosta\u0142o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039306
+    m_Localized: "Zmiany zapisuj\u0105 si\u0119 automatycznie. Zamknij ten panel,
+      aby wypr\xF3bowa\u0107 pr\u0119dko\u015B\u0107 przegl\u0105dania."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039307
+    m_Localized: "Resetuj tylko zmiany, kontrole i informacje zwrotne; post\u0119p
+      sortowania pozostaje bezpieczny."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039308
+    m_Localized: "Pozosta\u0142e obejmuj\u0105 przedmioty pod\u0142ogowe i przedmioty
+      w d\u0142oni."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039309
+    m_Localized: "Usu\u0144 reklamy wy\u0142\u0105cza automatyczne reklamy. Filmy
+      b\u0119d\u0105ce nagrodami pozostaj\u0105 opcjonalne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039310
+    m_Localized: "Offline \u2014 sortowanie jest nadal dost\u0119pne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039311
+    m_Localized: "J\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039312
+    m_Localized: Analityka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039313
+    m_Localized: Atrybucja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039314
+    m_Localized: Raporty o awariach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039315
+    m_Localized: "D\u0179WI\u0118K: W\u0141\u0104CZONY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039316
+    m_Localized: "D\u0179WI\u0118K: WY\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039317
+    m_Localized: "DOTYK: W\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039318
+    m_Localized: "DOTYK: WY\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039319
+    m_Localized: "CZU\u0141O\u015A\u0106 KAMERY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039320
+    m_Localized: powolny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039321
+    m_Localized: "domy\u015Blny"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039322
+    m_Localized: szybko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039323
+    m_Localized: "Sklep niedost\u0119pny. Spr\xF3buj p\xF3\u017Aniej."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039324
+    m_Localized: "Sklep niedost\u0119pny."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039325
+    m_Localized: Zakup anulowany lub nieudany.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039326
+    m_Localized: Zakup oczekuje na zatwierdzenie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039327
+    m_Localized: Zakup dostarczony.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039328
+    m_Localized: "Oczekuj\u0105ce potwierdzenie zakupu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039329
+    m_Localized: "Nie mo\u017Cna przywr\xF3ci\u0107 oczekuj\u0105cych zakup\xF3w."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039330
+    m_Localized: "Dostawa zakupu oczekuj\u0105ca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039331
+    m_Localized: "Reklamy usuni\u0119te. Opcjonalne filmy z nagrodami pozostaj\u0105
+      dost\u0119pne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039332
+    m_Localized: Zapisywanie zakupu. Dostawa zostanie ponowiona.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039333
+    m_Localized: "Oczekuje na weryfikacj\u0119 zakupu. Spr\xF3buj ponownie p\xF3\u017Aniej."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039334
+    m_Localized: Otwarcie sklepu...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039335
+    m_Localized: "Brak dost\u0119pnych plik\xF3w wideo lub pojemno\u015B\u0107 jest
+      pe\u0142na."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039336
+    m_Localized: "Ogl\u0105danie filmu z nagrodami..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039337
+    m_Localized: "Film niedost\u0119pny."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039338
+    m_Localized: "Oszcz\u0119dzanie nagr\xF3d. Prosz\u0119 czeka\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039339
+    m_Localized: "Film zamkni\u0119ty. Nagroda wymaga uko\u0144czenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039340
+    m_Localized: "Nie uda\u0142o si\u0119 odtworzy\u0107 filmu. Nie wykorzystano
+      \u017Cadnej nagrody."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039341
+    m_Localized: "Sklep niedost\u0119pny lub ju\u017C posiadany."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039342
+    m_Localized: "Za\u017C\u0105dano przywr\xF3cenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039343
+    m_Localized: "Przywracanie niedost\u0119pne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039344
+    m_Localized: "Przywr\xF3\u0107 oczekuj\u0105c\u0105 weryfikacj\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039345
+    m_Localized: "Oferty wideo i sklepowe s\u0105 obecnie niedost\u0119pne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039346
+    m_Localized: "POJEMNO\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039347
+    m_Localized: "\u017Betony slotowe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039348
+    m_Localized: 'Posiadane zastosowania:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039349
+    m_Localized: "Got\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039350
+    m_Localized: "Got\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039351
+    m_Localized: Szukaj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039352
+    m_Localized: Magnes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039353
+    m_Localized: MIEJSCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039354
+    m_Localized: KUP 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039355
+    m_Localized: "Du\u017Cy Pakiet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039356
+    m_Localized: PAKIET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039357
+    m_Localized: "OGL\u0104DAJ REKLAM\u0118"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039358
+    m_Localized: "U\u017BYJ DO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039359
+    m_Localized: Dodano 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039360
+    m_Localized: Otrzymano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039361
+    m_Localized: 'Szukaj:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039362
+    m_Localized: "na pod\u0142odze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039363
+    m_Localized: znaleziono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039364
+    m_Localized: Najpierw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039365
+    m_Localized: przedmioty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039366
+    m_Localized: "Wrzu\u0107 do"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039367
+    m_Localized: "REGA\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039368
+    m_Localized: Antybiotyk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039369
+    m_Localized: "Rolki banda\u017Cy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039370
+    m_Localized: "Baterie du\u017Ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039371
+    m_Localized: "Baterie Ma\u0142e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039372
+    m_Localized: "Worek z krwi\u0105"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039373
+    m_Localized: "Prob\xF3wka na pr\xF3bk\u0119 krwi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039374
+    m_Localized: "Spray dezynfekuj\u0105cy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039375
+    m_Localized: "Zestaw narz\u0119dzi awaryjnych Niebieski"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039376
+    m_Localized: "Zestaw narz\u0119dzi awaryjnych Zielony"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039377
+    m_Localized: "Pude\u0142ko na mask\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039378
+    m_Localized: Apteczka pierwszej pomocy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039379
+    m_Localized: Latarka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039380
+    m_Localized: "Racje \u017Cywno\u015Bciowe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039381
+    m_Localized: Maska gazowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039382
+    m_Localized: "Butelki z p\u0142ynem do dezynfekcji r\u0105k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039383
+    m_Localized: Torba IV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039384
+    m_Localized: Medyczny zestaw testowy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039385
+    m_Localized: Butelka medycyny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039386
+    m_Localized: "Du\u017Cy mikroskop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039387
+    m_Localized: Mikroskop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039388
+    m_Localized: Butla tlenowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039389
+    m_Localized: "\u015Arodek przeciwb\xF3lowy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039390
+    m_Localized: Batonik proteinowy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039391
+    m_Localized: Radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039392
+    m_Localized: "Pude\u0142ko na r\u0119kawiczki chirurgiczne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039393
+    m_Localized: "Prob\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039394
+    m_Localized: Koc termiczny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039395
+    m_Localized: Termometr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039396
+    m_Localized: Butelka witaminowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039397
+    m_Localized: "Kr\xF3tkofal\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039398
+    m_Localized: Oczyszczanie wody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755960463360
+    m_Localized: "CZU\u0141O\u015A\u0106 KAMERY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753684721664
+    m_Localized: Miejsca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636224
+    m_Localized: utracone przedmioty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636225
+    m_Localized: zgubiony przedmiot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636226
+    m_Localized: do bezpiecznego obszaru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636227
+    m_Localized: "WASD przesu\u0144/przeci\u0105gnij w prawo, aby zobaczy\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636228
+    m_Localized: "Wyb\xF3r E / miejsce F / upuszczenie Q"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636229
+    m_Localized: Wstrzymany element cyklu tabulatora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636230
+    m_Localized: Wyszukiwanie R / magnes M / aktualizacja U
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636231
+    m_Localized: "Nie mo\u017Cna wczyta\u0107 laboratorium."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657347518464
+    m_Localized: "Wybierz przedmiot, a nast\u0119pnie przypisz pusty stojak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238720
+    m_Localized: "Us\u0142uga prywatno\u015Bci jest niedost\u0119pna."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238721
+    m_Localized: "Dla tej sesji nie jest wymagany \u017Caden formularz dotycz\u0105cy
+      prywatno\u015Bci."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18270999134208
+    m_Localized: "G\xD3RNE PI\u0118TRO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660160
+    m_Localized: "NI\u017BSZE PI\u0118TRO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660161
+    m_Localized: "SAME PI\u0118TRO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660162
+    m_Localized: TUTAJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660163
+    m_Localized: "Kategoria uko\u0144czona!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966596620288
+    m_Localized: "CEL UKO\u0143CZONY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966634369024
+    m_Localized: "nowe przedmioty do nast\u0119pnej nagrody"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665003175936
+    m_Localized: PAUZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536064
+    m_Localized: "WZN\xD3W"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536065
+    m_Localized: Zapisz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536066
+    m_Localized: SKLEP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536067
+    m_Localized: "DU\u017BA KASA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536068
+    m_Localized: "\u017Badnych wymuszonych reklam"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536069
+    m_Localized: "Ceny podaje Tw\xF3j sklep."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536070
+    m_Localized: Zebrane przedmioty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536071
+    m_Localized: "Wy\u015Bwietlanie reklamy w:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536072
+    m_Localized: Sekundy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536073
+    m_Localized: "Przygotowuj\u0119 film..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536074
+    m_Localized: "Film anulowany. Nie wykorzystano \u017Cadnej nagrody."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626791063552
+    m_Localized: "Kr\xF3tkofal\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626849783808
+    m_Localized: Mikroskop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384067129344
+    m_Localized: "Fioletowe pude\u0142ko z antybiotykami"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683776
+    m_Localized: "Niebieskie pude\u0142ko z antybiotykami"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683777
+    m_Localized: "Rolka banda\u017Ca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683778
+    m_Localized: "Bia\u0142a rolka banda\u017Ca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683779
+    m_Localized: "Turkusowe pude\u0142ko na mask\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683780
+    m_Localized: "Fioletowe pude\u0142ko na mask\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683781
+    m_Localized: Zielona apteczka pierwszej pomocy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683782
+    m_Localized: Czerwona apteczka pierwszej pomocy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683783
+    m_Localized: Pakiet racji kremowych
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683784
+    m_Localized: "Zielony pakiet \u017Cywno\u015Bciowy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683785
+    m_Localized: Niebieska butelka leku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683786
+    m_Localized: Czerwona butelka medycyny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683787
+    m_Localized: "\u017B\xF3\u0142ta butelka leku"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683788
+    m_Localized: Czarna butla z tlenem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683789
+    m_Localized: Zielona butla z tlenem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878080
+    m_Localized: "\u017B\xF3\u0142te pude\u0142ko po \u015Brodkach przeciwb\xF3lowych"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878081
+    m_Localized: "Zielone pude\u0142ko po \u015Brodkach przeciwb\xF3lowych"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878082
+    m_Localized: "\u017B\xF3\u0142ty baton proteinowy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878083
+    m_Localized: Czerwony baton proteinowy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878084
+    m_Localized: Kompaktowe radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878085
+    m_Localized: Szerokie radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878086
+    m_Localized: "Niebieskie pude\u0142ko na r\u0119kawiczki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878087
+    m_Localized: "Pude\u0142ko na bia\u0142e r\u0119kawiczki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878088
+    m_Localized: Czerwony koc termiczny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878089
+    m_Localized: Koc termiczny w moro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878090
+    m_Localized: Wysoka tubka z witaminami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878091
+    m_Localized: Fioletowa butelka witaminowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878092
+    m_Localized: Niebieskie Tabletki Wodne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878093
+    m_Localized: "Tabletki z bia\u0142\u0105 wod\u0105"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556049334272
+    m_Localized: "PASUJ\u0104CY STOJAK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443136
+    m_Localized: PUSTY KOSZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443137
+    m_Localized: "Skr\u0119\u0107 w lewo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443138
+    m_Localized: "Skr\u0119\u0107 w prawo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443139
+    m_Localized: "ZNAJD\u0179 SCHODY W G\xD3R\u0118"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443140
+    m_Localized: "ZNAJD\u0179 SCHODY W D\xD3\u0141"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443141
+    m_Localized: "POD\u0104\u017BAJ ZA BLASKIEM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443142
+    m_Localized: "ZNAJD\u0179"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443143
+    m_Localized: OSTATNI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693898665984
+    m_Localized: WSZYSTKIE PRZEDMIOTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831808
+    m_Localized: "Pozosta\u0142o do sortowania:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831809
+    m_Localized: z
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363709468360704
+    m_Localized: CEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415328998375424
+    m_Localized: "WYSZUKIWANIE pod\u015Bwietla lu\u017Ane przedmioty, takie jak ten,
+      kt\xF3ry trzymasz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929856
+    m_Localized: "MAGNES wci\u0105ga wi\u0119ksz\u0105 cz\u0119\u015B\u0107 trzymanego
+      przedmiotu, a\u017C b\u0119dziesz mie\u0107 zaj\u0119te r\u0119ce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929857
+    m_Localized: "Stuknij + obok Przedmiot\xF3w zebranych, aby doda\u0107 miejsca
+      z got\xF3wk\u0105 lub filmem z nagrod\u0105."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419138730835968
+    m_Localized: "Pr\u0119dko\u015B\u0107 Ruchu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718248542208
+    m_Localized: PRAWIE GOTOWE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290944
+    m_Localized: "pozosta\u0142o do sortowania"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290945
+    m_Localized: "Fokus: doko\u0144cz stojak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290946
+    m_Localized: 'Skupienie:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635703963648
+    m_Localized: ROZMIAR JOYSTICKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100992
+    m_Localized: ROZMIAR AKCJI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100993
+    m_Localized: WITAJ PONOWNIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837353955328
+    m_Localized: "ZAGRA\u0106 PONOWNIE?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481280
+    m_Localized: "LABORATORIUM UKO\u0143CZONE!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481281
+    m_Localized: "Rozpocz\u0105\u0107 nowy cykl sortowania?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481282
+    m_Localized: "Przedmioty wracaj\u0105 na pod\u0142og\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481283
+    m_Localized: "Resetowanie post\u0119p\xF3w stojak\xF3w i biegu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481284
+    m_Localized: "Got\xF3wka, narz\u0119dzia, ulepszenia wydajno\u015Bci i\nhistoria
+      uko\u0144czenia zostanie zapisana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481285
+    m_Localized: ROZPOCZNIJ NOWY BIEG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481286
+    m_Localized: stojaki gotowe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530471079936
+    m_Localized: ZAGRAJ PONOWNIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530504634368
+    m_Localized: ODKRYWAJ KONIECZNIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985258950656
+    m_Localized: "R\u0119ce pe\u0142ne! Umie\u015B\u0107 lub upu\u015B\u0107 przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031040
+    m_Localized: "WYSZUKIWANIE obrysowuje pasuj\u0105ce lu\u017Ane elementy przez
+      co najmniej 30 sekund."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031041
+    m_Localized: "MAGNES zbiera pasuj\u0105ce przedmioty. R\u0119ce pe\u0142ne? Umie\u015B\u0107
+      lub upu\u015B\u0107 przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031042
+    m_Localized: "Stuknij +, aby kupi\u0107 automaty za got\xF3wk\u0119 lub obejrze\u0107
+      reklam\u0119. Ma\u0142o got\xF3wki? U\u017BYJ GOT\xD3WKI otwiera Sklep."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945628909846528
+    m_Localized: "Wybierz sw\xF3j j\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258560
+    m_Localized: ZASTOSUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258561
+    m_Localized: "J\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258562
+    m_Localized: "D\u017Awi\u0119k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258563
+    m_Localized: MUZYKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258564
+    m_Localized: WIBRACJE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258565
+    m_Localized: SZCZURY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258566
+    m_Localized: PAUZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258567
+    m_Localized: Kup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258568
+    m_Localized: OTWARTY SKLEP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258569
+    m_Localized: "NIE DZI\u0118KUJ\u0118"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258570
+    m_Localized: "NAJLEPSZA WARTO\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258571
+    m_Localized: "KONTYNUOWA\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258572
+    m_Localized: "SPR\xD3BUJ PONOWNIE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258573
+    m_Localized: "BRAK PO\u0141\u0104CZENIA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258574
+    m_Localized: "WYBORY PRYWATNO\u015ACI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258575
+    m_Localized: SORTOWANIE LABORATORIUM STAWEK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258576
+    m_Localized: ZASTOSOWANIE MAGNESU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258577
+    m_Localized: "SZUKAJ ZASTOSOWA\u0143"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258578
+    m_Localized: GNIAZDA DO PRZENOSZENIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258579
+    m_Localized: GRAFIKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258580
+    m_Localized: "JAKO\u015A\u0106 GRAFIKI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258581
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258582
+    m_Localized: NISKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258583
+    m_Localized: "\u015AREDNIA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258584
+    m_Localized: WYSOKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258585
+    m_Localized: AUTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258586
+    m_Localized: NISKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258587
+    m_Localized: "\u015AREDNIA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258588
+    m_Localized: WYSOKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258589
+    m_Localized: 'Zalecane:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258590
+    m_Localized: 'Aktywny:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258591
+    m_Localized: 'WSZYSTKIE ZNALEZIONE:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258592
+    m_Localized: Gotowe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258593
+    m_Localized: "Po\u0142\xF3\u017C si\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258594
+    m_Localized: "Kliknij WYBIERZ, aby chwyci\u0107 ten przedmiot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258595
+    m_Localized: "Patrz\u0105c na pobliski przedmiot..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258596
+    m_Localized: "POJEMNO\u015A\u0106 to liczba przedmiot\xF3w, kt\xF3re mo\u017Cesz
+      unie\u015B\u0107. + oferuje dodatkowe miejsca na got\xF3wk\u0119 lub reklam\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258597
+    m_Localized: "Ka\u017Cdy stojak mie\u015Bci jeden typ przedmiotu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258598
+    m_Localized: "Wybierz noszony przedmiot, kt\xF3ry poprowadzi WYSZUKIWANIE i MAGNES."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258599
+    m_Localized: "U\u017Cyj + obok Przedmiot\xF3w zebranych, aby doda\u0107 miejsca
+      do przenoszenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258600
+    m_Localized: "Sprawdzam po\u0142\u0105czenie\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258601
+    m_Localized: "Sprawdzam po\u0142\u0105czenie..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258602
+    m_Localized: "\u0141\u0105cz\u0119 ze sklepem..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258603
+    m_Localized: Kontakt ze sklepem...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258604
+    m_Localized: Przywracam zakupy...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258605
+    m_Localized: "Zakupy przywr\xF3cone. Reklamy usuni\u0119te."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258606
+    m_Localized: "Brak zakup\xF3w do przywr\xF3cenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258607
+    m_Localized: "Przywracanie nie powiod\u0142o si\u0119. Spr\xF3buj p\xF3\u017Aniej."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258608
+    m_Localized: "Przywracanie anulowane lub nieudane. Spr\xF3buj ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258609
+    m_Localized: "Opcje prywatno\u015Bci reklam otwieraj\u0105 si\u0119 na urz\u0105dzeniach
+      mobilnych."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258610
+    m_Localized: Do gry wymagany jest Internet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258611
+    m_Localized: "Po\u0142\u0105cz si\u0119 ponownie, a nast\u0119pnie dotknij PONOWNIE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258612
+    m_Localized: "Sprawdzam po\u0142\u0105czenie internetowe..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258613
+    m_Localized: Poczekaj lub kliknij PONOWNIE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258614
+    m_Localized: "Twoje post\u0119py zosta\u0142y zapisane. Po\u0142\u0105cz si\u0119
+      ponownie, aby kontynuowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258615
+    m_Localized: "Podziel si\u0119 swoimi wra\u017Ceniami w sklepie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258616
+    m_Localized: "Twoja opinia pomo\u017Ce nam ulepszy\u0107 sortowanie laboratoryjne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258617
+    m_Localized: "Posortowa\u0142e\u015B ka\u017Cdy element w tym laboratorium!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258618
+    m_Localized: "Nie mo\u017Cna zapisa\u0107 nowego przebiegu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258619
+    m_Localized: "Uko\u0144czone laboratorium pozostaje niezmienione."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258620
+    m_Localized: "Spr\xF3buj ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258621
+    m_Localized: "Zakup nadal w toku. Mo\u017Cesz kontynuowa\u0107 gr\u0119; dostawa
+      zako\u0144czy si\u0119, gdy sklep odpowie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258622
+    m_Localized: Zakup w toku. Twoja nagroda zostanie dostarczona po potwierdzeniu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258623
+    m_Localized: 'NISKI: Docelowo 30 FPS, brak cieni w czasie rzeczywistym'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258624
+    m_Localized: "\u015AREDNI / WYSOKI: Docelowo 60 FPS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258625
+    m_Localized: "Automatycznie wybiera jako\u015B\u0107 pocz\u0105tkow\u0105 dla
+      Twojego urz\u0105dzenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258626
+    m_Localized: "R\u0119ce pe\u0142ne? Umie\u015B\u0107 lub upu\u015B\u0107 przedmiot.
+      UPU\u015A\u0106 uwalnia jeden wybrany element na ka\u017Cde dotkni\u0119cie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258627
+    m_Localized: "Kliknij kategori\u0119 zasob\xF3w, aby j\u0105 wybra\u0107. Wyceluj
+      w zielony stojak i dotknij MIEJSCA, aby wys\u0142a\u0107 pasuj\u0105ce przenoszone
+      przedmioty do dost\u0119pnych miejsc."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258628
+    m_Localized: "Duch pokazuje pierwsze miejsce. Pierwsza pozycja przypisuje ca\u0142y
+      stojak. Podnie\u015B wszystkie jego elementy, aby je zresetowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258629
+    m_Localized: "WYSZUKIWANIE obrysowuje pasuj\u0105ce lu\u017Ane elementy przez
+      co najmniej 30 sekund. MAGNES zbiera pasuj\u0105ce elementy do wolnych miejsc."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258630
+    m_Localized: "Kup narz\u0119dzia i automaty za got\xF3wk\u0119 lub obejrzyj reklam\u0119.
+      Ma\u0142o got\xF3wki? U\u017BYJ GOT\xD3WKI otwiera Sklep. POST\u0118P ELEMENTU
+      pokazuje, co pozosta\u0142o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258631
+    m_Localized: "Przekroczono limit czasu po\u0142\u0105czenia w celu zapewnienia
+      prywatno\u015Bci. Ponawiam pr\xF3b\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258632
+    m_Localized: "Zorganizowane stojaki: pasuj\u0105ce elementy przesuni\u0119te
+      razem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258633
+    m_Localized: wykorzystuje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258634
+    m_Localized: Miejsca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258635
+    m_Localized: "Got\xF3wka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258636
+    m_Localized: WSZYSTKO ZNALEZIONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258637
+    m_Localized: "UPU\u015A\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258638
+    m_Localized: "Dzi\u0119kujemy za gr\u0119!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258639
+    m_Localized: "OBEJRZYJ REKLAM\u0118 +50 GOT\xD3WKI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258640
+    m_Localized: ROZMIAR AKCJI 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258641
+    m_Localized: MAGNES +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258642
+    m_Localized: ROZMIAR JOYSTICKA 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258643
+    m_Localized: Przedmioty zebrane 0 / 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258644
+    m_Localized: SZUKAJ +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258645
+    m_Localized: "PR\u0118DKO\u015A\u0106 RUCHU 1,00x"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258646
+    m_Localized: "Got\xF3wka, narz\u0119dzia, ulepszenia wydajno\u015Bci i"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258647
+    m_Localized: "historia uko\u0144czenia zostanie zapisana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452864
+    m_Localized: "J\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452865
+    m_Localized: "Wybierz sw\xF3j j\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452866
+    m_Localized: ZASTOSUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797837205504
+    m_Localized: WSZYSTKIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797992394752
+    m_Localized: "U\u017BYJ GOT\xD3WKI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950117935005696
+    m_Localized: "W R\u0118KU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280384
+    m_Localized: "R\u0118CE PUSTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280385
+    m_Localized: "Liczba Wyszukiwa\u0144"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280386
+    m_Localized: "Liczba Magnes\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280387
+    m_Localized: "Zwi\u0119ksz swoj\u0105 trwa\u0142\u0105 no\u015Bno\u015B\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280388
+    m_Localized: "Oferta za Got\xF3wk\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280389
+    m_Localized: "Oferta za Reklam\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280390
+    m_Localized: wideo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843983
+    m_Localized: WYBIERZ ELEMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175616
+    m_Localized: "Samouczek uko\u0144czony!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6956587795726336
+    m_Localized: "Uporz\u0105dkuj nowe przedmioty, aby zdoby\u0107 nagrod\u0119"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -175,7 +175,7 @@ namespace LabSorting.Sorting
         public void DisableShadows(){foreach(var renderer in GetComponentsInChildren<Renderer>(true)){renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;}}
         public static readonly Color HoverColor=new Color(1f,.18f,.77f);
         public static readonly Color HoverLabelColor=new Color(1f,.5f,.88f);
-        public void Highlight(bool value) { if(hovered==value)return;hovered=value;ApplyHighlight();VisualChanged?.Invoke(); }
+        public void Highlight(bool value) { if(hovered==value)return;hovered=value;if(value)ItemHoverPresentation.Show(this);else ItemHoverPresentation.Hide(this);ApplyHighlight();VisualChanged?.Invoke(); }
         Tween searchPresentation;
         float searchLift;
         public void SetSearchHighlight(bool value)
@@ -202,11 +202,11 @@ namespace LabSorting.Sorting
         void ApplyHighlight()
         {
             if(!outline)return;
-            outline.SetReadableFeedback(!heldPresentation&&(hovered||searched),searched&&!hovered&&!heldPresentation);
+            outline.SetReadableFeedback(!heldPresentation&&searched&&!hovered,searched&&!hovered&&!heldPresentation);
             // Magenta rim identifies the single aim target (the pale cyan floor hid a cyan rim); gold belongs to paid search results.
             outline.OutlineColor=heldPresentation?new Color(.45f,1f,.85f):hovered?HoverColor:searched?new Color(1f,.74f,.12f):new Color(.55f,1f,.85f);
-            outline.OutlineWidth=heldPresentation?2.5f:hovered?4.5f:searched?6f:shineAmount*2.5f;
-            outline.enabled=heldPresentation||hovered||searched||IsShining;
+            outline.OutlineWidth=heldPresentation?2.5f:hovered?ItemHoverPresentation.Width:searched?6f:shineAmount*2.5f;
+            outline.enabled=!ItemHoverPresentation.IsShowing(this)&&(heldPresentation||hovered||searched||IsShining);
         }
         public void Snap(Vector3 position, Quaternion rotation, Transform parent=null)
         { NaturalItemSettling.Suspend(this);SetSearchHighlight(false);StopCompletionFloat();ClearShine();selectionPresentation?.Kill();DropLandingPool.Stop(this,false);physicsLanding=false;motion?.Kill(); transform.SetParent(parent,true); transform.SetPositionAndRotation(position,rotation); transform.localScale=parent?originalScale*CarryScale:RestScale; hitbox.enabled=location!=ItemLocation.Hand;PoseChanged(); }
@@ -320,7 +320,7 @@ namespace LabSorting.Sorting
             PoseChanged();
         }
         void OnEnable(){PoseChanged();}
-        void OnDisable(){StopCompletionFloat();PoseChanged();}
+        void OnDisable(){Highlight(false);StopCompletionFloat();PoseChanged();}
         void OnDestroy() { searchPresentation?.Kill();DropLandingPool.Stop(this,false);motion?.Kill();selectionPresentation?.Kill();placementShine?.Kill(); }
     }
 }

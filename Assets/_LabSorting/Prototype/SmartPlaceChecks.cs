@@ -63,13 +63,15 @@ namespace LabSorting.Prototype
                     Check(offered==(empty.CanAccept(typeA)?typeA:null),"Empty rack "+empty.id+" offers only the selected type");
                 }
 
+                var frameBefore=FrameMaterial(rack);
                 foreach(var distance in new[]{2.4f,1.8f,3f}){yield return Aim(s,rack,distance);if(s.TargetRack==rack)break;}
                 Check(s.TargetRack==rack,"Aiming at the "+typeB.displayName+" rack");
                 var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();
                 Check(hud.target.text=="PLACE 2 "+typeB.displayName,"Label says what will land: '"+hud.target.text+"'");
                 var ghost=s.GetComponent<RackPlacementPreview>();
                 Check(ghost&&ghost.Visible&&Vector3.Distance(ghost.PreviewPose.position,rack.SlotPoseFor(typeB,rack.NextSlot(typeB)).position)<.001f,"Ghost shows the next "+typeB.displayName+" slot");
-                Check(FrameMaterial(rack)==rack.valid,"Rack shows green, not red");
+                var rim=rack.GetComponent<global::Outline>();
+                Check(rim&&rim.IsHighlighted&&rim.OutlineColor==MatchingRackGuide.RackRimColor&&FrameMaterial(rack)==frameBefore,"Matching rack uses the acceptance rim and preserves shelf material");
                 yield return new WaitForEndOfFrame();ShotGate.Capture(Folder+"/01-smart-place-ready.png");yield return Wait(.15f);
 
                 int before=rack.Count;
@@ -80,7 +82,7 @@ namespace LabSorting.Prototype
 
                 Check(!s.PlaceableType(rack)&&!s.PlaceMatching(rack)&&s.Active==a&&s.carried.Count==1,"With no "+typeB.displayName+" left the rack refuses "+typeA.displayName);
                 Check(hud.target.text.StartsWith("This rack only accepts"),"Red refusal label returns: '"+hud.target.text+"'");
-                Check(FrameMaterial(rack)==rack.invalid,"Rack shows red again");
+                Check(rim.IsHighlighted&&rim.OutlineColor==new Color(1,.16f,.12f)&&FrameMaterial(rack)==frameBefore,"Refused rack uses the red rim and preserves shelf material");
 
                 // A PLACE tap during a pickup flight waits, then still switches type.
                 var b3=s.items.First(i=>i.definition==typeB&&i.location==ItemLocation.Loose);

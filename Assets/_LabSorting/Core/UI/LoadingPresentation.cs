@@ -23,7 +23,7 @@ namespace LabSorting.UI
             float elapsed=Time.unscaledTime-began;
             var image=background.GetComponent<Image>();var area=((RectTransform)background.parent).rect.size;
             if(image.sprite){float ratio=image.sprite.rect.width/image.sprite.rect.height;float height=Mathf.Max(area.y,area.x/ratio);background.sizeDelta=new Vector2(height*ratio,height);background.localScale=Vector3.one*Mathf.Lerp(1,1.03f,Mathf.Clamp01(elapsed/20));}
-            int index=(int)(elapsed/6)%tips.Length;tip.text=PlayerPrefs.GetString("Lab.Language","en")=="es"?spanish[index]:tips[index];
+            int index=(int)(elapsed/6)%tips.Length;tip.text=tips[index];
             if(shine){float t=Mathf.Repeat(elapsed*.35f,1);shine.gameObject.SetActive(startup.loadingFill.fillAmount>t);var track=(RectTransform)shine.parent;shine.anchoredPosition=new Vector2(Mathf.Lerp(track.rect.xMin+8,track.rect.xMax-8,t),0);}
         }
         void OnDestroy(){entrance?.Kill();}

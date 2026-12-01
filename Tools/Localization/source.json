@@ -1,0 +1,2261 @@
+{
+  "codes": [
+    "en",
+    "fr",
+    "tr",
+    "pt",
+    "es",
+    "ar",
+    "de",
+    "id",
+    "nl",
+    "it",
+    "pl",
+    "ru",
+    "ja",
+    "ko",
+    "uk"
+  ],
+  "entries": [
+    {
+      "key": "Loading lab…",
+      "en": "Loading lab…",
+      "es": "Cargando laboratorio…"
+    },
+    {
+      "key": "Reward added!",
+      "en": "Reward added!",
+      "es": "¡Recompensa añadida!"
+    },
+    {
+      "key": "Select a carried item first",
+      "en": "Select a carried item first",
+      "es": "Primero selecciona un objeto de tu inventario"
+    },
+    {
+      "key": "Search already active — no charge",
+      "en": "Search already active — no charge",
+      "es": "La búsqueda ya está activa: sin coste"
+    },
+    {
+      "key": "Get search uses with cash, a rewarded ad or the store",
+      "en": "Get search uses with cash, a rewarded ad or the store",
+      "es": "Consigue búsquedas con dinero, un anuncio o en la tienda"
+    },
+    {
+      "key": "Hands full — magnet not charged",
+      "en": "Hands full — magnet not charged",
+      "es": "Inventario lleno: no se cobra el imán"
+    },
+    {
+      "key": "Wait for pickup to finish — no charge",
+      "en": "Wait for pickup to finish — no charge",
+      "es": "Espera a terminar de recoger: sin coste"
+    },
+    {
+      "key": "NO MATCH",
+      "en": "NO MATCH",
+      "es": "SIN COINCIDENCIAS"
+    },
+    {
+      "key": "Get magnet uses with cash, a rewarded ad or the store",
+      "en": "Get magnet uses with cash, a rewarded ad or the store",
+      "es": "Consigue imanes con dinero, un anuncio o en la tienda"
+    },
+    {
+      "key": "Nothing collected — no charge",
+      "en": "Nothing collected — no charge",
+      "es": "No se recogió nada: sin coste"
+    },
+    {
+      "key": "Maximum capacity reached — no charge",
+      "en": "Maximum capacity reached — no charge",
+      "es": "Capacidad máxima alcanzada: sin coste"
+    },
+    {
+      "key": "Get a slot with cash, a rewarded ad or the store",
+      "en": "Get a slot with cash, a rewarded ad or the store",
+      "es": "Consigue un espacio con dinero, un anuncio o en la tienda"
+    },
+    {
+      "key": "SHORT GOALS COMPLETE",
+      "en": "SHORT GOALS COMPLETE",
+      "es": "OBJETIVOS COMPLETADOS"
+    },
+    {
+      "key": "Sorting goal complete!",
+      "en": "Sorting goal complete!",
+      "es": "¡Objetivo completado!"
+    },
+    {
+      "key": "Rack complete!",
+      "en": "Rack complete!",
+      "es": "¡Estante completado!"
+    },
+    {
+      "key": "First category complete",
+      "en": "First category complete",
+      "es": "Primera categoría completada"
+    },
+    {
+      "key": "Lab 50% sorted",
+      "en": "Lab 50% sorted",
+      "es": "Laboratorio ordenado al 50 %"
+    },
+    {
+      "key": "Lab fully sorted",
+      "en": "Lab fully sorted",
+      "es": "Laboratorio totalmente ordenado"
+    },
+    {
+      "key": "Complete any item type",
+      "en": "Complete any item type",
+      "es": "Completa cualquier tipo de objeto"
+    },
+    {
+      "key": "ALL MILESTONES COMPLETE",
+      "en": "ALL MILESTONES COMPLETE",
+      "es": "TODAS LAS METAS COMPLETADAS"
+    },
+    {
+      "key": "Not enough cash",
+      "en": "Not enough cash",
+      "es": "Dinero insuficiente"
+    },
+    {
+      "key": "Progress saved",
+      "en": "Progress saved",
+      "es": "Progreso guardado"
+    },
+    {
+      "key": "No available item in reach",
+      "en": "No available item in reach",
+      "es": "No hay objetos al alcance"
+    },
+    {
+      "key": "Hands full — place or throw an item",
+      "en": "Hands full — place or throw an item",
+      "es": "Inventario lleno: coloca o suelta un objeto"
+    },
+    {
+      "key": "Pick an item first",
+      "en": "Pick an item first",
+      "es": "Recoge un objeto primero"
+    },
+    {
+      "key": "Aim at a rack",
+      "en": "Aim at a rack",
+      "es": "Apunta a un estante"
+    },
+    {
+      "key": "Rack full",
+      "en": "Rack full",
+      "es": "Estante lleno"
+    },
+    {
+      "key": "Too big for this rack",
+      "en": "Too big for this rack",
+      "es": "No cabe en este estante"
+    },
+    {
+      "key": "FULL",
+      "en": "FULL",
+      "es": "LLENO"
+    },
+    {
+      "key": "DROP",
+      "en": "DROP",
+      "es": "SOLTAR"
+    },
+    {
+      "key": "TOSS!",
+      "en": "TOSS!",
+      "es": "¡LANZAR!"
+    },
+    {
+      "key": "Select item",
+      "en": "Select item",
+      "es": "Elige un objeto"
+    },
+    {
+      "key": "CAPACITY MAX",
+      "en": "CAPACITY MAX",
+      "es": "CAPACIDAD MÁXIMA"
+    },
+    {
+      "key": "SEARCH",
+      "en": "SEARCH",
+      "es": "BUSCAR"
+    },
+    {
+      "key": "MAGNET",
+      "en": "MAGNET",
+      "es": "IMÁN"
+    },
+    {
+      "key": "TURN AROUND",
+      "en": "TURN AROUND",
+      "es": "DATE LA VUELTA"
+    },
+    {
+      "key": "AHEAD",
+      "en": "AHEAD",
+      "es": "DELANTE"
+    },
+    {
+      "key": "ADS REMOVED",
+      "en": "ADS REMOVED",
+      "es": "ANUNCIOS ELIMINADOS"
+    },
+    {
+      "key": "Unavailable",
+      "en": "Unavailable",
+      "es": "No disponible"
+    },
+    {
+      "key": "SETTINGS",
+      "en": "SETTINGS",
+      "es": "AJUSTES"
+    },
+    {
+      "key": "WELCOME TO LAB SORTING",
+      "en": "WELCOME TO LAB SORTING",
+      "es": "BIENVENIDO A LAB SORTING"
+    },
+    {
+      "key": "LET'S SORT",
+      "en": "LET'S SORT",
+      "es": "A ORDENAR"
+    },
+    {
+      "key": "NEXT",
+      "en": "NEXT",
+      "es": "SIGUIENTE"
+    },
+    {
+      "key": "empty rack",
+      "en": "empty rack",
+      "es": "estante vacío"
+    },
+    {
+      "key": "Empty rack — assign selected item",
+      "en": "Empty rack — assign selected item",
+      "es": "Estante vacío: coloca el objeto seleccionado"
+    },
+    {
+      "key": "Added to your supplies",
+      "en": "Added to your supplies",
+      "es": "Añadido a tus suministros"
+    },
+    {
+      "key": "Not enough cash or capacity is full",
+      "en": "Not enough cash or capacity is full",
+      "es": "Dinero insuficiente o capacidad llena"
+    },
+    {
+      "key": "CARRY CAPACITY",
+      "en": "CARRY CAPACITY",
+      "es": "CAPACIDAD"
+    },
+    {
+      "key": "MAX CAPACITY",
+      "en": "MAX CAPACITY",
+      "es": "CAPACIDAD MÁXIMA"
+    },
+    {
+      "key": "USE 1",
+      "en": "USE 1",
+      "es": "USAR 1"
+    },
+    {
+      "key": "PICK",
+      "en": "PICK",
+      "es": "RECOGER"
+    },
+    {
+      "key": "PLACE",
+      "en": "PLACE",
+      "es": "COLOCAR"
+    },
+    {
+      "key": "THROW",
+      "en": "THROW",
+      "es": "SOLTAR"
+    },
+    {
+      "key": "BACK",
+      "en": "BACK",
+      "es": "ATRÁS"
+    },
+    {
+      "key": "SKIP",
+      "en": "SKIP",
+      "es": "OMITIR"
+    },
+    {
+      "key": "HOW TO PLAY",
+      "en": "HOW TO PLAY",
+      "es": "CÓMO JUGAR"
+    },
+    {
+      "key": "REPLAY TUTORIAL",
+      "en": "REPLAY TUTORIAL",
+      "es": "REPETIR TUTORIAL"
+    },
+    {
+      "key": "RESET SETTINGS",
+      "en": "RESET SETTINGS",
+      "es": "RESTABLECER AJUSTES"
+    },
+    {
+      "key": "STORE & PRIVACY",
+      "en": "STORE & PRIVACY",
+      "es": "TIENDA Y PRIVACIDAD"
+    },
+    {
+      "key": "REMOVE ADS",
+      "en": "REMOVE ADS",
+      "es": "QUITAR ANUNCIOS"
+    },
+    {
+      "key": "RESTORE PURCHASES",
+      "en": "RESTORE PURCHASES",
+      "es": "RESTAURAR COMPRAS"
+    },
+    {
+      "key": "RETRY CONNECTION",
+      "en": "RETRY CONNECTION",
+      "es": "REINTENTAR CONEXIÓN"
+    },
+    {
+      "key": "AD PRIVACY OPTIONS",
+      "en": "AD PRIVACY OPTIONS",
+      "es": "PRIVACIDAD DE ANUNCIOS"
+    },
+    {
+      "key": "PRIVACY POLICY",
+      "en": "PRIVACY POLICY",
+      "es": "POLÍTICA DE PRIVACIDAD"
+    },
+    {
+      "key": "Analytics: ON",
+      "en": "Analytics: ON",
+      "es": "Estadísticas: SÍ"
+    },
+    {
+      "key": "Analytics: OFF",
+      "en": "Analytics: OFF",
+      "es": "Estadísticas: NO"
+    },
+    {
+      "key": "Attribution: ON",
+      "en": "Attribution: ON",
+      "es": "Atribución: SÍ"
+    },
+    {
+      "key": "Attribution: OFF",
+      "en": "Attribution: OFF",
+      "es": "Atribución: NO"
+    },
+    {
+      "key": "Crash reports: ON",
+      "en": "Crash reports: ON",
+      "es": "Informes de errores: SÍ"
+    },
+    {
+      "key": "Crash reports: OFF",
+      "en": "Crash reports: OFF",
+      "es": "Informes de errores: NO"
+    },
+    {
+      "key": "Highlight the selected item type anywhere in the lab.",
+      "en": "Highlight the selected item type anywhere in the lab.",
+      "es": "Resalta el tipo seleccionado en todo el laboratorio."
+    },
+    {
+      "key": "Bring matching loose items into your hands.",
+      "en": "Bring matching loose items into your hands.",
+      "es": "Trae a tus manos los objetos del mismo tipo."
+    },
+    {
+      "key": "Add one permanent carry slot.",
+      "en": "Add one permanent carry slot.",
+      "es": "Añade un espacio permanente para llevar objetos."
+    },
+    {
+      "key": "Use cash for search, magnet and extra carry slots.",
+      "en": "Use cash for search, magnet and extra carry slots.",
+      "es": "Usa dinero para buscar, atraer objetos y ampliar la capacidad."
+    },
+    {
+      "key": "PREVIOUS",
+      "en": "PREVIOUS",
+      "es": "ANTERIOR"
+    },
+    {
+      "key": "GOT IT",
+      "en": "GOT IT",
+      "es": "ENTENDIDO"
+    },
+    {
+      "key": "CONTINUE EXPLORING",
+      "en": "CONTINUE EXPLORING",
+      "es": "SEGUIR EXPLORANDO"
+    },
+    {
+      "key": "LAB ORGANIZED!",
+      "en": "LAB ORGANIZED!",
+      "es": "¡LABORATORIO ORDENADO!"
+    },
+    {
+      "key": "ITEM PROGRESS",
+      "en": "ITEM PROGRESS",
+      "es": "PROGRESO DE OBJETOS"
+    },
+    {
+      "key": "ITEMS SORTED",
+      "en": "ITEMS SORTED",
+      "es": "OBJETOS ORDENADOS"
+    },
+    {
+      "key": "ITEMS",
+      "en": "ITEMS",
+      "es": "OBJETOS"
+    },
+    {
+      "key": "SORTED",
+      "en": "SORTED",
+      "es": "ORDENADOS"
+    },
+    {
+      "key": "Sorted",
+      "en": "Sorted",
+      "es": "Ordenados"
+    },
+    {
+      "key": "sorted",
+      "en": "sorted",
+      "es": "ordenados"
+    },
+    {
+      "key": "Remaining",
+      "en": "Remaining",
+      "es": "Restantes"
+    },
+    {
+      "key": "remaining",
+      "en": "remaining",
+      "es": "restantes"
+    },
+    {
+      "key": "held",
+      "en": "held",
+      "es": "en mano"
+    },
+    {
+      "key": "SELECTED",
+      "en": "SELECTED",
+      "es": "SELECCIONADO"
+    },
+    {
+      "key": "SELECT AN ITEM",
+      "en": "SELECT AN ITEM",
+      "es": "ELIGE UN OBJETO"
+    },
+    {
+      "key": "Hands",
+      "en": "Hands",
+      "es": "En mano"
+    },
+    {
+      "key": "SLOTS LEFT",
+      "en": "SLOTS LEFT",
+      "es": "ESPACIOS LIBRES"
+    },
+    {
+      "key": "SLOT LEFT",
+      "en": "SLOT LEFT",
+      "es": "ESPACIO LIBRE"
+    },
+    {
+      "key": "EMPTY / NEW ITEM",
+      "en": "EMPTY / NEW ITEM",
+      "es": "VACÍO / ARTÍCULO NUEVO"
+    },
+    {
+      "key": "Wrong item",
+      "en": "Wrong item",
+      "es": "Tipo incorrecto"
+    },
+    {
+      "key": "This rack holds",
+      "en": "This rack holds",
+      "es": "Este estante contiene"
+    },
+    {
+      "key": "No loose",
+      "en": "No loose",
+      "es": "No quedan objetos sueltos de tipo"
+    },
+    {
+      "key": "remaining — no charge",
+      "en": "remaining — no charge",
+      "es": "sin recoger: sin coste"
+    },
+    {
+      "key": "available — no charge",
+      "en": "available — no charge",
+      "es": "disponibles: sin coste"
+    },
+    {
+      "key": "COLLECTED",
+      "en": "COLLECTED",
+      "es": "RECOGIDOS"
+    },
+    {
+      "key": "Magnet collected",
+      "en": "Magnet collected",
+      "es": "El imán recogió"
+    },
+    {
+      "key": "Capacity upgraded to",
+      "en": "Capacity upgraded to",
+      "es": "Capacidad ampliada a"
+    },
+    {
+      "key": "Save delayed — retrying. Keep the game open.",
+      "en": "Save delayed — retrying. Keep the game open.",
+      "es": "Guardado pendiente. Reintentando; mantén el juego abierto."
+    },
+    {
+      "key": "Picked",
+      "en": "Picked",
+      "es": "Recogido:"
+    },
+    {
+      "key": "Selected",
+      "en": "Selected",
+      "es": "Seleccionado:"
+    },
+    {
+      "key": "Placed",
+      "en": "Placed",
+      "es": "Colocado:"
+    },
+    {
+      "key": "Dropped",
+      "en": "Dropped",
+      "es": "Soltado:"
+    },
+    {
+      "key": "Nice shot!",
+      "en": "Nice shot!",
+      "es": "¡Buen lanzamiento!"
+    },
+    {
+      "key": "Recovered",
+      "en": "Recovered",
+      "es": "Recuperados:"
+    },
+    {
+      "key": "lost item(s) to the safe area",
+      "en": "lost item(s) to the safe area",
+      "es": "objetos perdidos en la zona segura"
+    },
+    {
+      "key": "SHORT GOAL",
+      "en": "SHORT GOAL",
+      "es": "META CORTA"
+    },
+    {
+      "key": "Sort new items",
+      "en": "Sort new items",
+      "es": "Ordena objetos nuevos"
+    },
+    {
+      "key": "CAPACITY",
+      "en": "CAPACITY",
+      "es": "CAPACIDAD"
+    },
+    {
+      "key": "SLOT",
+      "en": "SLOT",
+      "es": "ESPACIO"
+    },
+    {
+      "key": "low cash",
+      "en": "low cash",
+      "es": "dinero insuficiente"
+    },
+    {
+      "key": "LEFT",
+      "en": "LEFT",
+      "es": "IZQUIERDA"
+    },
+    {
+      "key": "RIGHT",
+      "en": "RIGHT",
+      "es": "DERECHA"
+    },
+    {
+      "key": "Select an item",
+      "en": "Select an item",
+      "es": "Elige un objeto"
+    },
+    {
+      "key": "categories organized",
+      "en": "categories organized",
+      "es": "categorías ordenadas"
+    },
+    {
+      "key": "milestones unlocked",
+      "en": "milestones unlocked",
+      "es": "metas alcanzadas"
+    },
+    {
+      "key": "Cash balance",
+      "en": "Cash balance",
+      "es": "Dinero disponible"
+    },
+    {
+      "key": "Completion milestone secured!",
+      "en": "Completion milestone secured!",
+      "es": "¡Meta final alcanzada!"
+    },
+    {
+      "key": "Use the joystick to walk around the lab.",
+      "en": "Use the joystick to walk around the lab.",
+      "es": "Usa el joystick para moverte por el laboratorio."
+    },
+    {
+      "key": "Drag on the right side of the screen to look around.",
+      "en": "Drag on the right side of the screen to look around.",
+      "es": "Arrastra el lado derecho de la pantalla para mirar alrededor."
+    },
+    {
+      "key": "drag with mouse or touchpad",
+      "en": "drag with mouse or touchpad",
+      "es": "arrastra con el ratón o el panel táctil"
+    },
+    {
+      "key": "Tap PICK to grab the item you are aiming at.",
+      "en": "Tap PICK to grab the item you are aiming at.",
+      "es": "Toca RECOGER para tomar el objeto al que apuntas."
+    },
+    {
+      "key": "Aim the + at any item on the floor. PICK appears when you can grab it.",
+      "en": "Aim the + at any item on the floor. PICK appears when you can grab it.",
+      "es": "Apunta con + a un objeto del suelo. RECOGER aparece cuando está al alcance."
+    },
+    {
+      "key": "Pick up an item first.",
+      "en": "Pick up an item first.",
+      "es": "Recoge un objeto primero."
+    },
+    {
+      "key": "Tap PLACE. The first item on a rack decides what that rack holds.",
+      "en": "Tap PLACE. The first item on a rack decides what that rack holds.",
+      "es": "Toca COLOCAR. El primer objeto determina el tipo de todo el estante."
+    },
+    {
+      "key": "Walk to the marked rack",
+      "en": "Walk to the marked rack",
+      "es": "Acércate al estante marcado"
+    },
+    {
+      "key": "m), then aim the + anywhere on it.",
+      "en": "m), then aim the + anywhere on it.",
+      "es": "m) y apunta con + a cualquier parte del estante."
+    },
+    {
+      "key": "Find an empty rack on this floor, or one holding the same item.",
+      "en": "Find an empty rack on this floor, or one holding the same item.",
+      "es": "Busca un estante vacío en esta planta o uno con el mismo tipo de objeto."
+    },
+    {
+      "key": "Pick up another item first.",
+      "en": "Pick up another item first.",
+      "es": "Recoge otro objeto primero."
+    },
+    {
+      "key": "Tap DROP to throw one item gently forward.",
+      "en": "Tap DROP to throw one item gently forward.",
+      "es": "Toca SOLTAR para lanzar suavemente un objeto hacia delante."
+    },
+    {
+      "key": "Your item will drop forward when there is room.",
+      "en": "Your item will drop forward when there is room.",
+      "es": "El objeto caerá delante cuando haya espacio."
+    },
+    {
+      "key": "Nice! This rack now holds that item type.",
+      "en": "Nice! This rack now holds that item type.",
+      "es": "¡Bien! Este estante ya está asignado a ese tipo de objeto."
+    },
+    {
+      "key": "DROP throws one item gently forward. Select a type in your hand to use SEARCH or MAGNET. Get tools with cash, optional reward videos or the store. Tap GOT IT to continue.",
+      "en": "DROP throws one item gently forward. Select a type in your hand to use SEARCH or MAGNET. Get tools with cash, optional reward videos or the store. Tap GOT IT to continue.",
+      "es": "SOLTAR lanza un objeto suavemente hacia delante. Elige un tipo en tu inventario para BUSCAR o usar el IMÁN. Consigue herramientas con dinero, anuncios opcionales o en la tienda. Toca ENTENDIDO para continuar."
+    },
+    {
+      "key": "Well done!",
+      "en": "Well done!",
+      "es": "¡Muy bien!"
+    },
+    {
+      "key": "Now sort every item to finish the lab.",
+      "en": "Now sort every item to finish the lab.",
+      "es": "Ahora ordena todos los objetos para completar el laboratorio."
+    },
+    {
+      "key": "STEP",
+      "en": "STEP",
+      "es": "PASO"
+    },
+    {
+      "key": "RACK",
+      "en": "RACK",
+      "es": "ESTANTE"
+    },
+    {
+      "key": "MOVE & LOOK",
+      "en": "MOVE & LOOK",
+      "es": "MOVERSE Y MIRAR"
+    },
+    {
+      "key": "Use the left joystick to move. Drag the right side to look around.",
+      "en": "Use the left joystick to move. Drag the right side to look around.",
+      "es": "Usa el joystick izquierdo para moverte. Arrastra el lado derecho para mirar."
+    },
+    {
+      "key": "On desktop: WASD to move, drag to look. Adjust look sensitivity in Settings.",
+      "en": "On desktop: WASD to move, drag to look. Adjust look sensitivity in Settings.",
+      "es": "En ordenador: WASD para moverte y arrastra para mirar. Ajusta la sensibilidad en Ajustes."
+    },
+    {
+      "key": "PICK & DROP",
+      "en": "PICK & DROP",
+      "es": "RECOGER Y SOLTAR"
+    },
+    {
+      "key": "Aim at an outlined item. Tap PICK for one item, or hold to collect more of that type.",
+      "en": "Aim at an outlined item. Tap PICK for one item, or hold to collect more of that type.",
+      "es": "Apunta a un objeto resaltado. Toca RECOGER para tomar uno o mantén pulsado para recoger más del mismo tipo."
+    },
+    {
+      "key": "Hands start with 10 slots. DROP drops one selected item per tap.",
+      "en": "Hands start with 10 slots. DROP drops one selected item per tap.",
+      "es": "Empiezas con 10 espacios. SOLTAR lanza un objeto seleccionado por toque."
+    },
+    {
+      "key": "SORT YOUR RACKS",
+      "en": "SORT YOUR RACKS",
+      "es": "ORDENA LOS ESTANTES"
+    },
+    {
+      "key": "Tap an inventory category to select it. Aim at a green rack and tap or hold PLACE.",
+      "en": "Tap an inventory category to select it. Aim at a green rack and tap or hold PLACE.",
+      "es": "Toca una categoría del inventario para elegirla. Apunta a un estante verde y toca o mantén COLOCAR."
+    },
+    {
+      "key": "The first item assigns the whole rack. Pick all its items back up to reset it.",
+      "en": "The first item assigns the whole rack. Pick all its items back up to reset it.",
+      "es": "El primer objeto asigna todo el estante. Recoge todos sus objetos para dejarlo libre."
+    },
+    {
+      "key": "TOOLS & REWARDS",
+      "en": "TOOLS & REWARDS",
+      "es": "HERRAMIENTAS Y RECOMPENSAS"
+    },
+    {
+      "key": "SEARCH and MAGNET use your selected category anywhere in the lab. Full hands never charge for magnet.",
+      "en": "SEARCH and MAGNET use your selected category anywhere in the lab. Full hands never charge for magnet.",
+      "es": "BUSCAR e IMÁN usan la categoría seleccionada en todo el laboratorio. No se cobra el imán si el inventario está lleno."
+    },
+    {
+      "key": "Small milestone rewards help you progress. Get tools with cash, optional reward videos or the store. ITEM PROGRESS shows what remains.",
+      "en": "Small milestone rewards help you progress. Get tools with cash, optional reward videos or the store. ITEM PROGRESS shows what remains.",
+      "es": "Las metas dan pequeñas recompensas. Consigue herramientas con dinero, anuncios opcionales o en la tienda. PROGRESO DE OBJETOS muestra lo que falta."
+    },
+    {
+      "key": "Changes save automatically. Close this panel to try your look speed.",
+      "en": "Changes save automatically. Close this panel to try your look speed.",
+      "es": "Los cambios se guardan automáticamente. Cierra este panel para probar la sensibilidad."
+    },
+    {
+      "key": "Reset changes controls and feedback only; sorting progress stays safe.",
+      "en": "Reset changes controls and feedback only; sorting progress stays safe.",
+      "es": "Restablecer solo cambia controles y efectos; tu progreso se conserva."
+    },
+    {
+      "key": "Remaining includes floor items and items in your hand.",
+      "en": "Remaining includes floor items and items in your hand.",
+      "es": "Restantes incluye los objetos del suelo y los que llevas en la mano."
+    },
+    {
+      "key": "Remove Ads disables automatic ads. Reward videos remain optional.",
+      "en": "Remove Ads disables automatic ads. Reward videos remain optional.",
+      "es": "Quitar anuncios desactiva los anuncios automáticos. Los vídeos con recompensa siguen siendo opcionales."
+    },
+    {
+      "key": "Offline — sorting is still available.",
+      "en": "Offline — sorting is still available.",
+      "es": "Sin conexión: puedes seguir ordenando."
+    },
+    {
+      "key": "Language",
+      "en": "Language",
+      "es": "Idioma"
+    },
+    {
+      "key": "Analytics",
+      "en": "Analytics",
+      "es": "Estadísticas"
+    },
+    {
+      "key": "Attribution",
+      "en": "Attribution",
+      "es": "Atribución"
+    },
+    {
+      "key": "Crash reports",
+      "en": "Crash reports",
+      "es": "Informes de errores"
+    },
+    {
+      "key": "SOUND: ON",
+      "en": "SOUND: ON",
+      "es": "SONIDO: SÍ"
+    },
+    {
+      "key": "SOUND: OFF",
+      "en": "SOUND: OFF",
+      "es": "SONIDO: NO"
+    },
+    {
+      "key": "HAPTICS: ON",
+      "en": "HAPTICS: ON",
+      "es": "VIBRACIÓN: SÍ"
+    },
+    {
+      "key": "HAPTICS: OFF",
+      "en": "HAPTICS: OFF",
+      "es": "VIBRACIÓN: NO"
+    },
+    {
+      "key": "Look sensitivity",
+      "en": "Look sensitivity",
+      "es": "Sensibilidad de cámara"
+    },
+    {
+      "key": "slow",
+      "en": "slow",
+      "es": "lento"
+    },
+    {
+      "key": "default",
+      "en": "default",
+      "es": "normal"
+    },
+    {
+      "key": "fast",
+      "en": "fast",
+      "es": "rápido"
+    },
+    {
+      "key": "Store unavailable. Please try later.",
+      "en": "Store unavailable. Please try later.",
+      "es": "Tienda no disponible. Inténtalo más tarde."
+    },
+    {
+      "key": "Store unavailable.",
+      "en": "Store unavailable.",
+      "es": "Tienda no disponible."
+    },
+    {
+      "key": "Purchase cancelled or unsuccessful.",
+      "en": "Purchase cancelled or unsuccessful.",
+      "es": "Compra cancelada o fallida."
+    },
+    {
+      "key": "Purchase awaiting approval.",
+      "en": "Purchase awaiting approval.",
+      "es": "Compra pendiente de aprobación."
+    },
+    {
+      "key": "Purchase delivered.",
+      "en": "Purchase delivered.",
+      "es": "Compra entregada."
+    },
+    {
+      "key": "Purchase confirmation pending.",
+      "en": "Purchase confirmation pending.",
+      "es": "Confirmación de compra pendiente."
+    },
+    {
+      "key": "Could not restore pending purchases.",
+      "en": "Could not restore pending purchases.",
+      "es": "No se pudieron restaurar las compras pendientes."
+    },
+    {
+      "key": "Purchase delivery pending.",
+      "en": "Purchase delivery pending.",
+      "es": "Entrega de compra pendiente."
+    },
+    {
+      "key": "Ads removed. Optional reward videos remain available.",
+      "en": "Ads removed. Optional reward videos remain available.",
+      "es": "Anuncios eliminados. Los vídeos con recompensa siguen disponibles."
+    },
+    {
+      "key": "Saving purchase. Delivery will retry.",
+      "en": "Saving purchase. Delivery will retry.",
+      "es": "Guardando la compra. Se reintentará la entrega."
+    },
+    {
+      "key": "Purchase verification pending. Please retry later.",
+      "en": "Purchase verification pending. Please retry later.",
+      "es": "Verificación pendiente. Inténtalo más tarde."
+    },
+    {
+      "key": "Opening store...",
+      "en": "Opening store...",
+      "es": "Abriendo la tienda..."
+    },
+    {
+      "key": "No video available or capacity is full.",
+      "en": "No video available or capacity is full.",
+      "es": "No hay vídeos disponibles o la capacidad está llena."
+    },
+    {
+      "key": "Watching reward video...",
+      "en": "Watching reward video...",
+      "es": "Reproduciendo el vídeo..."
+    },
+    {
+      "key": "Video unavailable.",
+      "en": "Video unavailable.",
+      "es": "Vídeo no disponible."
+    },
+    {
+      "key": "Reward saving. Please wait.",
+      "en": "Reward saving. Please wait.",
+      "es": "Guardando la recompensa. Espera."
+    },
+    {
+      "key": "Video closed. Reward requires completion.",
+      "en": "Video closed. Reward requires completion.",
+      "es": "Vídeo cerrado. Debes terminarlo para recibir la recompensa."
+    },
+    {
+      "key": "Video could not play. No reward used.",
+      "en": "Video could not play. No reward used.",
+      "es": "No se pudo reproducir el vídeo. No se consumió ninguna recompensa."
+    },
+    {
+      "key": "Store unavailable or already owned.",
+      "en": "Store unavailable or already owned.",
+      "es": "Tienda no disponible o producto ya adquirido."
+    },
+    {
+      "key": "Restore requested.",
+      "en": "Restore requested.",
+      "es": "Restauración solicitada."
+    },
+    {
+      "key": "Restore unavailable.",
+      "en": "Restore unavailable.",
+      "es": "Restauración no disponible."
+    },
+    {
+      "key": "Restore verification pending.",
+      "en": "Restore verification pending.",
+      "es": "Verificación de restauración pendiente."
+    },
+    {
+      "key": "Video and store offers are currently unavailable.",
+      "en": "Video and store offers are currently unavailable.",
+      "es": "Los vídeos y la tienda no están disponibles en este momento."
+    },
+    {
+      "key": "Capacity",
+      "en": "Capacity",
+      "es": "Capacidad"
+    },
+    {
+      "key": "Slot tokens",
+      "en": "Slot tokens",
+      "es": "Ampliaciones disponibles"
+    },
+    {
+      "key": "Uses owned:",
+      "en": "Uses owned:",
+      "es": "Usos disponibles:"
+    },
+    {
+      "key": "Cash",
+      "en": "Cash",
+      "es": "Dinero"
+    },
+    {
+      "key": "CASH",
+      "en": "CASH",
+      "es": "DINERO"
+    },
+    {
+      "key": "Search",
+      "en": "Search",
+      "es": "Búsqueda"
+    },
+    {
+      "key": "Magnet",
+      "en": "Magnet",
+      "es": "Imán"
+    },
+    {
+      "key": "Slot",
+      "en": "Slot",
+      "es": "Espacio"
+    },
+    {
+      "key": "BUY 1",
+      "en": "BUY 1",
+      "es": "COMPRAR 1"
+    },
+    {
+      "key": "BIG PACK",
+      "en": "BIG PACK",
+      "es": "PAQUETE GRANDE"
+    },
+    {
+      "key": "PACK",
+      "en": "PACK",
+      "es": "PAQUETE"
+    },
+    {
+      "key": "WATCH AD",
+      "en": "WATCH AD",
+      "es": "VER ANUNCIO"
+    },
+    {
+      "key": "USE FOR",
+      "en": "USE FOR",
+      "es": "USAR POR"
+    },
+    {
+      "key": "Added 1",
+      "en": "Added 1",
+      "es": "Añadido: 1"
+    },
+    {
+      "key": "Received",
+      "en": "Received",
+      "es": "Recibido:"
+    },
+    {
+      "key": "Search:",
+      "en": "Search:",
+      "es": "Búsqueda:"
+    },
+    {
+      "key": "loose",
+      "en": "loose",
+      "es": "sueltos de tipo"
+    },
+    {
+      "key": "found",
+      "en": "found",
+      "es": "encontrados"
+    },
+    {
+      "key": "First",
+      "en": "First",
+      "es": "Primeros"
+    },
+    {
+      "key": "items",
+      "en": "items",
+      "es": "objetos"
+    },
+    {
+      "key": "TOSS into",
+      "en": "TOSS into",
+      "es": "LANZAR al"
+    },
+    {
+      "key": "rack",
+      "en": "rack",
+      "es": "estante"
+    },
+    {
+      "key": "Antibiotic",
+      "en": "Antibiotic",
+      "es": "Antibiótico"
+    },
+    {
+      "key": "Bandage Rolls",
+      "en": "Bandage Rolls",
+      "es": "Rollos de vendas"
+    },
+    {
+      "key": "Batteries large",
+      "en": "Batteries large",
+      "es": "Pilas grandes"
+    },
+    {
+      "key": "Batteries Small",
+      "en": "Batteries Small",
+      "es": "Pilas pequeñas"
+    },
+    {
+      "key": "Blood Bag",
+      "en": "Blood Bag",
+      "es": "Bolsa de sangre"
+    },
+    {
+      "key": "Blood Sample Tube",
+      "en": "Blood Sample Tube",
+      "es": "Tubo de muestra de sangre"
+    },
+    {
+      "key": "Disinfectant Spray",
+      "en": "Disinfectant Spray",
+      "es": "Desinfectante en aerosol"
+    },
+    {
+      "key": "Emergency Tool kit Blue",
+      "en": "Emergency Tool kit Blue",
+      "es": "Kit de emergencia azul"
+    },
+    {
+      "key": "Emergency Tool kit Green",
+      "en": "Emergency Tool kit Green",
+      "es": "Kit de emergencia verde"
+    },
+    {
+      "key": "Face Mask Box",
+      "en": "Face Mask Box",
+      "es": "Caja de mascarillas"
+    },
+    {
+      "key": "First Aid Box",
+      "en": "First Aid Box",
+      "es": "Botiquín"
+    },
+    {
+      "key": "Flashlight",
+      "en": "Flashlight",
+      "es": "Linterna"
+    },
+    {
+      "key": "Food Rations",
+      "en": "Food Rations",
+      "es": "Raciones de comida"
+    },
+    {
+      "key": "Gas Mask",
+      "en": "Gas Mask",
+      "es": "Máscara antigás"
+    },
+    {
+      "key": "Hand Sanitizer Bottles",
+      "en": "Hand Sanitizer Bottles",
+      "es": "Botellas de gel desinfectante"
+    },
+    {
+      "key": "IV Bag",
+      "en": "IV Bag",
+      "es": "Bolsa de suero"
+    },
+    {
+      "key": "Medical Test Kit",
+      "en": "Medical Test Kit",
+      "es": "Kit de pruebas médicas"
+    },
+    {
+      "key": "Medicine Bottle",
+      "en": "Medicine Bottle",
+      "es": "Frasco de medicina"
+    },
+    {
+      "key": "Micro Scope Big",
+      "en": "Micro Scope Big",
+      "es": "Microscopio grande"
+    },
+    {
+      "key": "Micro Scope",
+      "en": "Micro Scope",
+      "es": "Microscopio"
+    },
+    {
+      "key": "Oxygen Cylinder",
+      "en": "Oxygen Cylinder",
+      "es": "Bombona de oxígeno"
+    },
+    {
+      "key": "Painkiller",
+      "en": "Painkiller",
+      "es": "Analgésico"
+    },
+    {
+      "key": "Protein Bar",
+      "en": "Protein Bar",
+      "es": "Barrita de proteínas"
+    },
+    {
+      "key": "Radio",
+      "en": "Radio",
+      "es": "Radio"
+    },
+    {
+      "key": "Surgical Gloves Box",
+      "en": "Surgical Gloves Box",
+      "es": "Caja de guantes quirúrgicos"
+    },
+    {
+      "key": "Test Tube",
+      "en": "Test Tube",
+      "es": "Tubo de ensayo"
+    },
+    {
+      "key": "Thermal Blanket",
+      "en": "Thermal Blanket",
+      "es": "Manta térmica"
+    },
+    {
+      "key": "Thermometer",
+      "en": "Thermometer",
+      "es": "Termómetro"
+    },
+    {
+      "key": "Vitamin Bottle",
+      "en": "Vitamin Bottle",
+      "es": "Frasco de vitaminas"
+    },
+    {
+      "key": "Wakie Takie",
+      "en": "Wakie Takie",
+      "es": "Walkie-talkie"
+    },
+    {
+      "key": "Water Purification",
+      "en": "Water Purification",
+      "es": "Purificador de agua"
+    },
+    {
+      "key": "LOOK SENSITIVITY",
+      "en": "LOOK SENSITIVITY",
+      "es": "SENSIBILIDAD DE CÁMARA"
+    },
+    {
+      "key": "Slots",
+      "en": "Slots",
+      "es": "Espacios"
+    },
+    {
+      "key": "lost items",
+      "en": "lost items",
+      "es": "objetos perdidos"
+    },
+    {
+      "key": "lost item",
+      "en": "lost item",
+      "es": "objeto perdido"
+    },
+    {
+      "key": "to the safe area",
+      "en": "to the safe area",
+      "es": "en la zona segura"
+    },
+    {
+      "key": "WASD move / drag right to look",
+      "en": "WASD move / drag right to look",
+      "es": "WASD moverse / arrastra a la derecha para mirar"
+    },
+    {
+      "key": "E pick / F place / Q drop",
+      "en": "E pick / F place / Q drop",
+      "es": "E recoger / F colocar / Q soltar"
+    },
+    {
+      "key": "Tab cycle held item",
+      "en": "Tab cycle held item",
+      "es": "Tab cambiar objeto en mano"
+    },
+    {
+      "key": "R search / M magnet / U upgrade",
+      "en": "R search / M magnet / U upgrade",
+      "es": "R buscar / M imán / U ampliar"
+    },
+    {
+      "key": "Unable to load the lab.",
+      "en": "Unable to load the lab.",
+      "es": "No se pudo cargar el laboratorio."
+    },
+    {
+      "key": "Pick an item, then assign an empty rack.",
+      "en": "Pick an item, then assign an empty rack.",
+      "es": "Recoge un objeto y asígnalo a un estante vacío."
+    },
+    {
+      "key": "Privacy service unavailable.",
+      "en": "Privacy service unavailable.",
+      "es": "Servicio de privacidad no disponible."
+    },
+    {
+      "key": "No privacy form is required for this session.",
+      "en": "No privacy form is required for this session.",
+      "es": "No se necesita un formulario de privacidad en esta sesión."
+    },
+    {
+      "key": "UPPER FLOOR",
+      "en": "UPPER FLOOR",
+      "es": "PLANTA SUPERIOR"
+    },
+    {
+      "key": "LOWER FLOOR",
+      "en": "LOWER FLOOR",
+      "es": "PLANTA INFERIOR"
+    },
+    {
+      "key": "SAME FLOOR",
+      "en": "SAME FLOOR",
+      "es": "MISMA PLANTA"
+    },
+    {
+      "key": "HERE",
+      "en": "HERE",
+      "es": "AQUÍ"
+    },
+    {
+      "key": "Category complete!",
+      "en": "Category complete!",
+      "es": "¡Categoría completada!"
+    },
+    {
+      "key": "GOAL COMPLETE",
+      "en": "GOAL COMPLETE",
+      "es": "OBJETIVO COMPLETADO"
+    },
+    {
+      "key": "new items to next reward",
+      "en": "new items to next reward",
+      "es": "objetos para la próxima recompensa"
+    },
+    {
+      "key": "PAUSE",
+      "en": "PAUSE",
+      "es": "PAUSA"
+    },
+    {
+      "key": "RESUME",
+      "en": "RESUME",
+      "es": "CONTINUAR"
+    },
+    {
+      "key": "SAVE",
+      "en": "SAVE",
+      "es": "GUARDAR"
+    },
+    {
+      "key": "STORE",
+      "en": "STORE",
+      "es": "TIENDA"
+    },
+    {
+      "key": "BIG CASH",
+      "en": "BIG CASH",
+      "es": "PAQUETE GRANDE"
+    },
+    {
+      "key": "No forced ads",
+      "en": "No forced ads",
+      "es": "Sin anuncios forzados"
+    },
+    {
+      "key": "Prices are provided by your store.",
+      "en": "Prices are provided by your store.",
+      "es": "Los precios los proporciona tu tienda."
+    },
+    {
+      "key": "Collected Items",
+      "en": "Collected Items",
+      "es": "Objetos recogidos"
+    },
+    {
+      "key": "Displaying Ad In:",
+      "en": "Displaying Ad In:",
+      "es": "Anuncio en:"
+    },
+    {
+      "key": "Seconds",
+      "en": "Seconds",
+      "es": "segundos"
+    },
+    {
+      "key": "Preparing video...",
+      "en": "Preparing video...",
+      "es": "Preparando vídeo..."
+    },
+    {
+      "key": "Video cancelled. No reward used.",
+      "en": "Video cancelled. No reward used.",
+      "es": "Vídeo cancelado. No se usó ninguna recompensa."
+    },
+    {
+      "key": "Walkie Talkie",
+      "en": "Walkie Talkie",
+      "es": "Walkie-talkie"
+    },
+    {
+      "key": "Microscope",
+      "en": "Microscope",
+      "es": "Microscopio"
+    },
+    {
+      "key": "Purple Antibiotic Box",
+      "en": "Purple Antibiotic Box",
+      "es": "Caja de antibióticos morada"
+    },
+    {
+      "key": "Blue Antibiotic Box",
+      "en": "Blue Antibiotic Box",
+      "es": "Caja de antibióticos azul"
+    },
+    {
+      "key": "Spool Bandage",
+      "en": "Spool Bandage",
+      "es": "Venda en carrete"
+    },
+    {
+      "key": "White Bandage Roll",
+      "en": "White Bandage Roll",
+      "es": "Rollo de venda blanca"
+    },
+    {
+      "key": "Teal Mask Box",
+      "en": "Teal Mask Box",
+      "es": "Caja de mascarillas turquesa"
+    },
+    {
+      "key": "Purple Mask Box",
+      "en": "Purple Mask Box",
+      "es": "Caja de mascarillas morada"
+    },
+    {
+      "key": "Green First Aid Box",
+      "en": "Green First Aid Box",
+      "es": "Botiquín verde"
+    },
+    {
+      "key": "Red First Aid Box",
+      "en": "Red First Aid Box",
+      "es": "Botiquín rojo"
+    },
+    {
+      "key": "Cream Ration Pack",
+      "en": "Cream Ration Pack",
+      "es": "Ración en paquete crema"
+    },
+    {
+      "key": "Green Ration Pack",
+      "en": "Green Ration Pack",
+      "es": "Ración en paquete verde"
+    },
+    {
+      "key": "Blue Medicine Bottle",
+      "en": "Blue Medicine Bottle",
+      "es": "Frasco medicinal azul"
+    },
+    {
+      "key": "Red Medicine Bottle",
+      "en": "Red Medicine Bottle",
+      "es": "Frasco medicinal rojo"
+    },
+    {
+      "key": "Yellow Medicine Bottle",
+      "en": "Yellow Medicine Bottle",
+      "es": "Frasco medicinal amarillo"
+    },
+    {
+      "key": "Black Oxygen Cylinder",
+      "en": "Black Oxygen Cylinder",
+      "es": "Bombona de oxígeno negra"
+    },
+    {
+      "key": "Green Oxygen Cylinder",
+      "en": "Green Oxygen Cylinder",
+      "es": "Bombona de oxígeno verde"
+    },
+    {
+      "key": "Yellow Painkiller Box",
+      "en": "Yellow Painkiller Box",
+      "es": "Caja de analgésicos amarilla"
+    },
+    {
+      "key": "Green Painkiller Box",
+      "en": "Green Painkiller Box",
+      "es": "Caja de analgésicos verde"
+    },
+    {
+      "key": "Yellow Protein Bar",
+      "en": "Yellow Protein Bar",
+      "es": "Barrita proteica amarilla"
+    },
+    {
+      "key": "Red Protein Bar",
+      "en": "Red Protein Bar",
+      "es": "Barrita proteica roja"
+    },
+    {
+      "key": "Compact Radio",
+      "en": "Compact Radio",
+      "es": "Radio compacta"
+    },
+    {
+      "key": "Wide Radio",
+      "en": "Wide Radio",
+      "es": "Radio ancha"
+    },
+    {
+      "key": "Blue Gloves Box",
+      "en": "Blue Gloves Box",
+      "es": "Caja de guantes azul"
+    },
+    {
+      "key": "White Gloves Box",
+      "en": "White Gloves Box",
+      "es": "Caja de guantes blanca"
+    },
+    {
+      "key": "Red Thermal Blanket",
+      "en": "Red Thermal Blanket",
+      "es": "Manta térmica roja"
+    },
+    {
+      "key": "Camo Thermal Blanket",
+      "en": "Camo Thermal Blanket",
+      "es": "Manta térmica de camuflaje"
+    },
+    {
+      "key": "Tall Vitamin Tube",
+      "en": "Tall Vitamin Tube",
+      "es": "Tubo de vitaminas alto"
+    },
+    {
+      "key": "Purple Vitamin Bottle",
+      "en": "Purple Vitamin Bottle",
+      "es": "Frasco de vitaminas morado"
+    },
+    {
+      "key": "Blue Water Tablets",
+      "en": "Blue Water Tablets",
+      "es": "Tabletas de agua azules"
+    },
+    {
+      "key": "White Water Tablets",
+      "en": "White Water Tablets",
+      "es": "Tabletas de agua blancas"
+    },
+    {
+      "key": "MATCHING RACK",
+      "en": "MATCHING RACK",
+      "es": "ESTANTE ASIGNADO"
+    },
+    {
+      "key": "EMPTY RACK",
+      "en": "EMPTY RACK",
+      "es": "ESTANTE VACÍO"
+    },
+    {
+      "key": "TURN LEFT",
+      "en": "TURN LEFT",
+      "es": "GIRA A LA IZQUIERDA"
+    },
+    {
+      "key": "TURN RIGHT",
+      "en": "TURN RIGHT",
+      "es": "GIRA A LA DERECHA"
+    },
+    {
+      "key": "FIND STAIRS UP",
+      "en": "FIND STAIRS UP",
+      "es": "SUBE LAS ESCALERAS"
+    },
+    {
+      "key": "FIND STAIRS DOWN",
+      "en": "FIND STAIRS DOWN",
+      "es": "BAJA LAS ESCALERAS"
+    },
+    {
+      "key": "FOLLOW THE GLOW",
+      "en": "FOLLOW THE GLOW",
+      "es": "SIGUE EL BRILLO"
+    },
+    {
+      "key": "TO FIND",
+      "en": "TO FIND",
+      "es": "POR ENCONTRAR"
+    },
+    {
+      "key": "LAST",
+      "en": "LAST",
+      "es": "ÚLTIMOS"
+    },
+    {
+      "key": "ALL ITEMS",
+      "en": "ALL ITEMS",
+      "es": "TODOS LOS OBJETOS"
+    },
+    {
+      "key": "Left to sort:",
+      "en": "Left to sort:",
+      "es": "Por ordenar:"
+    },
+    {
+      "key": "of",
+      "en": "of",
+      "es": "de"
+    },
+    {
+      "key": "TASK",
+      "en": "TASK",
+      "es": "TAREA"
+    },
+    {
+      "key": "SEARCH highlights loose items like the one you're holding.",
+      "en": "SEARCH highlights loose items like the one you're holding.",
+      "es": "SEARCH resalta los objetos sueltos iguales al que sostienes."
+    },
+    {
+      "key": "MAGNET pulls in more of the item you're holding, until your hands are full.",
+      "en": "MAGNET pulls in more of the item you're holding, until your hands are full.",
+      "es": "MAGNET atrae más objetos iguales al que sostienes hasta llenar tus manos."
+    },
+    {
+      "key": "Tap + beside Collected Items to add slots with cash or a reward video.",
+      "en": "Tap + beside Collected Items to add slots with cash or a reward video.",
+      "es": "Pulsa + junto al inventario para añadir espacios con dinero o un vídeo."
+    },
+    {
+      "key": "MOVE SPEED",
+      "en": "MOVE SPEED",
+      "es": "VELOCIDAD"
+    },
+    {
+      "key": "ALMOST DONE!",
+      "en": "ALMOST DONE!",
+      "es": "¡CASI LISTO!"
+    },
+    {
+      "key": "left to sort",
+      "en": "left to sort",
+      "es": "por ordenar"
+    },
+    {
+      "key": "Focus: finish a rack",
+      "en": "Focus: finish a rack",
+      "es": "Objetivo: completar estante"
+    },
+    {
+      "key": "Focus:",
+      "en": "Focus:",
+      "es": "Objetivo:"
+    },
+    {
+      "key": "JOYSTICK SIZE",
+      "en": "JOYSTICK SIZE",
+      "es": "TAMAÑO DEL JOYSTICK"
+    },
+    {
+      "key": "ACTION SIZE",
+      "en": "ACTION SIZE",
+      "es": "TAMAÑO DE BOTONES"
+    },
+    {
+      "key": "WELCOME BACK!",
+      "en": "WELCOME BACK!",
+      "es": "¡BIENVENIDO DE NUEVO!"
+    },
+    {
+      "key": "PLAY AGAIN?",
+      "en": "PLAY AGAIN?",
+      "es": "¿VOLVER A JUGAR?"
+    },
+    {
+      "key": "LAB COMPLETE!",
+      "en": "LAB COMPLETE!",
+      "es": "¡LABORATORIO COMPLETO!"
+    },
+    {
+      "key": "Start a fresh sorting run?",
+      "en": "Start a fresh sorting run?",
+      "es": "¿Empezar una nueva partida?"
+    },
+    {
+      "key": "Items return to the floor.",
+      "en": "Items return to the floor.",
+      "es": "Los objetos vuelven al suelo."
+    },
+    {
+      "key": "Racks and run progress reset.",
+      "en": "Racks and run progress reset.",
+      "es": "Los estantes y el progreso se reinician."
+    },
+    {
+      "key": "Cash, tools, capacity upgrades and\ncompletion history stay saved.",
+      "en": "Cash, tools, capacity upgrades and\ncompletion history stay saved.",
+      "es": "Conservas dinero, herramientas, capacidad\ne historial de partidas completadas."
+    },
+    {
+      "key": "START NEW RUN",
+      "en": "START NEW RUN",
+      "es": "NUEVA PARTIDA"
+    },
+    {
+      "key": "racks completed",
+      "en": "racks completed",
+      "es": "estantes completados"
+    },
+    {
+      "key": "PLAY AGAIN",
+      "en": "PLAY AGAIN",
+      "es": "VOLVER A JUGAR"
+    },
+    {
+      "key": "KEEP EXPLORING",
+      "en": "KEEP EXPLORING",
+      "es": "SEGUIR EXPLORANDO"
+    },
+    {
+      "key": "Hands full! Place or drop an item.",
+      "en": "Hands full! Place or drop an item.",
+      "es": "¡Manos llenas! Coloca o suelta un objeto."
+    },
+    {
+      "key": "SEARCH outlines matching loose items for at least 30 seconds.",
+      "en": "SEARCH outlines matching loose items for at least 30 seconds.",
+      "es": "SEARCH resalta objetos iguales durante al menos 30 segundos."
+    },
+    {
+      "key": "MAGNET collects matching items. Hands full? Place or drop an item.",
+      "en": "MAGNET collects matching items. Hands full? Place or drop an item.",
+      "es": "MAGNET recoge objetos iguales. ¿Manos llenas? Coloca o suelta uno."
+    },
+    {
+      "key": "Tap + to buy slots with cash or watch an ad. Low cash? USE CASH opens the Store.",
+      "en": "Tap + to buy slots with cash or watch an ad. Low cash? USE CASH opens the Store.",
+      "es": "Pulsa + para comprar espacios o ver un anuncio. ¿Sin dinero? USE CASH abre la tienda."
+    },
+    {
+      "key": "Choose your language",
+      "en": "Choose your language",
+      "es": ""
+    },
+    {
+      "key": "APPLY",
+      "en": "APPLY",
+      "es": ""
+    },
+    {
+      "key": "LANGUAGE",
+      "en": "LANGUAGE",
+      "es": ""
+    },
+    {
+      "key": "SOUND",
+      "en": "SOUND",
+      "es": ""
+    },
+    {
+      "key": "MUSIC",
+      "en": "MUSIC",
+      "es": ""
+    },
+    {
+      "key": "HAPTICS",
+      "en": "HAPTICS",
+      "es": ""
+    },
+    {
+      "key": "RATS",
+      "en": "RATS",
+      "es": ""
+    },
+    {
+      "key": "PAUSED",
+      "en": "PAUSED",
+      "es": ""
+    },
+    {
+      "key": "PURCHASE",
+      "en": "PURCHASE",
+      "es": ""
+    },
+    {
+      "key": "OPEN STORE",
+      "en": "OPEN STORE",
+      "es": ""
+    },
+    {
+      "key": "NO THANKS",
+      "en": "NO THANKS",
+      "es": ""
+    },
+    {
+      "key": "BEST VALUE",
+      "en": "BEST VALUE",
+      "es": ""
+    },
+    {
+      "key": "CONTINUE",
+      "en": "CONTINUE",
+      "es": ""
+    },
+    {
+      "key": "RETRY",
+      "en": "RETRY",
+      "es": ""
+    },
+    {
+      "key": "NO CONNECTION",
+      "en": "NO CONNECTION",
+      "es": ""
+    },
+    {
+      "key": "PRIVACY CHOICES",
+      "en": "PRIVACY CHOICES",
+      "es": ""
+    },
+    {
+      "key": "RATE LAB SORTING",
+      "en": "RATE LAB SORTING",
+      "es": ""
+    },
+    {
+      "key": "MAGNET USES",
+      "en": "MAGNET USES",
+      "es": ""
+    },
+    {
+      "key": "SEARCH USES",
+      "en": "SEARCH USES",
+      "es": ""
+    },
+    {
+      "key": "CARRY SLOTS",
+      "en": "CARRY SLOTS",
+      "es": ""
+    },
+    {
+      "key": "GRAPHICS",
+      "en": "GRAPHICS",
+      "es": ""
+    },
+    {
+      "key": "GRAPHICS QUALITY",
+      "en": "GRAPHICS QUALITY",
+      "es": ""
+    },
+    {
+      "key": "AUTO",
+      "en": "AUTO",
+      "es": ""
+    },
+    {
+      "key": "LOW",
+      "en": "LOW",
+      "es": ""
+    },
+    {
+      "key": "MEDIUM",
+      "en": "MEDIUM",
+      "es": ""
+    },
+    {
+      "key": "HIGH",
+      "en": "HIGH",
+      "es": ""
+    },
+    {
+      "key": "Auto",
+      "en": "Auto",
+      "es": ""
+    },
+    {
+      "key": "Low",
+      "en": "Low",
+      "es": ""
+    },
+    {
+      "key": "Medium",
+      "en": "Medium",
+      "es": ""
+    },
+    {
+      "key": "High",
+      "en": "High",
+      "es": ""
+    },
+    {
+      "key": "Recommended:",
+      "en": "Recommended:",
+      "es": ""
+    },
+    {
+      "key": "Active:",
+      "en": "Active:",
+      "es": ""
+    },
+    {
+      "key": "ALL FOUND:",
+      "en": "ALL FOUND:",
+      "es": ""
+    },
+    {
+      "key": "DONE",
+      "en": "DONE",
+      "es": ""
+    },
+    {
+      "key": "Set down",
+      "en": "Set down",
+      "es": ""
+    },
+    {
+      "key": "Tap PICK to grab this item.",
+      "en": "Tap PICK to grab this item.",
+      "es": ""
+    },
+    {
+      "key": "Looking at a nearby item...",
+      "en": "Looking at a nearby item...",
+      "es": ""
+    },
+    {
+      "key": "CAPACITY is how many items you can carry. The + offers extra slots for cash or an ad.",
+      "en": "CAPACITY is how many items you can carry. The + offers extra slots for cash or an ad.",
+      "es": ""
+    },
+    {
+      "key": "Each rack holds one item type.",
+      "en": "Each rack holds one item type.",
+      "es": ""
+    },
+    {
+      "key": "Select a carried item to guide SEARCH and MAGNET.",
+      "en": "Select a carried item to guide SEARCH and MAGNET.",
+      "es": ""
+    },
+    {
+      "key": "Use + beside Collected Items to add carry slots.",
+      "en": "Use + beside Collected Items to add carry slots.",
+      "es": ""
+    },
+    {
+      "key": "Checking connection…",
+      "en": "Checking connection…",
+      "es": ""
+    },
+    {
+      "key": "Checking connection...",
+      "en": "Checking connection...",
+      "es": ""
+    },
+    {
+      "key": "Connecting to store...",
+      "en": "Connecting to store...",
+      "es": ""
+    },
+    {
+      "key": "Contacting store...",
+      "en": "Contacting store...",
+      "es": ""
+    },
+    {
+      "key": "Restoring purchases...",
+      "en": "Restoring purchases...",
+      "es": ""
+    },
+    {
+      "key": "Purchases restored. Ads removed.",
+      "en": "Purchases restored. Ads removed.",
+      "es": ""
+    },
+    {
+      "key": "No purchases to restore.",
+      "en": "No purchases to restore.",
+      "es": ""
+    },
+    {
+      "key": "Restore failed. Please try later.",
+      "en": "Restore failed. Please try later.",
+      "es": ""
+    },
+    {
+      "key": "Restore cancelled or unsuccessful. Please try again.",
+      "en": "Restore cancelled or unsuccessful. Please try again.",
+      "es": ""
+    },
+    {
+      "key": "Ad privacy options open on mobile devices.",
+      "en": "Ad privacy options open on mobile devices.",
+      "es": ""
+    },
+    {
+      "key": "Internet is required to play.",
+      "en": "Internet is required to play.",
+      "es": ""
+    },
+    {
+      "key": "Reconnect, then tap RETRY.",
+      "en": "Reconnect, then tap RETRY.",
+      "es": ""
+    },
+    {
+      "key": "Checking internet connection...",
+      "en": "Checking internet connection...",
+      "es": ""
+    },
+    {
+      "key": "Please wait or tap RETRY.",
+      "en": "Please wait or tap RETRY.",
+      "es": ""
+    },
+    {
+      "key": "Your progress is saved. Reconnect to continue.",
+      "en": "Your progress is saved. Reconnect to continue.",
+      "es": ""
+    },
+    {
+      "key": "Share your experience on the store.",
+      "en": "Share your experience on the store.",
+      "es": ""
+    },
+    {
+      "key": "Your feedback helps us improve Lab Sorting.",
+      "en": "Your feedback helps us improve Lab Sorting.",
+      "es": ""
+    },
+    {
+      "key": "You've sorted every item in this lab!",
+      "en": "You've sorted every item in this lab!",
+      "es": ""
+    },
+    {
+      "key": "Could not save the new run.",
+      "en": "Could not save the new run.",
+      "es": ""
+    },
+    {
+      "key": "Your completed lab is unchanged.",
+      "en": "Your completed lab is unchanged.",
+      "es": ""
+    },
+    {
+      "key": "Please try again.",
+      "en": "Please try again.",
+      "es": ""
+    },
+    {
+      "key": "Purchase is still pending. You can continue playing; delivery will finish when the store responds.",
+      "en": "Purchase is still pending. You can continue playing; delivery will finish when the store responds.",
+      "es": ""
+    },
+    {
+      "key": "Purchase pending. Your reward will be delivered after confirmation.",
+      "en": "Purchase pending. Your reward will be delivered after confirmation.",
+      "es": ""
+    },
+    {
+      "key": "LOW: 30 FPS target, no realtime shadows",
+      "en": "LOW: 30 FPS target, no realtime shadows",
+      "es": ""
+    },
+    {
+      "key": "MEDIUM / HIGH: 60 FPS target",
+      "en": "MEDIUM / HIGH: 60 FPS target",
+      "es": ""
+    },
+    {
+      "key": "Auto chooses a starting quality for your device.",
+      "en": "Auto chooses a starting quality for your device.",
+      "es": ""
+    },
+    {
+      "key": "Hands full? Place or drop an item. DROP releases one selected item per tap.",
+      "en": "Hands full? Place or drop an item. DROP releases one selected item per tap.",
+      "es": ""
+    },
+    {
+      "key": "Tap an inventory category to select it. Aim at a green rack and tap PLACE to send matching carried items into its available slots.",
+      "en": "Tap an inventory category to select it. Aim at a green rack and tap PLACE to send matching carried items into its available slots.",
+      "es": ""
+    },
+    {
+      "key": "The ghost shows the first slot. The first item assigns the whole rack. Pick all its items back up to reset it.",
+      "en": "The ghost shows the first slot. The first item assigns the whole rack. Pick all its items back up to reset it.",
+      "es": ""
+    },
+    {
+      "key": "SEARCH outlines matching loose items for at least 30 seconds. MAGNET collects matching items into free slots.",
+      "en": "SEARCH outlines matching loose items for at least 30 seconds. MAGNET collects matching items into free slots.",
+      "es": ""
+    },
+    {
+      "key": "Buy tools and slots with cash or watch an ad. Low cash? USE CASH opens the Store. ITEM PROGRESS shows what remains.",
+      "en": "Buy tools and slots with cash or watch an ad. Low cash? USE CASH opens the Store. ITEM PROGRESS shows what remains.",
+      "es": ""
+    },
+    {
+      "key": "Privacy connection timed out. Retrying.",
+      "en": "Privacy connection timed out. Retrying.",
+      "es": ""
+    },
+    {
+      "key": "Racks organized: matching items moved together",
+      "en": "Racks organized: matching items moved together",
+      "es": ""
+    },
+    {
+      "key": "uses",
+      "en": "uses",
+      "es": ""
+    },
+    {
+      "key": "slots",
+      "en": "slots",
+      "es": ""
+    },
+    {
+      "key": "cash",
+      "en": "cash",
+      "es": ""
+    },
+    {
+      "key": "ALL FOUND",
+      "en": "ALL FOUND",
+      "es": ""
+    },
+    {
+      "key": "Drop",
+      "en": "Drop",
+      "es": ""
+    },
+    {
+      "key": "Thanks for playing!",
+      "en": "Thanks for playing!",
+      "es": ""
+    },
+    {
+      "key": "WATCH AD +50 CASH",
+      "en": "WATCH AD +50 CASH",
+      "es": ""
+    },
+    {
+      "key": "ACTION SIZE  100%",
+      "en": "ACTION SIZE  100%",
+      "es": ""
+    },
+    {
+      "key": "MAGNET +",
+      "en": "MAGNET +",
+      "es": ""
+    },
+    {
+      "key": "JOYSTICK SIZE  100%",
+      "en": "JOYSTICK SIZE  100%",
+      "es": ""
+    },
+    {
+      "key": "Collected Items 0 / 10",
+      "en": "Collected Items 0 / 10",
+      "es": ""
+    },
+    {
+      "key": "SEARCH +",
+      "en": "SEARCH +",
+      "es": ""
+    },
+    {
+      "key": "MOVE SPEED  1.00x",
+      "en": "MOVE SPEED  1.00x",
+      "es": ""
+    },
+    {
+      "key": "Cash, tools, capacity upgrades and",
+      "en": "Cash, tools, capacity upgrades and",
+      "es": ""
+    },
+    {
+      "key": "completion history stay saved.",
+      "en": "completion history stay saved.",
+      "es": ""
+    },
+    {
+      "key": "ALL",
+      "en": "ALL",
+      "es": "TODOS"
+    },
+    {
+      "key": "USE CASH",
+      "en": "USE CASH",
+      "es": "USAR DINERO"
+    },
+    {
+      "key": "HOLDING",
+      "en": "HOLDING",
+      "es": ""
+    },
+    {
+      "key": "HANDS EMPTY",
+      "en": "HANDS EMPTY",
+      "es": ""
+    },
+    {
+      "key": "SEARCH COUNT",
+      "en": "SEARCH COUNT",
+      "es": ""
+    },
+    {
+      "key": "MAGNET COUNT",
+      "en": "MAGNET COUNT",
+      "es": ""
+    },
+    {
+      "key": "Increase your permanent carry capacity.",
+      "en": "Increase your permanent carry capacity.",
+      "es": ""
+    },
+    {
+      "key": "Cash Offer",
+      "en": "Cash Offer",
+      "es": ""
+    },
+    {
+      "key": "Ad Offer",
+      "en": "Ad Offer",
+      "es": ""
+    },
+    {
+      "key": "video",
+      "en": "video",
+      "es": ""
+    },
+    {
+      "key": "SELECT ITEM",
+      "en": "SELECT ITEM",
+      "es": ""
+    },
+    {
+      "key": "Tutorial complete!",
+      "en": "Tutorial complete!",
+      "es": ""
+    },
+    {
+      "key": "Sort new items to earn a reward",
+      "en": "Sort new items to earn a reward",
+      "es": "Ordena objetos nuevos para obtener una recompensa"
+    }
+  ]
+}

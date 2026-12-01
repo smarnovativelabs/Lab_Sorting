@@ -15,6 +15,84 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: f47d599644f522a4eb268a6d119070b3
   m_SerializeEntries:
+  - m_GUID: 0f8ca0d21859ad54985495acb225c65c
+    m_Address: Deutsch
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f37d24dec5e79d4d84693f87289bed6
+    m_Address: "T\xFCrk\xE7e"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 25fe68a893e6b5248a219ae9a083b98d
+    m_Address: "Fran\xE7ais"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 26839993724e82347a98fe4a6cae5b89
+    m_Address: "\u65E5\u672C\u8A9E"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2edf7fe2c8c951b47bf4d563dc93ad3e
+    m_Address: Nederlands
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40205f973a8bbc14aba6706fb94a29eb
+    m_Address: Italiano
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 622e2cf16f9cd954b8faea461eae1ddf
+    m_Address: "Portugu\xEAs"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75ddcbe37933d344d9f2207f62569d33
+    m_Address: Bahasa Indonesia
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac659ed510ba2a346b9f72839b6706d2
+    m_Address: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b29b699bb78a8054a9a032d712efe471
+    m_Address: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb6d3c7050711cb409972e2a1946eb97
+    m_Address: "\uD55C\uAD6D\uC5B4"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e06c76436fc47a8499150d2e44807766
+    m_Address: Polski
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee5add30994a9e941800db72674b5506
+    m_Address: "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f110b92cdb902004a8773f9279dee2f8
     m_Address: "Espa\xF1ol"
     m_ReadOnly: 1

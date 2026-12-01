@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using IAmJanitor.Rendering.Highlighting;
 namespace LabSorting.Sorting
 {
     // Only rack geometry is cached. Contents and world-space labels retain their materials.
@@ -8,6 +9,8 @@ namespace LabSorting.Sorting
         struct Surface { public Renderer renderer; public Material[] materials; }
         readonly List<Surface> surfaces=new List<Surface>();
         Material current;
+        bool pulsing;
+        ObjectHighlight outline;
         SortRack owner;
         ItemDefinition preview;
         float completionUntil;
@@ -27,18 +30,19 @@ namespace LabSorting.Sorting
         public void Show(SortRack rack,ItemDefinition type)
         {
             owner=rack;preview=type;
-            // An actionable red/green target always takes priority over a celebration.
+            // Actionable target feedback always takes priority over a celebration.
             var material=type?(rack.CanAccept(type)?rack.valid:rack.invalid):CompletionActive?rack.valid:null;
-            if(current==material)return;
-            Cache(rack);current=material;
-            foreach(var s in surfaces)if(s.renderer)
-            {
-                if(!material){s.renderer.sharedMaterials=s.materials;continue;}
-                var replacement=new Material[s.materials.Length];
-                for(int i=0;i<replacement.Length;i++)replacement[i]=material;
-                s.renderer.sharedMaterials=replacement;
-            }
+            bool pulse=CompletionActive&&!type;
+            if(current==material&&pulsing==pulse)return;
+            Cache(rack);current=material;pulsing=pulse;
+            // Keep shelf texture and lighting. Only the rim communicates acceptance.
+            if(!outline&&material)outline=LabSorting.UI.MatchingRackGuide.RackOutline(rack);
+            if(!outline)return;
+            if(!material){outline.Release(this,HighlightChannel.Hover);return;}
+            outline.SetRequest(this,HighlightChannel.Hover,new HighlightStyle{
+                color=type&&!rack.CanAccept(type)?new Color(1,.16f,.12f):LabSorting.UI.MatchingRackGuide.RackRimColor,
+                widthPixels=4,pulse=pulse,pulseFrequency=1.5f,pulseAmount=.12f,throughWalls=false});
         }
-        void OnDisable(){foreach(var s in surfaces)if(s.renderer)s.renderer.sharedMaterials=s.materials;current=null;completionUntil=0;preview=null;}
+        void OnDisable(){if(outline)outline.Release(this,HighlightChannel.Hover);current=null;pulsing=false;completionUntil=0;preview=null;}
     }
 }

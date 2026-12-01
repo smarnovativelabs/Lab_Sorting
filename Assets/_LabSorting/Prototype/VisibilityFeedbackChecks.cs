@@ -54,8 +54,8 @@ namespace LabSorting.Prototype
                 Check(item,"Visible yellow item targetable from the normal spawn; candidates="+candidates.Length);
                 yield return Capture("00-aim-review");
                 Check(s.TargetItem==item&&item.Hovered,"Yellow object can be aimed and hovered; target="+(s.TargetItem?s.TargetItem.name:"none")+", blocked="+s.player.blocked+", moving="+item.Moving+", distance="+Vector3.Distance(item.hitbox.bounds.center,s.player.view.transform.position));
-                Check(item.outline.IsHighlighted,"Hover renderer visible");
-                Check(item.GetComponentsInChildren<Renderer>(true).Any(r=>r.name=="__QuickOutlineContrast"&&r.enabled),"Dark border rendered around yellow hover");
+                Check(ItemHoverPresentation.IsShowing(item),"Shared hover renderer visible");
+                Check(!item.GetComponentsInChildren<Renderer>(true).Any(r=>r.name=="__QuickOutlineContrast"&&r.enabled),"Hover has no dark double border");
                 yield return Capture("01-yellow-hover");
                 var held=s.items.First(i=>i!=item&&i.definition==item.definition&&i.location==ItemLocation.Loose);
                 var resting=item.transform.position;var restingBounds=item.hitbox.bounds;

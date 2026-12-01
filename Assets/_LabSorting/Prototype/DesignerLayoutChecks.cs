@@ -89,8 +89,19 @@ namespace LabSorting.Prototype
                             Check(Mathf.Abs(target.lossyScale.x-target.lossyScale.y)<.001f,"No nonuniform UI scale: "+target.name);
                             if(target==pauseCard)continue;
                             var art=target.GetComponent<UnityEngine.UI.Image>();
-                            Check(art.type==UnityEngine.UI.Image.Type.Sliced&&art.sprite.border.x>=art.sprite.rect.height*.8f&&art.sprite.border.z>=art.sprite.rect.height*.8f,"Entire rounded shoulder protected: "+target.name);
-                            Check(Mathf.Abs(art.pixelsPerUnitMultiplier-art.sprite.rect.height/target.rect.height)<.01f,"End caps use uniform pixel scale: "+target.name);
+                            Check(art.type==UnityEngine.UI.Image.Type.Sliced,"Artwork uses protected sliced corners: "+target.name);
+                            var border=art.sprite.border;float pixels=art.pixelsPerUnit*art.pixelsPerUnitMultiplier;
+                            if(border.y>0&&border.w>0)
+                            {
+                                // The progress background is now a four-corner frame, not a pill.
+                                Check(border.x>0&&border.z>0&&(border.x+border.z)/pixels<=target.rect.width+.01f&&
+                                    (border.y+border.w)/pixels<=target.rect.height+.01f,"Frame corners fit without compression: "+target.name);
+                            }
+                            else
+                            {
+                                Check(border.x>=art.sprite.rect.height*.8f&&border.z>=art.sprite.rect.height*.8f,"Entire rounded shoulder protected: "+target.name);
+                                Check(Mathf.Abs(art.sprite.rect.height/pixels-target.rect.height)<.01f,"End caps use uniform pixel scale: "+target.name);
+                            }
                         }
                         camera.Render();var pauseActive=RenderTexture.active;RenderTexture.active=rt;var pauseTexture=new Texture2D(size.x,size.y,TextureFormat.RGB24,false);pauseTexture.ReadPixels(new Rect(0,0,size.x,size.y),0,0);pauseTexture.Apply();File.WriteAllBytes("Logs/PauseShapes-"+size.x+".png",pauseTexture.EncodeToPNG());UnityEngine.Object.Destroy(pauseTexture);RenderTexture.active=pauseActive;menus.Close();
                         for(int panel=0;panel<3;panel++)

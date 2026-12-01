@@ -25,7 +25,7 @@ namespace LabSorting.Services
         IEnumerator Start()
         {
             if(!autoLoad)yield break;
-            if(loadingLabel)loadingLabel.text=PlayerPrefs.GetString("Lab.Language","en")=="es"?"Comprobando conexión…":"Checking connection…";
+            if(loadingLabel)loadingLabel.text="Checking connection…";
             if(!connectivity)connectivity=FindFirstObjectByType<InternetConnectivity>();
             if(!connectivity)
             {
@@ -37,7 +37,7 @@ namespace LabSorting.Services
             if(!Application.CanStreamedLevelBeLoaded(gameplayScenePath))
             {
                 Error="Gameplay scene is not included in Build Settings.";
-                if(loadingLabel)loadingLabel.text=PlayerPrefs.GetString("Lab.Language","en")=="es"?"No se pudo cargar el laboratorio.":"Unable to load the lab.";
+                if(loadingLabel)loadingLabel.text="Unable to load the lab.";
                 Debug.LogError(Error,this);yield break;
             }
             Loading=true;
@@ -51,7 +51,7 @@ namespace LabSorting.Services
             }
             if(connectionRoot)connectionRoot.SetActive(false);if(waiting)LabTelemetry.Event("internet_restored","boot");
             // Boot precedes the gameplay localization owner; use the saved language without delaying loading.
-            if(loadingLabel)loadingLabel.text=PlayerPrefs.GetString("Lab.Language","en")=="es"?"Cargando laboratorio…":"Loading lab…";
+            if(loadingLabel)loadingLabel.text="Loading lab…";
             // Render the loading view once, then load without a Play-button interaction.
             yield return null;
             var load=SceneManager.LoadSceneAsync(gameplayScenePath,LoadSceneMode.Single);
@@ -62,8 +62,8 @@ namespace LabSorting.Services
             {
                 displayed=Mathf.MoveTowards(displayed,Mathf.Clamp01(load.progress/.9f),Time.unscaledDeltaTime*2f);
                 SetLoadingProgress(displayed);
-                if(loadingLabel)loadingLabel.text=(PlayerPrefs.GetString("Lab.Language","en")=="es"?"Cargando laboratorio… ":"Loading lab… ")+Mathf.RoundToInt(displayed*100)+"%";
-                if(load.progress>=.9f){SetLoadingProgress(1);if(loadingLabel)loadingLabel.text=PlayerPrefs.GetString("Lab.Language","en")=="es"?"Cargando laboratorio… 100%":"Loading lab… 100%";yield return LabSorting.UI.LoadingSceneFade.Cover();load.allowSceneActivation=true;while(!load.isDone)yield return null;yield break;}
+                if(loadingLabel)loadingLabel.text=("Loading lab… ")+Mathf.RoundToInt(displayed*100)+"%";
+                if(load.progress>=.9f){SetLoadingProgress(1);if(loadingLabel)loadingLabel.text="Loading lab… 100%";yield return LabSorting.UI.LoadingSceneFade.Cover();load.allowSceneActivation=true;while(!load.isDone)yield return null;yield break;}
                 yield return null;
             }
         }

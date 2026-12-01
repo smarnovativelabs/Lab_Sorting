@@ -40,6 +40,8 @@ namespace LabSorting.UI
         GuidedTutorial Guided=>GetComponent<GuidedTutorial>();
         void Start()
         {
+            GraphicsQualityPanel.Install(this);
+            LabLanguagePanel.Install(this);
             root.SetActive(false);LoadPreferences();if(!autoTutorial)return;
             var guided=Guided;
             if(guided){if(!guided.Completed)guided.Begin(false);}
@@ -89,7 +91,7 @@ namespace LabSorting.UI
         public void Next(){if(!IsOpen||!ShowingTutorial)return;if(TutorialPage==cards.Length-1){SkipTutorial();return;}TutorialPage++;SavePage();}
         public void Back(){if(!IsOpen||!ShowingTutorial)return;TutorialPage=Mathf.Max(0,TutorialPage-1);SavePage();}
         public void SkipTutorial(){PlayerPrefs.SetInt(preferencesPrefix+"TutorialDone",1);PlayerPrefs.Save();Close();}
-        public void CloseRequested(){if(ShowingTutorial&&IsOpen)SkipTutorial();else Close();}
+        public void CloseRequested(){var languages=GetComponent<LabLanguagePanel>();if(languages&&languages.IsOpen){languages.Cancel();return;}if(ShowingTutorial&&IsOpen)SkipTutorial();else Close();}
         public void Close()
         {
             FlushSettings();if(!IsOpen)return;IsOpen=false;ShowingTutorial=false;root.SetActive(false);session.player.SetBlocked(previousBlocked);Cursor.lockState=previousCursor;Cursor.visible=previousVisible;
@@ -113,7 +115,7 @@ namespace LabSorting.UI
         public void ToggleSound(){feedback.SetSound(!feedback.SoundEnabled,false);PlayerPrefs.SetInt(preferencesPrefix+"Sound",feedback.SoundEnabled?1:0);PlayerPrefs.Save();RefreshSettings();}
         public void ToggleMusic(){if(!soundscape)return;soundscape.SetMusic(!soundscape.MusicEnabled);PlayerPrefs.SetInt(preferencesPrefix+"Music",soundscape.MusicEnabled?1:0);PlayerPrefs.Save();RefreshSettings();}
         public void ToggleHaptics(){feedback.SetHaptics(!feedback.HapticsEnabled,false);PlayerPrefs.SetInt(preferencesPrefix+"Haptics",feedback.HapticsEnabled?1:0);PlayerPrefs.Save();RefreshSettings();}
-        public void ResetSettings(){ChangeSensitivity(1);ChangeMoveSpeed(1);ChangeJoystickSize(1);ChangeActionSize(1);feedback.SetSound(true,false);feedback.SetHaptics(true,false);PlayerPrefs.SetInt(preferencesPrefix+"Sound",1);PlayerPrefs.SetInt(preferencesPrefix+"Haptics",1);if(soundscape){soundscape.SetMusic(true);PlayerPrefs.SetInt(preferencesPrefix+"Music",1);}PlayerPrefs.Save();RefreshSettings();}
+        public void ResetSettings(){LabSorting.Player.LabDeviceQuality.Select(LabSorting.Player.LabQuality.Auto);ChangeSensitivity(1);ChangeMoveSpeed(1);ChangeJoystickSize(1);ChangeActionSize(1);feedback.SetSound(true,false);feedback.SetHaptics(true,false);PlayerPrefs.SetInt(preferencesPrefix+"Sound",1);PlayerPrefs.SetInt(preferencesPrefix+"Haptics",1);if(soundscape){soundscape.SetMusic(true);PlayerPrefs.SetInt(preferencesPrefix+"Music",1);}PlayerPrefs.Save();RefreshSettings();}
         void RefreshSettings(){if(controlSizes){if(joystickSizeLabel)joystickSizeLabel.text="JOYSTICK SIZE  "+Mathf.RoundToInt(controlSizes.JoystickScale*100)+"%";if(actionSizeLabel)actionSizeLabel.text="ACTION SIZE  "+Mathf.RoundToInt(controlSizes.ActionScale*100)+"%";if(joystickSizeSlider)joystickSizeSlider.SetValueWithoutNotify(controlSizes.JoystickScale);if(actionSizeSlider)actionSizeSlider.SetValueWithoutNotify(controlSizes.ActionScale);}if(moveSpeedLabel)moveSpeedLabel.text="MOVE SPEED  "+MoveSpeedMultiplier.ToString("0.00")+"x";sensitivityLabel.text="LOOK SENSITIVITY  "+session.player.look.SensitivityMultiplier.ToString("0.00")+"x";if(soundSwitch){soundLabel.text="SOUND";soundSwitch.Set(feedback.SoundEnabled);}else soundLabel.text="SOUND: "+(feedback.SoundEnabled?"ON":"OFF");
             if(hapticsSwitch){hapticsLabel.text="HAPTICS";hapticsSwitch.Set(feedback.HapticsEnabled);}else hapticsLabel.text="HAPTICS: "+(feedback.HapticsEnabled?"ON":"OFF");
             if(musicSwitch&&soundscape)musicSwitch.Set(soundscape.MusicEnabled);}

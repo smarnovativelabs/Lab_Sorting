@@ -10,7 +10,7 @@ using UnityEngine.Localization.Settings;
 
 namespace LabSorting.Prototype
 {
-    // Verification only: current approved natural-drop and English-only contracts.
+    // Verification only: natural-drop and localization contracts.
     public static class CurrentGameplayChecks
     {
         static void Check(bool ok,string message){if(!ok)throw new Exception("CURRENT GAMEPLAY: "+message);Debug.Log("CURRENT PASS: "+message);}
@@ -119,11 +119,25 @@ namespace LabSorting.Prototype
         {
             yield return LocalizationSettings.InitializationOperation;
             yield return Until(()=>LabLocalization.Ready,"Localization initialized");
-            Check(LabLocalization.EnglishOnly,"Current build intentionally uses English only");
-            LabLocalization.NextLanguage();yield return null;
-            Check(LocalizationSettings.SelectedLocale.Identifier.Code=="en"&&LabLocalization.Text("SETTINGS")=="SETTINGS","Language control preserves English UI");
-            Check(LabLocalization.Text("SORTED  12 / 4042")=="SORTED  12 / 4042","Numbers and labels preserved");
-            var spanish=LocalizationSettings.AvailableLocales.GetLocale("es");if(spanish){LocalizationSettings.SelectedLocale=spanish;yield return null;Check(LocalizationSettings.SelectedLocale.Identifier.Code=="en","Stale Spanish selection safely returns to English");}
+            bool hadLanguage=PlayerPrefs.HasKey(LabLocalization.PreferenceKey);
+            string previousPreference=PlayerPrefs.GetString(LabLocalization.PreferenceKey),previousCode=LabLocalization.Code;
+            try
+            {
+                Check(!LabLocalization.EnglishOnly,"Language selection is enabled");
+                LabLocalization.Select("en");yield return Until(()=>LabLocalization.Code=="en"&&!LabLocalization.IsLoading,"English selected");
+                Check(LabLocalization.Text("SETTINGS")=="SETTINGS","English source text preserved");
+                Check(LabLocalization.Text("SORTED  12 / 4042")=="SORTED  12 / 4042","Numbers and labels preserved");
+                LabLocalization.NextLanguage();yield return Until(()=>LabLocalization.Code=="fr"&&!LabLocalization.IsLoading,"Language control advances to French");
+                LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("es");
+                yield return Until(()=>LabLocalization.Code=="es"&&!LabLocalization.IsLoading,"External locale selection synchronizes");
+                Check(LabLocalization.Text("SETTINGS")!="SETTINGS","Spanish UI is translated");
+            }
+            finally
+            {
+                LabLocalization.Select(previousCode);
+                if(hadLanguage)PlayerPrefs.SetString(LabLocalization.PreferenceKey,previousPreference);else PlayerPrefs.DeleteKey(LabLocalization.PreferenceKey);
+                PlayerPrefs.Save();
+            }
         }
     }
 }

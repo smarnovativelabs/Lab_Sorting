@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 59131cbaabbf1dc48a2318880f002b3f
   m_currentHash:
     serializedVersion: 2
-    Hash: a646eb70b626744af3a7480a29266cee
+    Hash: 00000000000000000000000000000000
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -61,13 +61,26 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: a5d0c0694843c354fb8959065da07baa, type: 2}
+  - {fileID: 11400000, guid: 0da86f8f240e82a498ee4724b71b1b87, type: 2}
+  - {fileID: 11400000, guid: bb8fc1e8165e26044929a8501f5a7ab0, type: 2}
   - {fileID: 11400000, guid: 61fc7ca9bfaa2df479a3587fc203cd3d, type: 2}
   - {fileID: 11400000, guid: b9f86c5449d12c541977d46565aa33d8, type: 2}
+  - {fileID: 11400000, guid: 9218391fff342164496379cb15bea31d, type: 2}
   - {fileID: 11400000, guid: 8756436f4ecceb74aa3aa4e9fda68d90, type: 2}
+  - {fileID: 11400000, guid: 39a75ea26bc94a8458e20ac2bfc3075e, type: 2}
+  - {fileID: 11400000, guid: 79aab51136f4f3b4bb5e37764b1caa02, type: 2}
   - {fileID: 11400000, guid: 6c5b502c2ddf0334c8917282ea2a6ada, type: 2}
+  - {fileID: 11400000, guid: fac7020b4353880429ac787991e74cb9, type: 2}
+  - {fileID: 11400000, guid: 49a0d1d8bb3ce3e469031f4660134cc4, type: 2}
+  - {fileID: 11400000, guid: 607c156a7fc6dcd4e8efbfa2d353df1b, type: 2}
   - {fileID: 11400000, guid: 85614d4d9fa26b14c85b420c4bf87ba8, type: 2}
   - {fileID: 11400000, guid: 13751636aff2ba247adaa277edc3d060, type: 2}
+  - {fileID: 11400000, guid: ae0a9b2e2215c7a44a75e4c32c3ca813, type: 2}
+  - {fileID: 11400000, guid: faea55fc2e0abcf4198cd6a44a916153, type: 2}
+  - {fileID: 11400000, guid: 4d8ea3c844d0d3242bb1a6989a4fd67b, type: 2}
   - {fileID: 11400000, guid: 825f0493d0d408c47b66bf3e93393ac3, type: 2}
+  - {fileID: 11400000, guid: f0323456830901c4a970c3de91da2175, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -110,6 +123,20 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-es
+    - Preload
+    - Locale-fr
+    - Locale-tr
+    - Locale-pt
+    - Locale-ar
+    - Locale-de
+    - Locale-id
+    - Locale-nl
+    - Locale-it
+    - Locale-pl
+    - Locale-ru
+    - Locale-ja
+    - Locale-ko
+    - Locale-uk
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 51e8a884c06b470459153e201524b100, type: 2}

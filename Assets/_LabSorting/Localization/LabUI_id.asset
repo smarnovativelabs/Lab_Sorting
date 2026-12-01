@@ -1,0 +1,1861 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: LabUI_id
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: 373158e928ff66144a66e092cf5965be, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5031706625
+    m_Localized: "Memuat lab\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5040095239
+    m_Localized: Hadiah Ditambahkan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843973
+    m_Localized: Pilih barang yang dibawa terlebih dahulu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843974
+    m_Localized: "Pencarian sudah aktif \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843977
+    m_Localized: Dapatkan kegunaan penelusuran dengan uang tunai, iklan berhadiah,
+      atau toko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843981
+    m_Localized: "Persediaan penuh \u2014 tidak ada penggunaan magnet yang dikonsumsi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843984
+    m_Localized: "Tunggu hingga pengambilan selesai \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843986
+    m_Localized: TIDAK ADA YANG COCOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843987
+    m_Localized: Dapatkan penggunaan magnet dengan uang tunai, iklan berhadiah, atau
+      toko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843988
+    m_Localized: "Tidak ada yang dikumpulkan \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843991
+    m_Localized: "Kapasitas maksimum tercapai \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843992
+    m_Localized: Dapatkan slot dengan uang tunai, iklan berhadiah, atau toko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082038272
+    m_Localized: TUJUAN PENDEK SELESAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232576
+    m_Localized: Penyortiran sasaran selesai!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5086232577
+    m_Localized: Rak selesai!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815493
+    m_Localized: Kategori pertama selesai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815494
+    m_Localized: Lab 50% diurutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815495
+    m_Localized: Lab sudah tersortir sepenuhnya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815496
+    m_Localized: Lengkapi semua jenis item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815498
+    m_Localized: SEMUA MILESTONE SELESAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5098815499
+    m_Localized: Tidak Cukup Uang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5103009794
+    m_Localized: Kemajuan diselamatkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398400
+    m_Localized: Tidak ada item yang tersedia dalam jangkauan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398401
+    m_Localized: "Tangan penuh \u2014 letakkan atau lempar suatu benda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398404
+    m_Localized: Pilih item terlebih dahulu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398405
+    m_Localized: Bidik rak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398407
+    m_Localized: Rak penuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5111398408
+    m_Localized: Terlalu besar untuk rak ini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5123981316
+    m_Localized: PENUH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175617
+    m_Localized: LETAKKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175618
+    m_Localized: MELEMPAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564224
+    m_Localized: Pilih barang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564232
+    m_Localized: KAPASITAS MAKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564235
+    m_Localized: CARI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564236
+    m_Localized: MAGNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564237
+    m_Localized: BERBALIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5136564240
+    m_Localized: DEPAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118661
+    m_Localized: IKLAN DIHAPUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5170118663
+    m_Localized: TIDAK TERSEDIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507269
+    m_Localized: PENGATURAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507270
+    m_Localized: SELAMAT DATANG DI LAB SORTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507272
+    m_Localized: MARI PILIH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5178507273
+    m_Localized: Lanjut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701570
+    m_Localized: rak kosong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5182701571
+    m_Localized: "Rak kosong \u2014 menetapkan item yang dipilih"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090176
+    m_Localized: Ditambahkan ke persediaan Anda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090177
+    m_Localized: Uang tunai tidak cukup atau kapasitas penuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090178
+    m_Localized: Kapasitas Bawaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090186
+    m_Localized: KAPASITAS MAKSIMUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090187
+    m_Localized: GUNAKAN 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090189
+    m_Localized: AMBIL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090190
+    m_Localized: Letakkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090191
+    m_Localized: MEMBUANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090192
+    m_Localized: Kembali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090193
+    m_Localized: lewati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090194
+    m_Localized: CARA BERMAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090195
+    m_Localized: TUTORIAL PUTAR ULANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090196
+    m_Localized: SETEL ULANG PENGATURAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090197
+    m_Localized: TOKO & PRIVASI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090198
+    m_Localized: Hapus Iklan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090199
+    m_Localized: Pulihkan Pembelian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090200
+    m_Localized: COBA LAGI KONEKSI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090201
+    m_Localized: OPSI PRIVASI IKLAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090202
+    m_Localized: Kebijakan Privasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090203
+    m_Localized: 'Analisis: AKTIF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090204
+    m_Localized: 'Analisis: MATI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090205
+    m_Localized: 'Atribusi: AKTIF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090206
+    m_Localized: 'Atribusi: MATI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090207
+    m_Localized: 'Laporan kerusakan: AKTIF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090208
+    m_Localized: 'Laporan kerusakan: MATI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090209
+    m_Localized: Sorot jenis item yang dipilih di mana saja di lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090210
+    m_Localized: Bawalah barang-barang longgar yang serasi ke tangan Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090211
+    m_Localized: Tambahkan satu slot carry permanen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5191090212
+    m_Localized: Gunakan uang tunai untuk pencarian, magnet, dan slot bawaan ekstra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216912707584
+    m_Localized: SEBELUMNYA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844928
+    m_Localized: MENGERTI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844929
+    m_Localized: LANJUTKAN MENJELAJAHI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216958844930
+    m_Localized: LAB TERORGANISASI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039232
+    m_Localized: KEMAJUAN BARANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039233
+    m_Localized: BARANG DIORI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039234
+    m_Localized: ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039235
+    m_Localized: DITATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039236
+    m_Localized: DITATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039237
+    m_Localized: DITATA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039238
+    m_Localized: Tersisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039239
+    m_Localized: Tersisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039240
+    m_Localized: dibawa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039241
+    m_Localized: DIPILIH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039242
+    m_Localized: PILIH BARANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039243
+    m_Localized: Inventaris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039244
+    m_Localized: SLOT KOSONG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039245
+    m_Localized: SLOT KOSONG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039246
+    m_Localized: BARANG KOSONG / BARU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039247
+    m_Localized: Barang salah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039248
+    m_Localized: Rak ini tahan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039249
+    m_Localized: Tidak ada barang di lantai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039250
+    m_Localized: "tersisa \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039251
+    m_Localized: "tersedia \u2014 tanpa biaya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039252
+    m_Localized: Terkumpul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039253
+    m_Localized: Magnet dikumpulkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039254
+    m_Localized: Kapasitas ditingkatkan menjadi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039255
+    m_Localized: "Simpan tertunda \u2014 mencoba lagi. Biarkan permainan tetap terbuka."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039256
+    m_Localized: Dipilih
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039257
+    m_Localized: Dipilih
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039258
+    m_Localized: Ditempatkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039259
+    m_Localized: Jatuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039260
+    m_Localized: Tembakan yang bagus!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039261
+    m_Localized: Sembuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039262
+    m_Localized: barang yang hilang ke area aman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039263
+    m_Localized: TUJUAN BONUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039264
+    m_Localized: Sortir item baru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039265
+    m_Localized: KAPASITAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039266
+    m_Localized: SLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039267
+    m_Localized: uang tunai rendah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039268
+    m_Localized: KIRI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039269
+    m_Localized: BENAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039270
+    m_Localized: Pilih sebuah item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039271
+    m_Localized: kategori terorganisir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039272
+    m_Localized: tonggak sejarah terbuka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039273
+    m_Localized: Saldo tunai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039274
+    m_Localized: Tonggak penyelesaian telah diamankan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039275
+    m_Localized: Gunakan joystick untuk berjalan di sekitar lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039276
+    m_Localized: Seret di sisi kanan layar untuk melihat-lihat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039277
+    m_Localized: seret dengan mouse atau touchpad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039278
+    m_Localized: Ketuk PILIH untuk mengambil item yang Anda tuju.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039279
+    m_Localized: Arahkan tanda + ke item mana pun di lantai. AMBIL muncul ketika
+      Anda bisa mengambilnya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039280
+    m_Localized: Ambil item terlebih dahulu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039281
+    m_Localized: Ketuk TEMPAT. Item pertama di rak menentukan apa yang ada di rak
+      itu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039282
+    m_Localized: Berjalan ke rak yang ditandai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039283
+    m_Localized: m), lalu arahkan tanda + ke mana saja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039284
+    m_Localized: Temukan rak kosong di lantai ini, atau rak yang menyimpan barang
+      yang sama.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039285
+    m_Localized: Ambil item lain terlebih dahulu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039286
+    m_Localized: Ketuk LETAKKAN untuk melempar satu item ke depan dengan lembut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039287
+    m_Localized: Item Anda akan jatuh ke depan ketika ada ruang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039288
+    m_Localized: Bagus! Rak ini sekarang menampung jenis barang tersebut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039289
+    m_Localized: LETAKKAN melempar satu item ke depan dengan lembut. Pilih jenis
+      di tangan Anda untuk menggunakan CARI atau MAGNET. Dapatkan alat dengan uang
+      tunai, video hadiah opsional, atau toko. Ketuk MENGERTI untuk melanjutkan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039290
+    m_Localized: Bagus sekali!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039291
+    m_Localized: Sekarang urutkan setiap item untuk menyelesaikan lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039292
+    m_Localized: LANGKAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039293
+    m_Localized: RAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039294
+    m_Localized: PINDAHKAN & LIHAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039295
+    m_Localized: Gunakan joystick kiri untuk bergerak. Seret sisi kanan untuk melihat
+      sekeliling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039296
+    m_Localized: 'Di komputer: gunakan WASD untuk bergerak dan seret untuk melihat
+      sekeliling. Atur sensitivitas kamera di Pengaturan.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039297
+    m_Localized: PILIH & JATUHKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039298
+    m_Localized: Bidik item yang digariskan. Ketuk PILIH untuk satu item, atau tahan
+      untuk mengumpulkan lebih banyak item jenis tersebut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039299
+    m_Localized: Tangan mulai dengan 10 slot. LETAKKAN menjatuhkan satu item yang
+      dipilih per ketukan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039300
+    m_Localized: PILIH RAK ANDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039301
+    m_Localized: Ketuk kategori inventaris untuk memilihnya. Bidik rak hijau dan
+      ketuk atau tahan TEMPAT.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039302
+    m_Localized: Item pertama menetapkan seluruh rak. Pilih semua itemnya kembali
+      untuk mengatur ulang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039303
+    m_Localized: ALAT & HADIAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039304
+    m_Localized: CARI dan MAGNET menggunakan kategori pilihan Anda di mana saja di
+      lab. Tangan penuh tidak pernah mengisi daya untuk magnet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039305
+    m_Localized: Hadiah pencapaian kecil membantu Anda maju. Dapatkan alat dengan
+      uang tunai, video hadiah opsional, atau toko. KEMAJUAN BARANG menunjukkan apa
+      yang tersisa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039306
+    m_Localized: Perubahan disimpan secara otomatis. Tutup panel ini untuk mencoba
+      kecepatan tampilan Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039307
+    m_Localized: Setel ulang kontrol perubahan dan umpan balik saja; kemajuan penyortiran
+      tetap aman.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039308
+    m_Localized: Sisanya termasuk item lantai dan item di tangan Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039309
+    m_Localized: Hapus Iklan menonaktifkan iklan otomatis. Video hadiah tetap opsional.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039310
+    m_Localized: "Offline \u2014 penyortiran masih tersedia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039311
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039312
+    m_Localized: Analisis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039313
+    m_Localized: Atribusi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039314
+    m_Localized: Laporan kerusakan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039315
+    m_Localized: 'SUARA: AKTIF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039316
+    m_Localized: 'SUARA: MATI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039317
+    m_Localized: 'HAPTIK: AKTIF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039318
+    m_Localized: 'HAPTIK: MATI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039319
+    m_Localized: SENSITIVITAS KAMERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039320
+    m_Localized: lambat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039321
+    m_Localized: bawaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039322
+    m_Localized: cepat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039323
+    m_Localized: Toko tidak tersedia. Silakan coba nanti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039324
+    m_Localized: Toko tidak tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039325
+    m_Localized: Pembelian dibatalkan atau tidak berhasil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039326
+    m_Localized: Pembelian menunggu persetujuan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039327
+    m_Localized: Pembelian terkirim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039328
+    m_Localized: Konfirmasi pembelian tertunda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039329
+    m_Localized: Tidak dapat memulihkan pembelian yang tertunda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039330
+    m_Localized: Pengiriman pembelian tertunda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039331
+    m_Localized: Iklan dihapus. Video hadiah opsional tetap tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039332
+    m_Localized: Menghemat pembelian. Pengiriman akan dicoba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039333
+    m_Localized: Verifikasi pembelian tertunda. Silakan coba lagi nanti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039334
+    m_Localized: Membuka toko...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039335
+    m_Localized: Tidak ada video yang tersedia atau kapasitas penuh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039336
+    m_Localized: Menonton video hadiah...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039337
+    m_Localized: Video tidak tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039338
+    m_Localized: Penghematan hadiah. Harap tunggu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039339
+    m_Localized: Video ditutup. Hadiah membutuhkan penyelesaian.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039340
+    m_Localized: Video tidak dapat diputar. Tidak ada hadiah yang digunakan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039341
+    m_Localized: Toko tidak tersedia atau sudah dimiliki.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039342
+    m_Localized: Pemulihan diminta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039343
+    m_Localized: Pemulihan tidak tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039344
+    m_Localized: Pulihkan verifikasi yang tertunda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039345
+    m_Localized: Penawaran video dan toko saat ini tidak tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039346
+    m_Localized: KAPASITAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039347
+    m_Localized: Token slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039348
+    m_Localized: 'Kegunaan yang dimiliki:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039349
+    m_Localized: Uang tunai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039350
+    m_Localized: Uang tunai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039351
+    m_Localized: Cari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039352
+    m_Localized: magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039353
+    m_Localized: SLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039354
+    m_Localized: BELI 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039355
+    m_Localized: Paket Besar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039356
+    m_Localized: PAKET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039357
+    m_Localized: TONTON IKLAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039358
+    m_Localized: GUNAKAN UNTUK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039359
+    m_Localized: Ditambahkan 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039360
+    m_Localized: Diterima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039361
+    m_Localized: 'Pencarian:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039362
+    m_Localized: di lantai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039363
+    m_Localized: ditemukan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039364
+    m_Localized: Pertama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039365
+    m_Localized: item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039366
+    m_Localized: MASUKKAN ke dalam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039367
+    m_Localized: RAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039368
+    m_Localized: Antibiotik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039369
+    m_Localized: Gulungan Perban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039370
+    m_Localized: Baterai besar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039371
+    m_Localized: Baterai Kecil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039372
+    m_Localized: Kantong darah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039373
+    m_Localized: Tabung Sampel Darah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039374
+    m_Localized: Semprotan Disinfektan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039375
+    m_Localized: Kit Alat Darurat Biru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039376
+    m_Localized: Kit Alat Darurat Hijau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039377
+    m_Localized: Kotak Masker Wajah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039378
+    m_Localized: Kotak P3K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039379
+    m_Localized: Senter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039380
+    m_Localized: Ransum Makanan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039381
+    m_Localized: Masker Gas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039382
+    m_Localized: Botol Pembersih Tangan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039383
+    m_Localized: tas IV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039384
+    m_Localized: Alat Tes Medis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039385
+    m_Localized: Botol Obat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039386
+    m_Localized: Mikroskop besar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039387
+    m_Localized: Mikroskop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039388
+    m_Localized: Tabung Oksigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039389
+    m_Localized: Obat penghilang rasa sakit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039390
+    m_Localized: Batangan Protein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039391
+    m_Localized: Radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039392
+    m_Localized: Kotak Sarung Tangan Bedah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039393
+    m_Localized: Tabung Reaksi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039394
+    m_Localized: Selimut Termal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039395
+    m_Localized: Termometer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039396
+    m_Localized: Botol Vitamin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039397
+    m_Localized: Radio komunikasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8216963039398
+    m_Localized: Pemurnian Air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755960463360
+    m_Localized: SENSITIVITAS KAMERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753684721664
+    m_Localized: Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636224
+    m_Localized: barang hilang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636225
+    m_Localized: barang hilang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636226
+    m_Localized: ke area aman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636227
+    m_Localized: WASD gerakkan / drag ke kanan untuk melihat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636228
+    m_Localized: Pilih E / Tempat F / Q jatuhkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636229
+    m_Localized: Item yang ditahan siklus tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636230
+    m_Localized: Pencarian R / magnet M / peningkatan U
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9753747636231
+    m_Localized: Tidak dapat memuat lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657347518464
+    m_Localized: Pilih item, lalu tetapkan rak kosong.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238720
+    m_Localized: Layanan privasi tidak tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10657406238721
+    m_Localized: Tidak diperlukan formulir privasi untuk sesi ini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18270999134208
+    m_Localized: LANTAI ATAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660160
+    m_Localized: LANTAI BAWAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660161
+    m_Localized: LANTAI YANG SAMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660162
+    m_Localized: DI SINI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18271053660163
+    m_Localized: Kategori selesai!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966596620288
+    m_Localized: TUJUAN SELESAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45966634369024
+    m_Localized: item baru untuk hadiah berikutnya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665003175936
+    m_Localized: JEDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536064
+    m_Localized: LANJUTKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536065
+    m_Localized: Simpan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536066
+    m_Localized: TOKO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536067
+    m_Localized: UANG BESAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536068
+    m_Localized: Tidak ada iklan yang dipaksakan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536069
+    m_Localized: Harga disediakan oleh toko Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536070
+    m_Localized: Barang yang Dikumpulkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536071
+    m_Localized: 'Menampilkan Iklan Di:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536072
+    m_Localized: Detik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536073
+    m_Localized: Mempersiapkan video...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89665032536074
+    m_Localized: Video dibatalkan. Tidak ada hadiah yang digunakan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626791063552
+    m_Localized: Radio komunikasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114626849783808
+    m_Localized: Mikroskop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384067129344
+    m_Localized: Kotak Antibiotik Ungu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683776
+    m_Localized: Kotak Antibiotik Biru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683777
+    m_Localized: Gulungan perban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683778
+    m_Localized: Gulungan Perban Putih
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683779
+    m_Localized: Kotak Masker Teal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683780
+    m_Localized: Kotak Topeng Ungu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683781
+    m_Localized: Kotak P3K Hijau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683782
+    m_Localized: Kotak P3K Merah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683783
+    m_Localized: Paket Jatah Krim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683784
+    m_Localized: Paket ransum hijau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683785
+    m_Localized: Botol Obat Biru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683786
+    m_Localized: Botol Obat Merah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683787
+    m_Localized: Botol Obat Kuning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683788
+    m_Localized: Silinder Oksigen Hitam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384100683789
+    m_Localized: Silinder Oksigen Hijau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878080
+    m_Localized: Kotak Obat Penghilang Rasa Sakit Kuning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878081
+    m_Localized: Kotak Obat Penghilang Rasa Sakit Hijau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878082
+    m_Localized: Batangan Protein Kuning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878083
+    m_Localized: Batangan Protein Merah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878084
+    m_Localized: Radio Kompak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878085
+    m_Localized: Radio Lebar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878086
+    m_Localized: Kotak Sarung Tangan Biru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878087
+    m_Localized: Kotak Sarung Tangan Putih
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878088
+    m_Localized: Selimut Termal Merah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878089
+    m_Localized: Selimut Termal Camo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878090
+    m_Localized: Tabung Vitamin Tinggi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878091
+    m_Localized: Botol Vitamin Ungu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878092
+    m_Localized: Tablet Air Biru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119384104878093
+    m_Localized: Tablet Air Putih
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556049334272
+    m_Localized: RAK YANG COCOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443136
+    m_Localized: RAK KOSONG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443137
+    m_Localized: BELI KIRI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443138
+    m_Localized: BELI KANAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443139
+    m_Localized: TEMUKAN TANGGA KE ATAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443140
+    m_Localized: TEMUKAN TANGGA KE BAWAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443141
+    m_Localized: IKUTI CAHAYA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443142
+    m_Localized: UNTUK MENEMUKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356556116443143
+    m_Localized: TERAKHIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693898665984
+    m_Localized: SEMUA BARANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831808
+    m_Localized: 'Kiri untuk mengurutkan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358693923831809
+    m_Localized: dari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363709468360704
+    m_Localized: TUGAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415328998375424
+    m_Localized: CARI menyorot barang lepas seperti yang Anda pegang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929856
+    m_Localized: MAGNET menarik lebih banyak barang yang Anda pegang, hingga tangan
+      Anda penuh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415329031929857
+    m_Localized: Ketuk + di samping Barang yang Dikumpulkan untuk menambahkan slot
+      dengan uang tunai atau video hadiah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419138730835968
+    m_Localized: Kecepatan Gerak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718248542208
+    m_Localized: HAMPIR SELESAI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290944
+    m_Localized: tersisa untuk disortir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290945
+    m_Localized: 'Fokus: menyelesaikan rak'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428718286290946
+    m_Localized: 'Fokus:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635703963648
+    m_Localized: UKURAN JOYSTICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100992
+    m_Localized: UKURAN TINDAKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449635750100993
+    m_Localized: SELAMAT DATANG KEMBALI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837353955328
+    m_Localized: MAIN LAGI?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481280
+    m_Localized: LAB SELESAI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481281
+    m_Localized: Mulai proses penyortiran baru?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481282
+    m_Localized: Barang kembali ke lantai.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481283
+    m_Localized: Rak dan jalankan pengaturan ulang kemajuan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481284
+    m_Localized: 'Uang tunai, peralatan, peningkatan kapasitas dan
+
+      riwayat
+      penyelesaian tetap tersimpan.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481285
+    m_Localized: MULAI LARI BARU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454837408481286
+    m_Localized: rak selesai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530471079936
+    m_Localized: MAINKAN LAGI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455530504634368
+    m_Localized: TERUS MENJELAJAHI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985258950656
+    m_Localized: Tangan penuh! Tempatkan atau jatuhkan item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031040
+    m_Localized: CARI menguraikan pencocokan item lepas setidaknya selama 30 detik.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031041
+    m_Localized: MAGNET mengumpulkan item yang cocok. Tangan penuh? Tempatkan atau
+      jatuhkan item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2612985347031042
+    m_Localized: Ketuk + untuk membeli slot dengan uang tunai atau menonton iklan.
+      Uang tunai rendah? GUNAKAN UANG TUNAI membuka Toko.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945628909846528
+    m_Localized: Pilih bahasa Anda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258560
+    m_Localized: TERAPKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258561
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258562
+    m_Localized: Suara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258563
+    m_Localized: MUSIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258564
+    m_Localized: GETARAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258565
+    m_Localized: TIKUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258566
+    m_Localized: DIJEDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258567
+    m_Localized: Beli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258568
+    m_Localized: BUKA TOKO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258569
+    m_Localized: TIDAK TERIMAKASIH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258570
+    m_Localized: NILAI TERBAIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258571
+    m_Localized: MELANJUTKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258572
+    m_Localized: COBA LAGI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258573
+    m_Localized: TIDAK ADA KONEKSI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258574
+    m_Localized: PILIHAN PRIVASI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258575
+    m_Localized: PENYORTIRAN LAB TINGKAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258576
+    m_Localized: KEGUNAAN MAGNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258577
+    m_Localized: KEGUNAAN PENCARIAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258578
+    m_Localized: MEMBAWA SLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258579
+    m_Localized: GRAFIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258580
+    m_Localized: KUALITAS GRAFIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258581
+    m_Localized: OTOMATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258582
+    m_Localized: RENDAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258583
+    m_Localized: SEDANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258584
+    m_Localized: TINGGI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258585
+    m_Localized: OTOMATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258586
+    m_Localized: RENDAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258587
+    m_Localized: SEDANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258588
+    m_Localized: TINGGI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258589
+    m_Localized: 'Direkomendasikan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258590
+    m_Localized: 'Aktif:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258591
+    m_Localized: 'SEMUA DITEMUKAN:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258592
+    m_Localized: Selesai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258593
+    m_Localized: Letakkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258594
+    m_Localized: Ketuk PILIH untuk mengambil item ini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258595
+    m_Localized: Melihat barang di dekatnya...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258596
+    m_Localized: KAPASITAS adalah berapa banyak barang yang dapat Anda bawa. + menawarkan
+      slot tambahan untuk uang tunai atau iklan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258597
+    m_Localized: Setiap rak menampung satu jenis barang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258598
+    m_Localized: Pilih barang yang dibawa untuk memandu CARI dan MAGNET.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258599
+    m_Localized: Gunakan + di samping Item yang Dikumpulkan untuk menambahkan slot
+      carry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258600
+    m_Localized: "Memeriksa koneksi\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258601
+    m_Localized: Memeriksa koneksi...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258602
+    m_Localized: Menghubungkan ke toko...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258603
+    m_Localized: Menghubungi toko...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258604
+    m_Localized: Memulihkan pembelian...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258605
+    m_Localized: Pembelian dipulihkan. Iklan dihapus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258606
+    m_Localized: Tidak ada pembelian yang perlu dipulihkan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258607
+    m_Localized: Pemulihan gagal. Silakan coba nanti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258608
+    m_Localized: Pemulihan dibatalkan atau tidak berhasil. Silakan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258609
+    m_Localized: Opsi privasi iklan terbuka di perangkat seluler.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258610
+    m_Localized: Internet diperlukan untuk bermain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258611
+    m_Localized: Hubungkan kembali, lalu ketuk COBA LAGI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258612
+    m_Localized: Memeriksa koneksi internet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258613
+    m_Localized: Harap tunggu atau ketuk COBA LAGI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258614
+    m_Localized: Kemajuan Anda disimpan. Hubungkan kembali untuk melanjutkan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258615
+    m_Localized: Bagikan pengalaman Anda di toko.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258616
+    m_Localized: Masukan Anda membantu kami meningkatkan Penyortiran Lab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258617
+    m_Localized: Anda telah mengurutkan setiap item di lab ini!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258618
+    m_Localized: Tidak dapat menyimpan proses baru.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258619
+    m_Localized: Lab Anda yang telah selesai tidak berubah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258620
+    m_Localized: Silakan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258621
+    m_Localized: Pembelian masih tertunda. Anda dapat terus bermain; pengiriman akan
+      selesai ketika toko merespons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258622
+    m_Localized: Pembelian tertunda. Hadiah Anda akan dikirimkan setelah konfirmasi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258623
+    m_Localized: 'RENDAH: Target 30 FPS, tidak ada bayangan waktu nyata'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258624
+    m_Localized: 'SEDANG / TINGGI: target 60 FPS'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258625
+    m_Localized: Otomatis memilih kualitas awal untuk perangkat Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258626
+    m_Localized: Tangan penuh? Tempatkan atau jatuhkan item. LETAKKAN melepaskan
+      satu item yang dipilih per ketukan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258627
+    m_Localized: Ketuk kategori inventaris untuk memilihnya. Arahkan ke rak hijau
+      dan ketuk TEMPAT untuk mengirim barang bawaan yang cocok ke slot yang tersedia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258628
+    m_Localized: Hantu itu menunjukkan slot pertama. Item pertama menetapkan seluruh
+      rak. Pilih semua itemnya kembali untuk mengatur ulang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258629
+    m_Localized: CARI menguraikan pencocokan item lepas setidaknya selama 30 detik.
+      MAGNET mengumpulkan item yang cocok ke dalam slot gratis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258630
+    m_Localized: Beli alat dan slot dengan uang tunai atau tonton iklan. Uang tunai
+      rendah? GUNAKAN UANG TUNAI membuka Toko. KEMAJUAN BARANG menunjukkan apa yang
+      tersisa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258631
+    m_Localized: Waktu koneksi privasi habis. Mencoba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258632
+    m_Localized: 'Rak terorganisir: barang-barang yang cocok dipindahkan bersama-sama'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258633
+    m_Localized: kegunaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258634
+    m_Localized: Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258635
+    m_Localized: Uang tunai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258636
+    m_Localized: SEMUA DITEMUKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258637
+    m_Localized: LETAKKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258638
+    m_Localized: Terima kasih sudah bermain!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258639
+    m_Localized: TONTON IKLAN +50 UANG TUNAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258640
+    m_Localized: UKURAN TINDAKAN 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258641
+    m_Localized: MAGNET+
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258642
+    m_Localized: UKURAN JOYSTICK 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258643
+    m_Localized: Barang yang Dikumpulkan 0/10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258644
+    m_Localized: CARI +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258645
+    m_Localized: KECEPATAN PINDAHKAN 1,00x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258646
+    m_Localized: Uang tunai, peralatan, peningkatan kapasitas dan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629048258647
+    m_Localized: riwayat penyelesaian tetap tersimpan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452864
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452865
+    m_Localized: Pilih bahasa Anda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6945629052452866
+    m_Localized: TERAPKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797837205504
+    m_Localized: SEMUA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6946797992394752
+    m_Localized: GUNAKAN UANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950117935005696
+    m_Localized: DI TANGAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280384
+    m_Localized: TANGAN KOSONG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280385
+    m_Localized: Jumlah Pencarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280386
+    m_Localized: Jumlah Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280387
+    m_Localized: Tingkatkan daya dukung permanen Anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280388
+    m_Localized: Penawaran Uang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280389
+    m_Localized: Penawaran Iklan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6950118027280390
+    m_Localized: video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077843983
+    m_Localized: PILIH BARANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5128175616
+    m_Localized: Tutorialnya selesai!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6956587795726336
+    m_Localized: Susun barang baru untuk mendapat hadiah
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

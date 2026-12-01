@@ -88,7 +88,8 @@ namespace LabSorting.UI
             {
                 float fraction=session.items.Length>0?(float)count/session.items.Length:0;
                 progress.text="SORTED  "+UIFormat.Count(count)+" / "+UIFormat.Count(session.items.Length);
-                if(progressFill)progress.text+="   "+(fraction<.1f?(fraction*100).ToString("0.0"):Mathf.FloorToInt(fraction*100).ToString())+"%";
+                // Counts remain meaningful at the start; avoid rewarding a successful sort with "0.0%".
+                if(progressFill&&fraction>=.01f)progress.text+="   "+Mathf.FloorToInt(fraction*100)+"%";
             }
         }
         string TossText()
