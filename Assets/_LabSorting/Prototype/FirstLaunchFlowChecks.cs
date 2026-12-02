@@ -11,8 +11,9 @@ namespace LabSorting.Prototype
     {
         const string Prefix="LabSorting.FlowTest.";
         static bool backedLanguage,hadLanguage;static string previousLanguage;
+        static bool hadConfirmation;static int previousConfirmation;
         static void Check(bool ok,string text){if(!ok)throw new Exception("FIRST FLOW: "+text);Debug.Log("FIRST FLOW PASS: "+text);}
-        public static void Cleanup(){foreach(string key in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);if(backedLanguage){if(hadLanguage)PlayerPrefs.SetString(Services.LabLocalization.PreferenceKey,previousLanguage);else PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);backedLanguage=false;PlayerPrefs.Save();}}
+        public static void Cleanup(){foreach(string key in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);if(backedLanguage){if(hadLanguage)PlayerPrefs.SetString(Services.LabLocalization.PreferenceKey,previousLanguage);else PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);if(hadConfirmation)PlayerPrefs.SetInt(Services.LabLocalization.ConfirmationKey,previousConfirmation);else PlayerPrefs.DeleteKey(Services.LabLocalization.ConfirmationKey);backedLanguage=false;PlayerPrefs.Save();}}
         public static void Configure()
         {
             var tour=UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();tour.autoPlay=true;tour.completionKey=Prefix+"Tour";
@@ -25,7 +26,9 @@ namespace LabSorting.Prototype
         {
             Cleanup();hadLanguage=PlayerPrefs.HasKey(Services.LabLocalization.PreferenceKey);
             previousLanguage=PlayerPrefs.GetString(Services.LabLocalization.PreferenceKey);backedLanguage=true;
+            hadConfirmation=PlayerPrefs.HasKey(Services.LabLocalization.ConfirmationKey);previousConfirmation=PlayerPrefs.GetInt(Services.LabLocalization.ConfirmationKey);
             PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);
+            PlayerPrefs.DeleteKey(Services.LabLocalization.ConfirmationKey);
         }
         public static IEnumerator Run()
         {
@@ -41,9 +44,11 @@ namespace LabSorting.Prototype
             language.SelectOption(5);language.ApplyButton.onClick.Invoke();
             yield return CurrentGameplayChecks.Until(()=>tour.settings.StartupReady,"Apply finishes loading before startup handoff",30);
             Check(Services.LabLocalization.Code=="ar"&&Services.LabLocalization.HasSavedChoice&&!language.IsOpen,"Arabic loaded and saved before tour begins");
+            Check(!Services.LabLocalization.NeedsLanguageConfirmation,"First launch confirmation is saved only after successful Apply");
             float deadline=Time.realtimeSinceStartup+8;while(!tour.IsRunning&&Time.realtimeSinceStartup<deadline)yield return null;
             Check(tour.IsRunning&&!g.IsRunning&&s.player.blocked,"Loading hands control to tour before tutorial");
             Check(tour.gameplayUI.alpha==0,"Gameplay panels hidden throughout environment introduction");
+            yield return CheckTourLanguages(tour);
             var services=tour.GetComponent<ServicePresentation>();var internet=LabSorting.Services.LabServiceRoot.Instance.internet;
             internet.enabled=false;services.automaticConnectivity=true;
             var status=typeof(LabSorting.Services.InternetConnectivity).GetMethod("SetStatus",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
@@ -84,6 +89,42 @@ namespace LabSorting.Prototype
             Check(!tour.BeginTour(),"Returning player does not repeat completed tour");
             var menus=g.GetComponent<DesignerMenus>();Check(!menus.pauseRoot.GetComponentsInChildren<UnityEngine.UI.Text>(true).Any(t=>t.text.ToUpperInvariant().Contains("MAIN MENU")),"Pause has no main-menu navigation");
             SortingSmokeChecks.Capture(s,"Logs/FirstFlow-Gameplay.png");
+        }
+        static IEnumerator CheckTourLanguages(FirstLaunchTour tour)
+        {
+            // Test the real tour labels, including the heading omitted from the original catalog.
+            yield return new WaitForSecondsRealtime(.7f);
+            tour.SendMessage("OnApplicationPause",true);
+            var title=tour.overlay.transform.Find("SafeArea/Title").GetComponent<UnityEngine.UI.Text>();
+            var skip=tour.overlay.transform.Find("SafeArea/Skip").GetComponentInChildren<UnityEngine.UI.Text>();
+            try
+            {
+                foreach(string code in Services.LabLocalization.Codes)
+                {
+                    Check(Services.LabLocalization.Select(code),"Tour accepts language "+code);
+                    yield return CurrentGameplayChecks.Until(()=>Services.LabLocalization.Code==code&&!Services.LabLocalization.IsLoading,"Tour language loads "+code,20);
+                    yield return null;yield return null;Canvas.ForceUpdateCanvases();
+                    foreach(var pair in new[]{(title,"LAB SORTING"),(skip,"SKIP")})
+                    {
+                        string expected=Services.LabLocalization.Text(pair.Item2);
+                        Check(code=="en"||expected!=pair.Item2,"Tour translation exists "+code+" "+pair.Item2);
+                        if(code=="ar")expected=Services.LabArabic.Shape(expected);
+                        Check(pair.Item1.text==expected,"Real tour label updates "+code+" "+pair.Item2);
+                        Check(pair.Item1.cachedTextGenerator.vertexCount>4,"Tour label renders glyphs "+code+" "+pair.Item2);
+                        int points=pair.Item1.resizeTextForBestFit?pair.Item1.cachedTextGenerator.fontSizeUsedForBestFit:pair.Item1.fontSize;
+                        Check(TextFit.Width(pair.Item1,pair.Item1.text,points)<=pair.Item1.rectTransform.rect.width+1,"Tour text fits horizontally "+code+" "+pair.Item2);
+                    }
+                    if(code=="uk"||code=="ar")
+                    {
+                        var canvas=tour.overlay.GetComponent<Canvas>();var mode=canvas.renderMode;var camera=canvas.worldCamera;float plane=canvas.planeDistance;
+                        try{canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=tour.session.player.view;canvas.planeDistance=canvas.worldCamera.nearClipPlane+.01f;SortingSmokeChecks.Capture(tour.session,"Logs/Tour-heading-"+code+".png");}
+                        finally{canvas.renderMode=mode;canvas.worldCamera=camera;canvas.planeDistance=plane;}
+                    }
+                }
+            }
+            finally{tour.SendMessage("OnApplicationPause",false);}
+            Services.LabLocalization.Select("ar");
+            yield return CurrentGameplayChecks.Until(()=>Services.LabLocalization.Code=="ar"&&!Services.LabLocalization.IsLoading,"Restore tutorial language",20);
         }
     }
 }

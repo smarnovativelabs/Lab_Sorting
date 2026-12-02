@@ -1863,6 +1863,10 @@ MonoBehaviour:
     m_Localized: ESCOLHER IDIOMA
     m_Metadata:
       m_Items: []
+  - m_Id: 7260906587799552
+    m_Localized: "ORGANIZA\xC7\xC3O DO LABORAT\xD3RIO"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

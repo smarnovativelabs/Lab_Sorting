@@ -11,13 +11,22 @@ namespace LabSorting.Services
     public sealed class LabLocalization : MonoBehaviour
     {
         public const string PreferenceKey = "Lab.Language";
+        public const string ConfirmationKey = "Lab.LanguageSelectionVersion";
+        const int ConfirmationVersion = 1;
         public static readonly string[] Codes = { "en", "fr", "tr", "pt", "es", "ar", "de", "id", "nl", "it", "pl", "ru", "ja", "ko", "uk" };
         public static readonly string[] NativeNames = { "English", "Français", "Türkçe", "Português", "Español", "العربية", "Deutsch", "Bahasa Indonesia", "Nederlands", "Italiano", "Polski", "Русский", "日本語", "한국어", "Українська" };
         public static bool EnglishOnly => false;
         public static bool Ready => table != null;
-        // Automatic device-language detection does not write this preference. Existing
-        // manual choices therefore also count as confirmation when upgrading the game.
         public static bool HasSavedChoice => Array.IndexOf(Codes,PlayerPrefs.GetString(PreferenceKey,""))>=0;
+        // A legacy saved locale is useful for preselection, but does not prove that
+        // the player saw and applied the language picker introduced by this migration.
+        // Keep this version independent of app releases so later updates do not nag.
+        public static bool NeedsLanguageConfirmation => !HasSavedChoice || PlayerPrefs.GetInt(ConfirmationKey,0)<ConfirmationVersion;
+        public static bool ConfirmLanguageSelection(string code)
+        {
+            if(!Ready||IsLoading||Code!=code||PlayerPrefs.GetString(PreferenceKey,"")!=code)return false;
+            PlayerPrefs.SetInt(ConfirmationKey,ConfirmationVersion);PlayerPrefs.Save();return true;
+        }
         public static bool IsLoading => owner && (owner.loading || owner.selection != null);
         public static int Revision { get; private set; }
         public static string Code { get; private set; } = "en";

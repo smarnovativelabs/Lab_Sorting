@@ -1,5 +1,9 @@
 # Lab Sorting prototype
 
+## Feel and UI polish reference (2026-12-02)
+
+For future UI/game-feel work, read [FeelUIPolishGuide.md](FeelUIPolishGuide.md). It records the user's preference for richer Feel-powered UI, the supplied tutorial, installed feedback capabilities, existing animation owners, prioritized effect recipes, and integration/verification guidance. This is saved research; the proposed effects have not yet been implemented.
+
 Current designer-scene interaction update (2026-11-11): Q / DROP gently lowers one held item onto nearby validated floor; automatic rack TOSS is disabled. PLACE is shown only while carrying and targeting a rack; DROP only while carrying; PICK only for a target item. Rack targeting covers the rack bounds, including shelf gaps, with foreground obstruction checks. The five-step tutorial marks a compatible rack and requires a real placement; dropping and paid tools are optional. See ReviewStatus.md for verification history.
 
 Open Assets/_LabSorting/Prototype/Scenes/SortingTest.unity after generation.

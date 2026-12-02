@@ -41,6 +41,7 @@ namespace LabSorting.Prototype
             {
                 Check(settings.StartupReady&&!panel.IsOpen&&!settings.IsOpen,"Saved language skips all startup settings: "+scenario);
                 Check(LabLocalization.Code=="ar","Selected Arabic survives a real Play Mode restart: "+scenario);
+                Check(!LabLocalization.NeedsLanguageConfirmation,"Explicit confirmation survives restart: "+scenario);
                 Check(!tour.IsRunning,"Completed intro does not replay: "+scenario);
                 Check(scenario=="unfinished"?guided.IsRunning&&guided.Current==GuidedTutorial.Step.Look:!guided.IsRunning,"Tutorial completion/resume state respected: "+scenario);
                 settings.SendMessage("OnApplicationPause",true);settings.SendMessage("OnApplicationPause",false);yield return null;
@@ -50,16 +51,31 @@ namespace LabSorting.Prototype
             Check(panel.IsOpen&&panel.IsStartupFlow&&!settings.StartupReady&&session.player.blocked,"Unconfirmed user is gated: "+scenario);
             Check(!settings.root.activeSelf&&!tour.IsRunning&&!guided.IsRunning,"Only language selection is shown: "+scenario);
             settings.OpenSettings();Check(!settings.IsOpen,"Full Settings cannot interrupt language gate");
-            Check(!LabLocalization.HasSavedChoice,"Device detection is not mistaken for a saved choice: "+scenario);
+            Check(LabLocalization.NeedsLanguageConfirmation,"Saved locale alone cannot bypass confirmation: "+scenario);
+            if(scenario.StartsWith("legacy-")||scenario=="apply-retry")
+            {
+                string expected=scenario=="apply-retry"?"ar":scenario.Substring(7);
+                Check(LabLocalization.HasSavedChoice&&LabLocalization.Code==expected,"Upgrade preserves the old language: "+scenario);
+                Check(panel.Options[Array.IndexOf(LabLocalization.Codes,expected)].image.color.r>.9f,"Old language is preselected: "+scenario);
+            }
+            else Check(!LabLocalization.HasSavedChoice,"Missing or invalid language still requires selection: "+scenario);
             if(scenario=="interrupted")
             {
                 panel.SelectOption(12);panel.Cancel();
                 Check(panel.IsOpen&&!LabLocalization.HasSavedChoice,"Unapplied selection is not saved on close/interruption");yield break;
             }
+            if(scenario=="apply-interrupted")
+            {
+                // Model termination after the locale preference is written, before
+                // FinishStartup commits confirmation. A fresh session must retry.
+                Check(LabLocalization.Select("ar"),"Partial Apply accepts locale");yield return Wait("ar");
+                Check(LabLocalization.HasSavedChoice&&LabLocalization.NeedsLanguageConfirmation&&panel.IsStartupFlow,"Partial Apply does not commit confirmation");yield break;
+            }
             int cash=session.Cash,sorted=session.SortedCount,capacity=session.capacity,search=session.SearchCredits,magnet=session.MagnetCredits;
             panel.SelectOption(5);panel.ApplyButton.onClick.Invoke();panel.ApplyButton.onClick.Invoke();
             yield return CurrentGameplayChecks.Until(()=>settings.StartupReady,"Startup Apply handoff: "+scenario,30);
             Check(LabLocalization.Code=="ar"&&LabLocalization.HasSavedChoice&&!LabLocalization.IsLoading,"Apply has loaded and saved Arabic: "+scenario);
+            Check(!LabLocalization.NeedsLanguageConfirmation,"Only completed Apply confirms startup selection: "+scenario);
             Check(!panel.IsOpen&&!settings.IsOpen&&!tour.IsRunning&&!guided.IsRunning&&!session.player.blocked,"Returning player continues without replaying onboarding: "+scenario);
             Check(cash==session.Cash&&sorted==session.SortedCount&&capacity==session.capacity&&search==session.SearchCredits&&magnet==session.MagnetCredits,"Language handoff preserves progress and supplies: "+scenario);
             settings.OpenSettings();panel.Show();yield return null;

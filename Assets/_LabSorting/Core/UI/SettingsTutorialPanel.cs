@@ -53,7 +53,7 @@ namespace LabSorting.UI
                 var cursor=Cursor.lockState;bool visible=Cursor.visible;
                 session.player.SetBlocked(true);
                 while(!session.Initialized||!Services.LabLocalization.Ready||Services.LabLocalization.IsLoading||session.player.NetworkBlocked)yield return null;
-                if(!Services.LabLocalization.HasSavedChoice)
+                if(Services.LabLocalization.NeedsLanguageConfirmation)
                 {
                     Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
                     var languages=GetComponent<LabLanguagePanel>();languages.ShowStartup();

@@ -2203,6 +2203,11 @@ MonoBehaviour:
     m_Localized: "\u0412\u0418\u0411\u0420\u0410\u0422\u0418 \u041C\u041E\u0412\u0423"
     m_Metadata:
       m_Items: []
+  - m_Id: 7260906587799552
+    m_Localized: "\u0421\u041E\u0420\u0422\u0423\u0412\u0410\u041D\u041D\u042F \u0412
+      \u041B\u0410\u0411\u041E\u0420\u0410\u0422\u041E\u0420\u0406\u0407"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

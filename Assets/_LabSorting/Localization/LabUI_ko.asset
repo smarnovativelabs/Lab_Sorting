@@ -1958,6 +1958,10 @@ MonoBehaviour:
     m_Localized: "\uC5B8\uC5B4 \uC120\uD0DD"
     m_Metadata:
       m_Items: []
+  - m_Id: 7260906587799552
+    m_Localized: "\uC2E4\uD5D8\uC2E4 \uC815\uB9AC"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

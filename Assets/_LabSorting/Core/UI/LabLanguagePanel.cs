@@ -109,8 +109,11 @@ namespace LabSorting.UI
             if(LabLocalization.Ready&&LabLocalization.Code==code)
             {
                 yield return null;
-                Root.SetActive(false);Root.transform.SetParent(settings.root.transform,false);
-                CloseButton.gameObject.SetActive(true);IsStartupFlow=false;
+                if(LabLocalization.ConfirmLanguageSelection(code))
+                {
+                    Root.SetActive(false);Root.transform.SetParent(settings.root.transform,false);
+                    CloseButton.gameObject.SetActive(true);IsStartupFlow=false;
+                }
             }
             applying=false;ApplyButton.interactable=true;foreach(var option in Options)option.interactable=true;
         }

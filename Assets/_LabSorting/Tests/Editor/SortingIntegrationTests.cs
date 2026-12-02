@@ -9,16 +9,21 @@ using UnityEngine.TestTools;
 
 public class SortingIntegrationTests
 {
-    [UnityTest,Timeout(360000)] public IEnumerator StartupLanguageScenarios()
+    [UnityTest,Timeout(600000)] public IEnumerator StartupLanguageScenarios()
     {
         bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
+        const string confirmationKey="Lab.LanguageSelectionVersion";
+        bool hadConfirmation=PlayerPrefs.HasKey(confirmationKey);int previousConfirmation=PlayerPrefs.GetInt(confirmationKey);
         var helper=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.LocalizationChecks")).First(t=>t!=null);
-        testFlowCleanup=()=>{helper.GetMethod("CleanupStartup").Invoke(null,null);if(hadLanguage)PlayerPrefs.SetString("Lab.Language",previousLanguage);else PlayerPrefs.DeleteKey("Lab.Language");PlayerPrefs.Save();};
+        testFlowCleanup=()=>{helper.GetMethod("CleanupStartup").Invoke(null,null);if(hadLanguage)PlayerPrefs.SetString("Lab.Language",previousLanguage);else PlayerPrefs.DeleteKey("Lab.Language");if(hadConfirmation)PlayerPrefs.SetInt(confirmationKey,previousConfirmation);else PlayerPrefs.DeleteKey(confirmationKey);PlayerPrefs.Save();};
         EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
-        foreach(string scenario in new[]{"old","saved","unfinished","interrupted","retry","invalid"})
+        foreach(string scenario in new[]{"legacy-en","legacy-ar","saved","unfinished","old","interrupted","retry","apply-interrupted","apply-retry","saved","invalid","missing"})
         {
-            if(scenario=="old"||scenario=="interrupted")PlayerPrefs.DeleteKey("Lab.Language");
+            if(scenario.StartsWith("legacy-")){PlayerPrefs.SetString("Lab.Language",scenario.Substring(7));PlayerPrefs.DeleteKey(confirmationKey);}
+            if(scenario=="old"||scenario=="interrupted"||scenario=="apply-interrupted"){PlayerPrefs.DeleteKey("Lab.Language");PlayerPrefs.DeleteKey(confirmationKey);}
+            if(scenario=="missing")PlayerPrefs.DeleteKey("Lab.Language");
             if(scenario=="invalid")PlayerPrefs.SetString("Lab.Language","unsupported-code");
+            PlayerPrefs.Save();
             EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");PrepareDesignerSession();
             helper.GetMethod("ConfigureStartup").Invoke(null,new object[]{scenario=="unfinished"});
             yield return EnterPreparedPlayMode();Application.runInBackground=true;

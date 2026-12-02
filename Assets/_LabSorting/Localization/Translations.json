@@ -8978,6 +8978,16 @@
       ]
     },
     {
+      "key": "LAB SORTING",
+      "texts": [
+        "LAB SORTING", "TRI AU LABORATOIRE", "LABORATUVARDA DÜZENLEME",
+        "ORGANIZAÇÃO DO LABORATÓRIO", "ORGANIZACIÓN DEL LABORATORIO", "ترتيب المختبر",
+        "LABOR SORTIEREN", "MENATA LABORATORIUM", "LABORATORIUM SORTEREN",
+        "RIORDINO DEL LABORATORIO", "PORZĄDKOWANIE LABORATORIUM",
+        "СОРТИРОВКА В ЛАБОРАТОРИИ", "ラボの仕分け", "실험실 정리", "СОРТУВАННЯ В ЛАБОРАТОРІЇ"
+      ]
+    },
+    {
       "key": "ui.language.choose",
       "texts": [
         "CHOOSE LANGUAGE", "CHOISIR LA LANGUE", "DİL SEÇ", "ESCOLHER IDIOMA",
