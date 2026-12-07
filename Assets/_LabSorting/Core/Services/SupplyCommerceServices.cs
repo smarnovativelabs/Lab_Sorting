@@ -55,8 +55,7 @@ namespace LabSorting.Services
             MaxSdkCallbacks.OnSdkInitializedEvent+=OnAdsInitialized;MaxSdkCallbacks.Rewarded.OnAdReceivedRewardEvent+=OnReward;MaxSdkCallbacks.Rewarded.OnAdHiddenEvent+=OnAdHidden;MaxSdkCallbacks.Rewarded.OnAdDisplayFailedEvent+=OnAdFailed;MaxSdkCallbacks.Rewarded.OnAdLoadFailedEvent+=OnAdLoadFailed;
             MaxSdkCallbacks.Rewarded.OnAdRevenuePaidEvent+=AdRevenue;MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent+=AdRevenue;
             MaxSdkCallbacks.Interstitial.OnAdHiddenEvent+=InterstitialHidden;MaxSdkCallbacks.Interstitial.OnAdDisplayFailedEvent+=InterstitialFailed;MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent+=InterstitialLoadFailed;
-            // First interstitial of the launch comes sooner (90 s); every later one waits the full cooldown (120 s).
-            subscribed=true;interstitialTimer=settings?Mathf.Max(30,settings.firstInterstitialSeconds):90;
+            subscribed=true;
             // The SDK key is written into the Android manifest from AppLovinSettings (Integration Manager) at build time.
             // Development builds log every MAX request to logcat (tag AppLovinSdk).
             if(Debug.isDebugBuild)MaxSdk.SetVerboseLogging(true);
@@ -80,8 +79,8 @@ namespace LabSorting.Services
         // Nothing was shown: try again shortly instead of waiting a full interval.
         void InterstitialFailed(string id,MaxSdkBase.ErrorInfo error,MaxSdkBase.AdInfo info){if(id!=settings.InterstitialId)return;busy=false;interstitialTimer=10;LoadInterstitial();}
         public float InterstitialSecondsRemaining=>Mathf.Max(0,interstitialTimer);
-        void ResetInterstitialTimer(){interstitialTimer=settings?Mathf.Max(30,settings.interstitialCooldownSeconds):120;}
-        // Automatic interstitial every interstitialCooldownSeconds of active play, after a 5-4-3-2-1 on-screen warning.
+        void ResetInterstitialTimer(){interstitialTimer=settings?Mathf.Max(30,settings.interstitialCooldownSeconds):115;}
+        // Wait 115 seconds of active play, then show a 5-4-3-2-1 warning (120 seconds total by default).
         // The clock only runs while the player is actually playing (no menu/offer/settings panel, no guided tutorial,
         // no first-launch tour, no internet gate) and restarts after every interstitial and every rewarded video.
         void TickInterstitial()

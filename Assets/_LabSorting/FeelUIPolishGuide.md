@@ -2,6 +2,8 @@
 
 Saved: 2026-12-02. Scope: research, project audit, and future implementation recipes. No new runtime effects were implemented or play-tested in this research pass.
 
+Companion reference: [DOTween Pro + Feel knowledge](DOTweenFeelKnowledge.md), including verified local Pro configuration, coordination patterns, and the later successful video metadata check.
+
 ## User intent
 
 Make the UI more juicy and polished by using More Mountains Feel effectively. Explore a broad range of effects and retain the findings so future work can build on them. Aim for responsive taps, satisfying rewards, coordinated transitions, and expressive success/error feedback. Prioritize meaningful, readable effects over adding every effect to every interaction.
@@ -9,7 +11,7 @@ Make the UI more juicy and polished by using More Mountains Feel effectively. Ex
 ## Reference and evidence
 
 - User video: https://www.youtube.com/watch?v=gK_7etknD4k
-- The official [Getting started tutorial](https://feel-docs.moremountains.com/getting-started.html) embeds that exact video ID. Its written walkthrough was accessible; the video/embed itself was not. These are documentation/code findings, not a verified video transcript or timestamp summary.
+- The official [Getting started tutorial](https://feel-docs.moremountains.com/getting-started.html) embeds that exact video ID. Its written walkthrough was accessible. A later direct public-page request verified the video's title, creator, duration, and description chapter timestamps; playback remained inaccessible and caption endpoints returned empty bodies. See the companion reference for the verified chapter navigation. These are not full-video viewing or transcript notes.
 - [MMF Player](https://feel-docs.moremountains.com/mmf-player.html): sequence authoring, playback, lifecycle, timing, and legacy naming.
 - [Feedback catalogue](https://feel-docs.moremountains.com/list_mmfeedbacks.html): discovery reference; check the installed classes before choosing a feature.
 - [Recipes](https://feel-docs.moremountains.com/recipes.html): setup examples for particles, camera feedback, and other effects.

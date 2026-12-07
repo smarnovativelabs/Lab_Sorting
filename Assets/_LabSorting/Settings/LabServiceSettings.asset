@@ -50,6 +50,7 @@ MonoBehaviour:
   underAgeOfConsent: 0
   enableLiveServices: 1
   testDeviceAdvertisingIds: []
-  interstitialCooldownSeconds: 120
+  interstitialCooldownSeconds: 115
+  firstInterstitialSeconds: 85
   interstitialWarningSeconds: 5
   editorTestServices: 1

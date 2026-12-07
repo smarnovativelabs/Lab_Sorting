@@ -213,7 +213,8 @@ namespace LabSorting.Services
             purchaseRequested=false;rewardGranted=false;rewardKind=kind;rewardAmount=AdAmount(kind);rewardToken="ad:"+Guid.NewGuid().ToString("N");Status="Preparing video...";
             return BeginAdCountdown(true);
         }
-        void OnAdsInitialized(MaxSdkBase.SdkConfiguration config){if(initializedAds)return;initializedAds=true;maxStarting=false;maxRetryAttempt=0;consentRetries=0;if(Application.platform==RuntimePlatform.IPhonePlayer)GetComponent<LabTelemetry>()?.CompleteIosConsent();ResetInterstitialTimer();LoadAd();LoadInterstitial();}
+        // Start the first wait only once the SDK is ready: 85 seconds plus the 5-second warning by default.
+        void OnAdsInitialized(MaxSdkBase.SdkConfiguration config){if(initializedAds)return;initializedAds=true;maxStarting=false;maxRetryAttempt=0;consentRetries=0;if(Application.platform==RuntimePlatform.IPhonePlayer)GetComponent<LabTelemetry>()?.CompleteIosConsent();interstitialTimer=settings?Mathf.Max(30,settings.firstInterstitialSeconds):85;LoadAd();LoadInterstitial();}
         void LoadAd(){if(initializedAds&&consent&&consent.CanRequestAds)MaxSdk.LoadRewardedAd(settings.RewardedId);}
         void OnReward(string id,MaxSdkBase.Reward reward,MaxSdkBase.AdInfo info)
         {if(id!=settings.RewardedId||rewardToken==null||rewardGranted)return;rewardGranted=true;SaveAdReward();}

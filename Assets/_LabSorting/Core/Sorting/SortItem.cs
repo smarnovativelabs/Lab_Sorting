@@ -175,7 +175,8 @@ namespace LabSorting.Sorting
         public void DisableShadows(){foreach(var renderer in GetComponentsInChildren<Renderer>(true)){renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;}}
         public static readonly Color HoverColor=new Color(1f,.18f,.77f);
         public static readonly Color HoverLabelColor=new Color(1f,.5f,.88f);
-        public void Highlight(bool value) { if(hovered==value)return;hovered=value;if(value)ItemHoverPresentation.Show(this);else ItemHoverPresentation.Hide(this);ApplyHighlight();VisualChanged?.Invoke(); }
+        public void Highlight(bool value) { if(hovered==value){if(!value)ItemHoverPresentation.Hide(this);return;}hovered=value;if(value)ItemHoverPresentation.Show(this);else ItemHoverPresentation.Hide(this);ApplyHighlight();VisualChanged?.Invoke(); }
+        internal void RefreshHoverPresentation(){ApplyHighlight();VisualChanged?.Invoke();}
         Tween searchPresentation;
         float searchLift;
         public void SetSearchHighlight(bool value)
