@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using LabSorting.Player;
+using LabSorting.Services;
 
 namespace LabSorting.Sorting
 {
@@ -36,18 +38,107 @@ namespace LabSorting.Sorting
         float nextAction, saveAt=-1;
         public int SortedCount { get { int count=0; foreach(var item in items) if(item.location==ItemLocation.Rack) count++; return count; } }
         public string SavePath => Path.Combine(Application.persistentDataPath,saveName);
+        [Tooltip("Maximum work per preparation slice while the loading screen covers the lab.")]
+        [Min(.25f)] public float startupSliceMilliseconds=8f;
+        public bool StartupReady {get;private set;}
+        public float StartupProgress {get;private set;}
+        public string StartupStage {get;private set;}="Preparing items";
+        public double StartupMilliseconds {get;private set;}
+        public double StartupRestoreMilliseconds {get;private set;}
+        double startupSliceStart;
+        int startupCameraMask;
+        bool startupWorldHidden;
+        public void RestoreStartupCamera()
+        {
+            if(!startupWorldHidden)return;
+            if(player&&player.view)player.view.cullingMask=startupCameraMask;
+            startupWorldHidden=false;
+        }
+        static double StartupClock=>System.Diagnostics.Stopwatch.GetTimestamp()*1000.0/System.Diagnostics.Stopwatch.Frequency;
+        void ResetStartupSlice(){startupSliceStart=StartupClock;}
+        bool StartupSliceExpired=>StartupClock-startupSliceStart>=Mathf.Max(.25f,startupSliceMilliseconds);
         void Awake()
         {
-            foreach(var rack in racks) {rack.group=racks; rack.Initialize();}
-            // Clutter remains raycastable, but does not snag the player's capsule.
-            RefreshSortingColliders();
+            StartupTrace.Mark("session.awake.begin");
+            player.SetStartupBlocked(true);
+            if(player.view){startupCameraMask=player.view.cullingMask;player.view.cullingMask=0;startupWorldHidden=true;}
+            LabSorting.UI.LoadingSceneFade.EnsureForGameplay(this);
+            StartupTrace.Mark("session.awake.end");
         }
         public void RefreshSortingColliders(){player.character.SortingColliders.Clear();foreach(var item in items)if(item&&item.hitbox){item.ApplyItemLayer();player.character.SortingColliders.Add(item.hitbox);}int layer=LayerMask.NameToLayer("SortingItem");if(layer>=0)player.character.Motor.CollidableLayers&=~(1<<layer);}
         public bool Initialized {get;private set;}
         public bool LoadedAtStartup {get;private set;}
-        void Start() { foreach(var item in items)if(item)item.ApplyGroundSize(); RebuildTypeIndex();RefreshSortingColliders(); replayLayout=Capture(); bool loaded=persistence&&Load(); LoadedAtStartup=loaded; if(bundleEconomy&&!loaded){cash=150;capacity=10;SearchCredits=5;MagnetCredits=2;} InitializeSaveCache();Initialized=true; Notify(); if(bundleEconomy&&persistence&&!loaded)SaveTransaction(); }
+        IEnumerator Start()
+        {
+            double began=StartupClock;
+            StartupTrace.Mark("session.start");
+            yield return null;
+            StartupTrace.Mark("racks.begin");
+            ResetStartupSlice();
+            double work=StartupTrace.Enabled?StartupClock:0;
+            foreach(var rack in racks)
+            {
+                rack.group=racks; rack.Initialize();
+                if(StartupSliceExpired){StartupTrace.AddWork("racks",work);yield return null;ResetStartupSlice();work=StartupTrace.Enabled?StartupClock:0;}
+            }
+            StartupTrace.AddWork("racks",work);StartupTrace.Mark("racks.end");
+            StartupTrace.Mark("catalog.begin");work=StartupTrace.Enabled?StartupClock:0;
+            player.character.SortingColliders.Clear();typeIndex.Clear();indexedItems=items;
+            int layer=LayerMask.NameToLayer("SortingItem");
+            if(layer>=0)player.character.Motor.CollidableLayers&=~(1<<layer);
+            replayLayout=CaptureHeader();
+            for(int i=0;i<items.Length;i++)
+            {
+                var item=items[i];
+                if(item)
+                {
+                    item.DeferStartup(this);if(!item.StartupInitialized)PendingStartupItems++;
+                    item.ApplyItemLayer();item.ApplyGroundSize();
+                    replayLayout.items.Add(CaptureEntry(item));
+                    if(item.hitbox)player.character.SortingColliders.Add(item.hitbox);
+                    if(item.definition)
+                    {
+                        if(!typeIndex.TryGetValue(item.definition,out var bucket))typeIndex[item.definition]=bucket=new List<SortItem>(96);
+                        bucket.Add(item);
+                    }
+                }
+                StartupProgress=.4f*(i+1)/Mathf.Max(1,items.Length);
+                if(StartupSliceExpired){StartupTrace.AddWork("catalog",work);yield return null;ResetStartupSlice();work=StartupTrace.Enabled?StartupClock:0;}
+            }
+            StartupTrace.AddWork("catalog",work);StartupTrace.Mark("catalog.end");
+            StartupProgress=.5f;StartupStage="Restoring progress";
+            yield return null;
+            // Keep validation, migrations and backup recovery atomic until measured separately.
+            double restoreBegan=StartupClock;
+            StartupTrace.Mark("restore.begin");
+            bool loaded=persistence&&Load();LoadedAtStartup=loaded;
+            StartupRestoreMilliseconds=StartupClock-restoreBegan;
+            StartupTrace.Mark("restore.end");
+            if(bundleEconomy&&!loaded){cash=150;capacity=10;SearchCredits=5;MagnetCredits=2;}
+            StartupProgress=.7f;StartupStage="Preparing saved state";
+            yield return null;
+            StartupTrace.Mark("save_cache.begin");
+            yield return InitializeSaveCacheRoutine(true);
+            StartupTrace.Mark("save_cache.end");
+            Initialized=true;Notify();
+            if(bundleEconomy&&persistence&&!loaded)SaveTransaction();
+            startupBatch=FindFirstObjectByType<ItemBatchRenderer>();
+            StartupTrace.Mark("critical.begin");
+            yield return PrepareCriticalItems();
+            StartupTrace.Mark("critical.end");
+            CriticalItemsPrepared=true;
+            StartupProgress=.85f;StartupStage="Preparing graphics";
+            var batch=FindFirstObjectByType<ItemBatchRenderer>();
+            while(batch&&batch.isActiveAndEnabled&&batch.session==this&&!batch.StartupPrepared)yield return null;
+            RestoreStartupCamera();
+            StartupProgress=1;StartupReady=true;StartupMilliseconds=StartupClock-began;
+            StartupTrace.Mark("session.ready");
+            Debug.Log($"Lab startup: {StartupMilliseconds:F0} ms; save restore: {StartupRestoreMilliseconds:F0} ms; items: {items.Length}",this);
+            backgroundStartup=StartCoroutine(PrepareRemainingItems());
+        }
         void Update()
         {
+            if(!Initialized)return;
             PollSaveWriter();
             TickSupportChecks();
             UpdateSearch();
@@ -73,7 +164,7 @@ namespace LabSorting.Sorting
             TickPendingDrop();
         }
         void ClearTarget() { if(TargetItem) TargetItem.Highlight(false); if(TargetRack) TargetRack.Preview(null); TargetItem=null;TargetRack=null; SetTossRack(null); }
-        bool Ready() => !player.blocked && Time.unscaledTime>=nextAction;
+        bool Ready() => Initialized && !player.blocked && Time.unscaledTime>=nextAction;
         public void PickTarget() { if(Ready()) TryPick(TargetItem); }
         public bool TryPick(SortItem item,bool magnet=false,float delay=0)
         {
@@ -81,6 +172,7 @@ namespace LabSorting.Sorting
             if(player.blocked) return false;
             if(!magnet)foreach(var held in carried)if(held.MagnetFlying)return Fail("Wait for magnet collection to finish");
             if(!item || item.location==ItemLocation.Hand || item.Moving) return Fail("No available item in reach");
+            item.InitializeStartup();
             if(item.PickLocked)return Fail("Rack complete! Items are locked");
             if(carried.Count>=capacity) return FullInventoryNotice();
             // Measured before docking disables the collider: whatever rested on this item must not stay in the air.
@@ -214,10 +306,15 @@ namespace LabSorting.Sorting
         void Notify() { Revision++; Changed?.Invoke(); }
         [Serializable] public class Snapshot { public int version=3; public string savedAreaId; public int savedContentVersion; public string completedArea; public int completionCount,completedContentVersion; public bool runCompletionRecorded; public int searchCredits,magnetCredits,slotCredits; public List<string> supplyReceipts; public int layoutRevision; public List<string> completedRacks; public string searchId; public float searchRemaining; public bool completionAcknowledged; public List<string> milestones=new List<string>(); public int cash; public List<string> rewarded=new List<string>(); public int capacity; public Vector3 playerPosition; public Vector2 look; public string active; public List<string> hand=new List<string>(); public List<Entry> items=new List<Entry>(); public bool tutorialRewarded; }
         [Serializable] public class Entry { public string id,rack; public int slot; public ItemLocation location; public Vector3 position; public Quaternion rotation; }
-        public Snapshot Capture()
+        Snapshot CaptureHeader()
         {
             var data=new Snapshot {layoutRevision=layoutRevision,completedRacks=new List<string>(completedRacks),searchId=SearchType?SearchType.id:null,searchRemaining=SearchSeconds,completionAcknowledged=CompletionAcknowledged,milestones=new List<string>(claimedMilestones),cash=cash,rewarded=new List<string>(rewardedItems),capacity=capacity,playerPosition=player.transform.position,look=new Vector2(player.look.Yaw,player.look.Pitch),active=Active?Active.id:null,tutorialRewarded=TutorialRewarded};
             CaptureSupplies(data);foreach(var item in carried) data.hand.Add(item.id);
+            return data;
+        }
+        public Snapshot Capture()
+        {
+            var data=CaptureHeader();
             foreach(var item in items)
             {
                 Quaternion rot=item.SavedRotation; Vector3 pos=item.BasePosition(item.SavedPosition,rot);
@@ -280,9 +377,10 @@ namespace LabSorting.Sorting
             { try {if(File.Exists(path)&&RestoreLoadedLayout(JsonUtility.FromJson<Snapshot>(File.ReadAllText(path)))) {if(path.EndsWith(".bak",StringComparison.Ordinal)){if(saveWriter==null||writerPath!=SavePath){saveWriter=new DurableSaveWriter(SavePath);writerPath=SavePath;}saveWriter.ProtectBackup();}return true;}} catch(Exception e){Debug.LogWarning("Skipping invalid sorting save: "+e.Message);} }
             return false;
         }
-        void OnDisable() { CancelPendingDrop();CancelHold(); ClearTarget(); FlushSaves(); }
+        void OnDisable() { SuspendStartupPreparation();RestoreStartupCamera();CancelPendingDrop();CancelHold(); ClearTarget(); FlushSaves(); }
         void SettleForBackground()
         {
+            if(!Initialized)return;
             CancelPendingDrop();CancelHold();ClearTarget();
             // Rare lifecycle boundary: settle in-flight work before the durable snapshot, regardless of callback order.
             settlingPresentation=true;

@@ -17,19 +17,22 @@ namespace LabSorting.Player
         Vector2 drag;
         bool focused = true;
         bool requestedBlocked;
-        public bool NetworkBlocked {get;private set;} public bool TutorialBlocked {get;private set;} public void SetTutorialBlocked(bool value){TutorialBlocked=value;blocked=requestedBlocked||NetworkBlocked||value;Clear();}
+        public bool StartupBlocked {get;private set;}
+        public void SetStartupBlocked(bool value){StartupBlocked=value;blocked=requestedBlocked||NetworkBlocked||TutorialBlocked||value;Clear();}
+        public bool NetworkBlocked {get;private set;} public bool TutorialBlocked {get;private set;} public void SetTutorialBlocked(bool value){TutorialBlocked=value;blocked=requestedBlocked||NetworkBlocked||StartupBlocked||value;Clear();}
         public bool PickTutorialLocked { get; private set; }
         public void SetPickTutorialLocked(bool value) { PickTutorialLocked=value; Clear(); }
         public void SetMove(Vector2 value) { Move = blocked || PickTutorialLocked ? Vector2.zero : Vector2.ClampMagnitude(value, 1); }
         public void AddLook(Vector2 value) { if (!blocked && !PickTutorialLocked && focused){drag += value * touchSensitivity;if(value.sqrMagnitude>.01f)LastLookInputTime=Time.unscaledTime;} }
-        public void SetBlocked(bool value) { requestedBlocked=value;blocked = value||NetworkBlocked||TutorialBlocked; Clear(); }
-        public void SetNetworkBlocked(bool value){if(value&&!NetworkBlocked)requestedBlocked=blocked&&!TutorialBlocked;NetworkBlocked=value;blocked=requestedBlocked||value||TutorialBlocked;Clear();}
+        public void SetBlocked(bool value) { requestedBlocked=value;blocked = value||NetworkBlocked||TutorialBlocked||StartupBlocked; Clear(); }
+        public void SetNetworkBlocked(bool value){if(value&&!NetworkBlocked&&!StartupBlocked)requestedBlocked=blocked&&!TutorialBlocked;NetworkBlocked=value;blocked=requestedBlocked||value||TutorialBlocked||StartupBlocked;Clear();}
         public void Clear() { Move = drag = Vector2.zero; if(character) character.CancelPendingJump(); }
         void OnDisable() { Clear(); }
         void OnApplicationFocus(bool value) { focused = value; Clear(); }
         void OnApplicationPause(bool value) { focused = !value; Clear(); }
         void Update()
         {
+            if(!blocked&&!StartupBlocked&&!PickTutorialLocked)LabSorting.UI.LoadingSceneFade.RecordControlsReady();
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; Clear(); }

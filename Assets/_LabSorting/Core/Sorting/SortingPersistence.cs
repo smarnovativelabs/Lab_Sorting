@@ -36,8 +36,20 @@ namespace LabSorting.Sorting
         void ClearSaveCache(){if(saveCatalog!=null)foreach(var item in saveCatalog)if(item)item.PersistenceChanged-=DirtySaveItem;saveCatalog=null;cachedEntries=null;saveIndices.Clear();dirtySaveItems.Clear();dynamicSaveItems.Clear();}
         public void InitializeSaveCache()
         {
+            var routine=InitializeSaveCacheRoutine(false);while(routine.MoveNext()){}
+        }
+        System.Collections.IEnumerator InitializeSaveCacheRoutine(bool staged)
+        {
             ClearSaveCache();publishedEntries=null;saveCatalog=items;cachedEntries=new Entry[items.Length];
-            for(int i=0;i<items.Length;i++){saveIndices.Add(items[i],i);cachedEntries[i]=CaptureEntry(items[i]);items[i].PersistenceChanged+=DirtySaveItem;if(items[i].hitbox&&items[i].hitbox.attachedRigidbody&&!items[i].hitbox.attachedRigidbody.isKinematic)dynamicSaveItems.Add(items[i]);}
+            ResetStartupSlice();
+            double work=LabSorting.Services.StartupTrace.Enabled?StartupClock:0;
+            for(int i=0;i<items.Length;i++)
+            {
+                saveIndices.Add(items[i],i);cachedEntries[i]=CaptureEntry(items[i]);items[i].PersistenceChanged+=DirtySaveItem;
+                if(items[i].hitbox&&items[i].hitbox.attachedRigidbody&&!items[i].hitbox.attachedRigidbody.isKinematic)dynamicSaveItems.Add(items[i]);
+                if(staged&&StartupSliceExpired){LabSorting.Services.StartupTrace.AddWork("save_cache",work);yield return null;ResetStartupSlice();work=LabSorting.Services.StartupTrace.Enabled?StartupClock:0;}
+            }
+            LabSorting.Services.StartupTrace.AddWork("save_cache",work);
         }
         Entry CaptureEntry(SortItem item)
         {
@@ -61,7 +73,7 @@ namespace LabSorting.Sorting
         }
         public bool RequestSave(bool refreshAll=false)
         {
-            if(!persistence)return false;
+            if(!persistence||!Initialized)return false;
             long started=System.Diagnostics.Stopwatch.GetTimestamp();
             if(cachedSavePath==null||requestedSaveName!=saveName){cachedSavePath=SavePath;requestedSaveName=saveName;}
             string path=cachedSavePath;

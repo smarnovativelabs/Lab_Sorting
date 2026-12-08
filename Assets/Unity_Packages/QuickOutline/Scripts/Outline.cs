@@ -125,16 +125,25 @@ public class Outline : MonoBehaviour
 
     private void LateUpdate()
     {
+#if UNITY_EDITOR
+        if (refreshInspectorStyle)
+        {
+            refreshInspectorStyle = false;
+            ApplyVisibility();
+        }
+#endif
         // This component is disabled while a managed object has no request. Active outlines
         // only synchronize renderer visibility / skinned blend shapes, never mesh vertices.
         rendererBackend?.SyncVisibility();
     }
 
 #if UNITY_EDITOR
+    private volatile bool refreshInspectorStyle;
     private void OnValidate()
     {
         outlineWidth = Mathf.Clamp(outlineWidth, 0f, 10f);
-        if (Application.isPlaying) ApplyVisibility();
+        // Scene deserialization may validate on a worker. Enabled outlines update on the main thread.
+        refreshInspectorStyle = true;
     }
 #endif
 }

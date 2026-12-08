@@ -96,6 +96,17 @@ namespace LabSorting.Prototype
                 Check(!c.Busy&&s.Cash==paid,"Large cash delivered and confirmed");
                 if(debugFaults){yield return DebugPurchases(s,c,isolated);paid=s.Cash;}
                 s.Restore(initial);Check(s.Load()&&s.Cash==paid,"Both cash purchases survive disk reload");
+                if(!debugFaults)
+                {
+                    int pack=c.PackAmount(SupplyKind.Slot);
+                    var slots=s.Capture();slots.capacity=s.maxCapacity-pack+1;
+                    Check(s.Restore(slots)&&!c.CanBuy(SupplyKind.Slot)&&!c.Buy(SupplyKind.Slot)&&!c.Busy,"Oversize slot pack never opens checkout");
+                    slots.capacity=s.maxCapacity-pack;
+                    Check(s.Restore(slots)&&c.Buy(SupplyKind.Slot),"Full slot pack opens checkout when it fits exactly");
+                    yield return Respond(true);
+                    limit=Time.realtimeSinceStartup+10;while(c.Busy&&Time.realtimeSinceStartup<limit)yield return null;
+                    Check(!c.Busy&&s.capacity==s.maxCapacity&&s.Cash==paid&&s.Load()&&s.capacity==s.maxCapacity,"Paid slot pack reaches maximum and survives reload");
+                }
                 c.BuyRemoveAds();yield return Respond(true);yield return null;
                 Check(c.AdsRemoved,"Non-consumable remove ads delivered");
                 foreach(var suffix in new[]{"",".bak",".tmp"})if(File.Exists(CommerceEntitlements.PathName+suffix))File.Delete(CommerceEntitlements.PathName+suffix);

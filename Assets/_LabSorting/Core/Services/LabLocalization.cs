@@ -38,9 +38,11 @@ namespace LabSorting.Services
         static readonly Dictionary<string,string> replacements = new Dictionary<string,string>();
         static readonly Dictionary<string,string> cache = new Dictionary<string,string>();
         static readonly Dictionary<string,Font> fonts = new Dictionary<string,Font>();
+        static ResourceRequest startupFont;
+        static string startupFontName;
         int request; bool loading; Locale pendingLocale; Coroutine selection;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { owner=null;table=null;phrases=null;cache.Clear();replacements.Clear();fonts.Clear();Changed=null;Revision=0;Code="en"; }
+        static void ResetStatics() { owner=null;table=null;phrases=null;cache.Clear();replacements.Clear();fonts.Clear();startupFont=null;startupFontName=null;Changed=null;Revision=0;Code="en"; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Boot() { if(!owner)new GameObject("Lab Localization").AddComponent<LabLocalization>(); }
         void Awake() { if(owner&&owner!=this){Destroy(this);return;}owner=this;DontDestroyOnLoad(gameObject);UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded; }
@@ -130,10 +132,33 @@ namespace LabSorting.Services
             if(cache.Count>=1024)cache.Clear();cache[source]=value;return value;
         }
         public static string Key(string key,string fallback)=>table?.GetEntry(key)?.LocalizedValue??Text(fallback);
+        static string FontName(string code) => code=="ar"?"Arabic":code=="ja"?"Japanese":code=="ko"?"Korean":"Latin";
+
+        internal static void PreloadStartupFont()
+        {
+            var code=ResolveStartupCode(PlayerPrefs.GetString(PreferenceKey,""),Application.systemLanguage);
+            if(code=="en" || startupFont!=null)return;
+            var name=FontName(code);
+            if(fonts.ContainsKey(name))return;
+            startupFontName=name;
+            startupFont=Resources.LoadAsync<Font>("Localization/Fonts/"+name);
+        }
+
         public static Font FontFor(string code,Font original)
         {
-            if(code=="en")return original;string name=code=="ar"?"Arabic":code=="ja"?"Japanese":code=="ko"?"Korean":"Latin";
-            if(!fonts.TryGetValue(name,out var font))fonts[name]=font=Resources.Load<Font>("Localization/Fonts/"+name);return font?font:original;
+            if(code=="en")return original;
+            string name=FontName(code);
+            if(!fonts.TryGetValue(name,out var font))
+            {
+                if(startupFont!=null && name==startupFontName)
+                {
+                    font=startupFont.asset as Font;
+                    startupFont=null;
+                }
+                else font=Resources.Load<Font>("Localization/Fonts/"+name);
+                fonts[name]=font;
+            }
+            return font?font:original;
         }
         public static void NextLanguage(){if(Ready)Select(Codes[(Array.IndexOf(Codes,Code)+1)%Codes.Length]);}
         void OnDestroy(){if(owner!=this)return;LocalizationSettings.SelectedLocaleChanged-=Load;UnityEngine.SceneManagement.SceneManager.sceneLoaded-=SceneLoaded;owner=null;table=null;cache.Clear();}

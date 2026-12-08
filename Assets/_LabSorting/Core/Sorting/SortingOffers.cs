@@ -12,13 +12,24 @@ namespace LabSorting.Sorting
         HashSet<string> supplyReceipts=new HashSet<string>();
         public bool bundleEconomy;
         public event Action<SupplyKind,int> SupplyRewardPresented;
-        public int OfferAmount(SupplyKind kind)=>kind==SupplyKind.Search?5:kind==SupplyKind.Magnet?3:kind==SupplyKind.Slot?4:0;
-        public int OfferPrice(SupplyKind kind)=>kind==SupplyKind.Search?30:kind==SupplyKind.Magnet?90:kind==SupplyKind.Slot?150:0;
-        public bool CanBuyOffer(SupplyKind kind)=>OfferAmount(kind)>0&&Cash>=OfferPrice(kind)&&(kind!=SupplyKind.Slot||capacity+SlotCredits+OfferAmount(kind)<=maxCapacity);
+        const int SlotOfferSize=4;
+        const int SlotOfferCost=150;
+        public int RemainingSlotUpgrades=>Mathf.Max(0,maxCapacity-capacity-SlotCredits);
+        public int OfferAmount(SupplyKind kind)=>kind==SupplyKind.Search?5:kind==SupplyKind.Magnet?3:kind==SupplyKind.Slot?Mathf.Min(SlotOfferSize,RemainingSlotUpgrades):0;
+        public int OfferPrice(SupplyKind kind)=>kind==SupplyKind.Search?30:kind==SupplyKind.Magnet?90:kind==SupplyKind.Slot?Mathf.CeilToInt((float)SlotOfferCost*OfferAmount(kind)/SlotOfferSize):0;
+        public bool CanBuyOffer(SupplyKind kind)=>OfferAmount(kind)>0&&Cash>=OfferPrice(kind);
         public bool BuyOffer(SupplyKind kind)
         {
             if(!CanBuyOffer(kind))return false;
-            LabSorting.Services.LabTelemetry.Event("supply_cash_purchase",kind.ToString(),OfferAmount(kind));cash-=OfferPrice(kind);AddSupply(kind,OfferAmount(kind));Commit("Added "+OfferAmount(kind)+" "+kind);SaveTransaction();SupplyRewardPresented?.Invoke(kind,OfferAmount(kind));return true;
+            int amount=OfferAmount(kind);
+            int price=OfferPrice(kind);
+            LabSorting.Services.LabTelemetry.Event("supply_cash_purchase",kind.ToString(),amount);
+            cash-=price;
+            AddSupply(kind,amount);
+            Commit("Added "+amount+" "+kind);
+            SaveTransaction();
+            SupplyRewardPresented?.Invoke(kind,amount);
+            return true;
         }
         public int Owned(SupplyKind kind)=>kind==SupplyKind.Search?SearchCredits:kind==SupplyKind.Magnet?MagnetCredits:kind==SupplyKind.Slot?SlotCredits:Cash;
         public int SupplyPrice(SupplyKind kind)=>kind==SupplyKind.Search?searchCost:kind==SupplyKind.Magnet?magnetCost:kind==SupplyKind.Slot?UpgradeCost:0;

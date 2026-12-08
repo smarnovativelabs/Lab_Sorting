@@ -49,10 +49,10 @@ namespace LabSorting.UI
             {
                 // Own the input gate before loading finishes, so gameplay and the tour
                 // cannot begin while language selection is still being prepared.
-                bool wasBlocked=session.player.blocked&&!session.player.NetworkBlocked&&!session.player.TutorialBlocked;
+                bool wasBlocked=session.player.blocked&&!session.player.NetworkBlocked&&!session.player.TutorialBlocked&&!session.player.StartupBlocked;
                 var cursor=Cursor.lockState;bool visible=Cursor.visible;
                 session.player.SetBlocked(true);
-                while(!session.Initialized||!Services.LabLocalization.Ready||Services.LabLocalization.IsLoading||session.player.NetworkBlocked)yield return null;
+                while(!session.StartupReady||LoadingSceneFade.IsCovering||!Services.LabLocalization.Ready||Services.LabLocalization.IsLoading||session.player.NetworkBlocked)yield return null;
                 if(Services.LabLocalization.NeedsLanguageConfirmation)
                 {
                     Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
@@ -61,6 +61,7 @@ namespace LabSorting.UI
                 }
                 session.player.SetBlocked(wasBlocked);Cursor.lockState=cursor;Cursor.visible=visible;
             }
+            while(!session.StartupReady||LoadingSceneFade.IsCovering)yield return null;
             StartupReady=true;
             if(!autoTutorial)yield break;
             var guided=Guided;

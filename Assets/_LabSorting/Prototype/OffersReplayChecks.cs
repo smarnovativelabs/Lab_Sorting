@@ -14,9 +14,56 @@ namespace LabSorting.Prototype
     public static class OffersReplayChecks
     {
         static void Check(bool ok,string message){if(!ok)throw new Exception("OFFERS REPLAY: "+message);Debug.Log("OFFERS REPLAY PASS: "+message);}
+        static void CheckFinalSlotOffers(SortingSession s,SupplyPanel panel,DesignerMenus menus)
+        {
+            var data=s.Capture();
+            int[] prices={150,150,113,75,38,0};
+            int[] cashSlots={4,4,3,2,1,0};
+            int[] adSlots={2,2,2,2,1,0};
+            for(int i=0;i<prices.Length;i++)
+            {
+                data.capacity=55+i;
+                data.cash=prices[i];
+                Check(s.Restore(data),"Load capacity "+data.capacity);
+                Check(s.OfferAmount(SupplyKind.Slot)==cashSlots[i]&&s.OfferPrice(SupplyKind.Slot)==prices[i],"Cash quote at "+data.capacity);
+                Check(panel.commerce.AdAmount(SupplyKind.Slot)==adSlots[i],"Video quote at "+data.capacity);
+                Check(panel.commerce.PackAmount(SupplyKind.Slot)==5&&panel.commerce.SlotPackExceedsCapacity==(i>0),"Full paid pack fit at "+data.capacity);
+                if(i==5)
+                {
+                    Check(!s.BuyOffer(SupplyKind.Slot)&&!panel.commerce.Watch(SupplyKind.Slot)&&s.Cash==0&&s.capacity==60,"No transaction at maximum");
+                    panel.OpenSlots();
+                    Check(!panel.IsOpen&&!s.player.blocked,"Full capacity shows a notice and leaves controls available");
+                    continue;
+                }
+                if(i==4)
+                {
+                    panel.OpenSlots();
+                    Check(panel.title.text.Contains("59/60")&&panel.cashOfferDetails.text.Contains("$38")&&panel.adOfferDetails.text.Contains("+1"),"Final slot panel shows the actual quotes");
+                    panel.BuyCash();
+                    Check(!panel.IsOpen,"Buying the final slot dismisses the offers");
+                    menus.OpenStore();
+                    Check(!menus.purchases[5].interactable&&menus.prices[5].text=="Max capacity reached","Full paid pack explains its disabled state");
+                    menus.Close();
+                }
+                else Check(s.BuyOffer(SupplyKind.Slot),"Buy quoted slots at "+data.capacity);
+                Check(s.capacity==data.capacity+cashSlots[i]&&s.Cash==0,"Deliver quoted slots for exact cash");
+            }
+            data.capacity=59;data.cash=37;Check(s.Restore(data),"Load one-slot fixture");
+            Check(!s.BuyOffer(SupplyKind.Slot)&&s.Cash==37&&s.capacity==59,"Insufficient cash leaves the last slot available");
+            menus.OpenStore();
+            Check(!menus.purchases[5].interactable&&menus.prices[5].text=="Needs 5 free slots","Paid pack explains required room");
+            menus.Close();
+            Check(!s.GrantSupply(SupplyKind.Slot,5,"overflow"),"Oversize paid grant stays whole");
+            int reward=panel.commerce.AdAmount(SupplyKind.Slot);
+            Check(s.GrantSupply(SupplyKind.Slot,reward,"final-slot-ad")&&s.GrantSupply(SupplyKind.Slot,reward,"final-slot-ad")&&s.capacity==60&&s.Cash==37,"Last ad slot delivered exactly once");
+        }
         public static IEnumerator Run()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var initial=s.Capture();var oldName=s.saveName;bool persist=s.persistence;var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var p=hud.GetComponent<LabCompletionPanel>();var supply=hud.GetComponent<SupplyPanel>();var menus=hud.GetComponent<DesignerMenus>();bool auto=p.autoShow;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            float readyBy=Time.realtimeSinceStartup+30;
+            while((!s.Initialized||s.player.blocked||s.player.PickTutorialLocked)&&Time.realtimeSinceStartup<readyBy)yield return null;
+            Check(s.Initialized&&!s.player.blocked&&!s.player.PickTutorialLocked,"Player ready to open capacity offers");
+            var initial=s.Capture();var oldName=s.saveName;bool persist=s.persistence;var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var p=hud.GetComponent<LabCompletionPanel>();var supply=hud.GetComponent<SupplyPanel>();var menus=hud.GetComponent<DesignerMenus>();bool auto=p.autoShow;
             s.saveName="offers-replay-test-"+Guid.NewGuid().ToString("N")+".json";string path=s.SavePath;
             string entitlementFile=CommerceEntitlements.StorageFile;
             try
@@ -49,7 +96,9 @@ namespace LabSorting.Prototype
                 Check(s.BuyOffer(SupplyKind.Slot)&&s.capacity==14&&s.Cash==30,"150 cash adds four permanent slots immediately");
                 Check(s.GrantSupply(SupplyKind.Search,3,"test-search")&&s.GrantSupply(SupplyKind.Magnet,2,"test-magnet")&&s.GrantSupply(SupplyKind.Slot,2,"test-slots"),"Multi-use rewards delivered");
                 s.Save();Check(s.Load()&&s.capacity==16&&s.SearchCredits==13&&s.MagnetCredits==7&&s.Cash==30,"Disk reload preserves all economy fields");
-                var economy=s.Capture();var cap=s.Capture();cap.capacity=59;Check(s.Restore(cap)&&!s.BuyOffer(SupplyKind.Slot)&&!s.GrantSupply(SupplyKind.Slot,2,"overflow")&&s.capacity==59,"Offers reject overflow without partial charge");s.Restore(economy);
+                var economy=s.Capture();
+                CheckFinalSlotOffers(s,supply,menus);
+                s.Restore(economy);
                 foreach(var kind in new[]{SupplyKind.Search,SupplyKind.Magnet,SupplyKind.Slot}){supply.Open(kind);yield return new WaitForSecondsRealtime(.3f);Check(supply.cashButton.gameObject.activeInHierarchy&&supply.adButton.gameObject.activeInHierarchy&&!supply.storeButton.gameObject.activeSelf&&!supply.useButton.gameObject.activeSelf,"Exactly cash/ad choices for "+kind);SortingSmokeChecks.Capture(s,"Logs/NewOffer-"+kind+".png");supply.Close();}
                 var complete=s.Capture();var used=new HashSet<SortRack>();SortRack lastRack=null;SortItem last=null;
                 foreach(var group in s.items.GroupBy(i=>i.definition))

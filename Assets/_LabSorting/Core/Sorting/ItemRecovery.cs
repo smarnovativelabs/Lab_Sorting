@@ -27,7 +27,7 @@ namespace LabSorting.Sorting
         void ResetScan(){invalidSince.Clear();floatingSince.Clear();cursor=0;nextScan=0;}
         void Update()
         {
-            if(!automatic||!Configured||Time.unscaledTime<nextScan||session.items==null||session.items.Length==0)return;
+            if(!automatic||!Configured||!session.StartupFullyReady||Time.unscaledTime<nextScan||session.items==null||session.items.Length==0)return;
             nextScan=Time.unscaledTime+Mathf.Max(.1f,scanInterval);int recovered=0;
             for(int i=0;i<Mathf.Min(Mathf.Max(1,itemsPerScan),session.items.Length);i++)
             {

@@ -166,22 +166,51 @@ namespace LabSorting.Sorting
             if(!DropLandingPool.TryFlight(this,destination,done)){physicsLanding=false;transform.localScale=releaseScale;transform.rotation=releaseRotation;Travel(destination,Quaternion.identity,done,true);}
             PoseChanged();
         }
-        void Awake() { if(originalScale==Vector3.zero) originalScale=transform.localScale; if(visual){float radius=visual.bounds.extents.magnitude+Vector3.Distance(visual.bounds.center,transform.position);carryLimit=Mathf.Min(1,.16f/Mathf.Max(.001f,radius));} DisableShadows(); ApplyItemLayer(); }
+        void Awake() { if(originalScale==Vector3.zero) originalScale=transform.localScale; }
+        bool startupInitialized,startupHidden,startupForceOff;
+        internal SortingSession startupOwner;
+        public bool StartupInitialized=>startupInitialized;
+        internal void DeferStartup(SortingSession owner)
+        {
+            startupOwner=owner;if(startupInitialized||startupHidden||!visual)return;
+            startupForceOff=visual.forceRenderingOff;visual.forceRenderingOff=true;startupHidden=true;
+        }
+        internal void ReleaseStartupVisibility(){if(startupHidden&&visual)visual.forceRenderingOff=startupForceOff;startupHidden=false;}
+        public void InitializeStartup(){if(startupOwner)startupOwner.PrepareStartupItem(this);else InitializeStartupCore();}
+        internal void InitializeStartupCore()
+        {
+            if(startupInitialized)return;
+            if(originalScale==Vector3.zero)originalScale=transform.localScale;
+            if(visual)
+            {
+                // Deferred setup may run after ground sizing or save restore. Measure the original
+                // model without touching its current pose, collider, rack slot or carried scale.
+                var scale=transform.localScale;
+                var ratio=new Vector3(scale.x!=0?originalScale.x/scale.x:1,scale.y!=0?originalScale.y/scale.y:1,scale.z!=0?originalScale.z/scale.z:1);
+                var matrix=transform.localToWorldMatrix*Matrix4x4.Scale(ratio)*transform.worldToLocalMatrix*visual.transform.localToWorldMatrix;
+                var local=visual.localBounds;var bounds=new Bounds(matrix.MultiplyPoint3x4(local.center),Vector3.zero);
+                for(int i=0;i<8;i++)bounds.Encapsulate(matrix.MultiplyPoint3x4(local.center+Vector3.Scale(local.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1))));
+                float radius=bounds.extents.magnitude+Vector3.Distance(bounds.center,transform.position);
+                carryLimit=Mathf.Min(1,.16f/Mathf.Max(.001f,radius));
+            }
+            DisableShadows();ApplyItemLayer();startupInitialized=true;ReleaseStartupVisibility();
+        }
         public void ApplyItemLayer()
         {
             int layer=LayerMask.NameToLayer("SortingItem");if(layer<0)return;
-            foreach(var child in GetComponentsInChildren<Transform>(true))child.gameObject.layer=layer;
+            foreach(var child in GetComponentsInChildren<Transform>(true))if(child.gameObject.layer!=layer)child.gameObject.layer=layer;
         }
-        public void DisableShadows(){foreach(var renderer in GetComponentsInChildren<Renderer>(true)){renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;}}
+        public void DisableShadows(){foreach(var renderer in GetComponentsInChildren<Renderer>(true)){if(renderer.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off)renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;if(renderer.receiveShadows)renderer.receiveShadows=false;}}
         public static readonly Color HoverColor=new Color(1f,.18f,.77f);
         public static readonly Color HoverLabelColor=new Color(1f,.5f,.88f);
-        public void Highlight(bool value) { if(hovered==value){if(!value)ItemHoverPresentation.Hide(this);return;}hovered=value;if(value)ItemHoverPresentation.Show(this);else ItemHoverPresentation.Hide(this);ApplyHighlight();VisualChanged?.Invoke(); }
+        public void Highlight(bool value) { if(value)InitializeStartup();if(hovered==value){if(!value)ItemHoverPresentation.Hide(this);return;}hovered=value;if(value)ItemHoverPresentation.Show(this);else ItemHoverPresentation.Hide(this);ApplyHighlight();VisualChanged?.Invoke(); }
         internal void RefreshHoverPresentation(){ApplyHighlight();VisualChanged?.Invoke();}
         Tween searchPresentation;
         float searchLift;
         public void SetSearchHighlight(bool value)
         {
             value=value&&location==ItemLocation.Loose&&!Moving;
+            if(value)InitializeStartup();
             if(searched==value)return;
             searchPresentation?.Kill();searched=value;
             if(value)
@@ -210,7 +239,7 @@ namespace LabSorting.Sorting
             outline.enabled=!ItemHoverPresentation.IsShowing(this)&&(heldPresentation||hovered||searched||IsShining);
         }
         public void Snap(Vector3 position, Quaternion rotation, Transform parent=null)
-        { NaturalItemSettling.Suspend(this);SetSearchHighlight(false);StopCompletionFloat();ClearShine();selectionPresentation?.Kill();DropLandingPool.Stop(this,false);physicsLanding=false;motion?.Kill(); transform.SetParent(parent,true); transform.SetPositionAndRotation(position,rotation); transform.localScale=parent?originalScale*CarryScale:RestScale; hitbox.enabled=location!=ItemLocation.Hand;PoseChanged(); }
+        { if(location==ItemLocation.Hand)InitializeStartup();NaturalItemSettling.Suspend(this);SetSearchHighlight(false);StopCompletionFloat();ClearShine();selectionPresentation?.Kill();DropLandingPool.Stop(this,false);physicsLanding=false;motion?.Kill(); transform.SetParent(parent,true); transform.SetPositionAndRotation(position,rotation); transform.localScale=parent?originalScale*CarryScale:RestScale; hitbox.enabled=location!=ItemLocation.Hand;PoseChanged(); }
         public void PlaceOnRack(Pose pose,Transform socket,float delay,System.Action arrived)
         {
             ClearShine();selectionPresentation?.Kill();motion?.Kill();Highlight(false);hitbox.enabled=false;

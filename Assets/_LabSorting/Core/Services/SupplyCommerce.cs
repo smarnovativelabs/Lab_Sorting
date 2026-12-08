@@ -78,9 +78,16 @@ namespace LabSorting.Services
         public bool RewardReady=>initializedAds&&consent&&consent.CanRequestAds&&!busy&&MaxSdk.IsRewardedAdReady(settings.RewardedId);
         public string ProductId(SupplyKind kind)=>!settings?"":kind==SupplyKind.Search?settings.searchPackProductId:kind==SupplyKind.Magnet?settings.magnetPackProductId:kind==SupplyKind.Slot?settings.slotPackProductId:settings.smallCashProductId;
         public int PackAmount(SupplyKind kind)=>!settings?0:kind==SupplyKind.Search?settings.searchPackAmount:kind==SupplyKind.Magnet?settings.magnetPackAmount:kind==SupplyKind.Slot?settings.slotPackAmount:settings.smallCashAmount;
-        public int AdAmount(SupplyKind kind)=>!settings?0:kind==SupplyKind.Search?settings.rewardedSearchAmount:kind==SupplyKind.Magnet?settings.rewardedMagnetAmount:kind==SupplyKind.Slot?settings.rewardedSlotAmount:settings.rewardedCashAmount;
+        public int AdAmount(SupplyKind kind)
+        {
+            if(!settings)return 0;
+            if(kind==SupplyKind.Slot)return session?Mathf.Min(settings.rewardedSlotAmount,session.RemainingSlotUpgrades):0;
+            return kind==SupplyKind.Search?settings.rewardedSearchAmount:kind==SupplyKind.Magnet?settings.rewardedMagnetAmount:settings.rewardedCashAmount;
+        }
+        public bool SlotPackExceedsCapacity=>session&&session.RemainingSlotUpgrades<PackAmount(SupplyKind.Slot);
+        public string SlotPackCapacityMessage=>session.RemainingSlotUpgrades==0?"Max capacity reached":"Needs "+PackAmount(SupplyKind.Slot)+" free slots";
         public string Price(SupplyKind kind){var p=store?.GetProductById(ProductId(kind));return p!=null&&p.availableToPurchase?p.metadata.localizedPriceString:null;}
-        public bool CanBuy(SupplyKind kind)=>!busy&&session&&session.Initialized&&session.persistence&&Price(kind)!=null&&ReceiptValidationConfigured&&(kind!=SupplyKind.Slot||PackAmount(kind)<=session.maxCapacity-session.capacity-session.SlotCredits);
+        public bool CanBuy(SupplyKind kind)=>!busy&&session&&session.Initialized&&session.persistence&&Price(kind)!=null&&ReceiptValidationConfigured&&(kind!=SupplyKind.Slot||!SlotPackExceedsCapacity);
         public string LargeCashPrice(){var p=settings?store?.GetProductById(settings.largeCashProductId):null;return p!=null&&p.availableToPurchase?p.metadata.localizedPriceString:null;}
         public bool CanBuyLargeCash=>!busy&&session&&session.Initialized&&session.persistence&&LargeCashPrice()!=null&&ReceiptValidationConfigured;
         public bool BuyLargeCash(){if(!CanBuyLargeCash){Status="Store unavailable. Please try later.";return false;}BeginPurchase();try{store.PurchaseProduct(settings.largeCashProductId);return true;}catch(Exception){busy=false;Status="Store unavailable.";return false;}}
@@ -209,8 +216,9 @@ namespace LabSorting.Services
         }
         public bool Watch(SupplyKind kind)
         {
-            if(!session||!session.Initialized||!session.persistence||!RewardReady||kind==SupplyKind.Slot&&AdAmount(kind)>session.maxCapacity-session.capacity-session.SlotCredits){Status="No video available or capacity is full.";return false;}
-            purchaseRequested=false;rewardGranted=false;rewardKind=kind;rewardAmount=AdAmount(kind);rewardToken="ad:"+Guid.NewGuid().ToString("N");Status="Preparing video...";
+            int amount=AdAmount(kind);
+            if(!session||!session.Initialized||!session.persistence||!RewardReady||amount<=0){Status="No video available or capacity is full.";return false;}
+            purchaseRequested=false;rewardGranted=false;rewardKind=kind;rewardAmount=amount;rewardToken="ad:"+Guid.NewGuid().ToString("N");Status="Preparing video...";
             return BeginAdCountdown(true);
         }
         // Start the first wait only once the SDK is ready: 85 seconds plus the 5-second warning by default.

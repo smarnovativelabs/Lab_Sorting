@@ -37,7 +37,7 @@ namespace LabSorting.UI
         {
             if(string.IsNullOrEmpty(text))return 0;
             if(text.IndexOf("save",StringComparison.OrdinalIgnoreCase)>=0)return 3;
-            if(error||text.IndexOf("purchase",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("received",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("reward",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("complete",StringComparison.OrdinalIgnoreCase)>=0)return 2;
+            if(error||text.StartsWith("Max capacity reached",StringComparison.OrdinalIgnoreCase)||text.IndexOf("purchase",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("received",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("reward",StringComparison.OrdinalIgnoreCase)>=0||text.IndexOf("complete",StringComparison.OrdinalIgnoreCase)>=0)return 2;
             return 0;
         }
     }

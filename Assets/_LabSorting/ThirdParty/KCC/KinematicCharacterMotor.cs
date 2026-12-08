@@ -545,10 +545,14 @@ namespace KinematicCharacterController
             ValidateData();
         }
 
-        private void OnValidate()
+#if UNITY_EDITOR
+        private async void OnValidate()
         {
-            ValidateData();
+            // Async scene loading can deserialize the motor on a worker. Collider access requires the main thread.
+            await UnityEngine.Awaitable.MainThreadAsync();
+            if (this) ValidateData();
         }
+#endif
 
         [ContextMenu("Remove Component")]
         private void HandleRemoveComponent()

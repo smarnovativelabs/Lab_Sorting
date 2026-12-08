@@ -19,6 +19,9 @@ namespace LabSorting.Prototype
         public static IEnumerator Run()
         {
             var c=LabServiceRoot.Instance.commerce;var s=c.session;var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var menus=hud.GetComponent<DesignerMenus>();var panel=hud.GetComponent<SupplyPanel>();
+            float readyBy=Time.realtimeSinceStartup+30;
+            while((!s.Initialized||s.player.blocked||s.player.PickTutorialLocked)&&Time.realtimeSinceStartup<readyBy)yield return null;
+            Check(s.Initialized&&!s.player.blocked&&!s.player.PickTutorialLocked,"Player ready to open reward offers");
             var initial=s.Capture();bool persistence=s.persistence;string name=s.saveName;float clock=Time.timeScale;
             s.saveName="reward-return-test-"+Guid.NewGuid().ToString("N")+".json";string path=s.SavePath;s.persistence=true;
             string id=c.settings.androidRewardedId;
@@ -27,6 +30,12 @@ namespace LabSorting.Prototype
                 Check(DesignerCatalog.Complete(s),"Production item count is exercised: "+DesignerCatalog.Describe(s));
                 foreach(SupplyKind kind in new[]{SupplyKind.Cash,SupplyKind.Search,SupplyKind.Magnet,SupplyKind.Slot})
                 {
+                    if(kind==SupplyKind.Slot)
+                    {
+                        var lastSlot=s.Capture();
+                        lastSlot.capacity=s.maxCapacity-1;
+                        Check(s.Restore(lastSlot)&&c.AdAmount(kind)==1,"One remaining slot quotes a single video reward");
+                    }
                     if(kind==SupplyKind.Cash)menus.OpenStore();else panel.Open(kind);
                     yield return new WaitForSecondsRealtime(.3f);
                     int before=Owned(s,kind),amount=c.AdAmount(kind);string token="ad:test-"+Guid.NewGuid().ToString("N");
@@ -39,7 +48,8 @@ namespace LabSorting.Prototype
                     c.SendMessage("OnApplicationPause",false);c.SendMessage("OnApplicationFocus",true);s.player.SendMessage("OnApplicationFocus",true);
                     yield return new WaitForSecondsRealtime(2.3f);
                     Check(!c.Busy&&Owned(s,kind)==before+amount,"Paused-clock return grants exactly one "+kind+" reward");
-                    Check(s.player.blocked&&s.player.Move==Vector2.zero,"Return keeps original offer/store modal and clears stale movement");
+                    if(kind==SupplyKind.Slot)Check(!panel.IsOpen&&!s.player.blocked&&s.capacity==s.maxCapacity,"Final video returns to gameplay at maximum capacity");
+                    else Check(s.player.blocked&&s.player.Move==Vector2.zero,"Return keeps original offer/store modal and clears stale movement");
                     Check(s.Load()&&Owned(s,kind)==before+amount,"Reward survives disk reload: "+kind);
                     Check(s.GrantSupply(kind,amount,token)&&Owned(s,kind)==before+amount,"Receipt remains deduplicated after reload");
                     if(menus.IsOpen)menus.Close();if(panel.IsOpen)panel.Close();Check(!s.player.blocked,"Closing returned panel releases gameplay");

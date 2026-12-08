@@ -1,28 +1,80 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using LabSorting.Sorting;
+using LabSorting.Services;
 namespace LabSorting.UI
 {
+    // Retain the authored boot canvas across scene activation; never introduce a second loading design.
     public sealed class LoadingSceneFade:MonoBehaviour
     {
+        static LoadingSceneFade instance;
+        static double began;
+        static bool timing;
+        public const float TargetSeconds=4f;
+        public static bool IsCovering=>instance;
+        public static double ElapsedMilliseconds=>timing?(Time.realtimeSinceStartupAsDouble-began)*1000:0;
+        public static double LastLoadingMilliseconds {get;private set;}
+        public static double LastControlsReadyMilliseconds {get;private set;}
         CanvasGroup group;
-        public static IEnumerator Cover()
+        LabStartup boot;
+        SortingSession session;
+        bool revealing;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetRuntime(){instance=null;began=0;timing=false;LastLoadingMilliseconds=LastControlsReadyMilliseconds=0;}
+        public static void BeginLoading(){began=Time.realtimeSinceStartupAsDouble;timing=true;LastLoadingMilliseconds=LastControlsReadyMilliseconds=0;StartupTrace.Begin();}
+        public static void RecordControlsReady()
         {
-            var go=new GameObject("Loading Scene Fade",typeof(Canvas),typeof(CanvasGroup),typeof(GraphicRaycaster),typeof(LoadingSceneFade));DontDestroyOnLoad(go);
-            var canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=2000;
-            var image=new GameObject("Black",typeof(RectTransform),typeof(Image));image.transform.SetParent(go.transform,false);var rect=(RectTransform)image.transform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;image.GetComponent<Image>().color=Color.black;
-            var fade=go.GetComponent<LoadingSceneFade>();fade.group=go.GetComponent<CanvasGroup>();fade.group.alpha=0;
-            SceneManager.sceneLoaded+=fade.Loaded;
-            for(float t=0;t<.18f;t+=Time.unscaledDeltaTime){fade.group.alpha=t/.18f;yield return null;}fade.group.alpha=1;
+            if(!timing||IsCovering||LastControlsReadyMilliseconds>0)return;
+            LastControlsReadyMilliseconds=ElapsedMilliseconds;
+            StartupTrace.Mark("controls.ready");
+            Debug.Log($"Lab controls ready from boot: {LastControlsReadyMilliseconds:F0} ms (includes connection/language/intro waits)");
         }
-        void Loaded(Scene scene,LoadSceneMode mode){SceneManager.sceneLoaded-=Loaded;StartCoroutine(Reveal());}
+        public static void Preserve(LabStartup startup)
+        {
+            if(instance)return;
+            var canvas=startup.loadingLabel?startup.loadingLabel.GetComponentInParent<Canvas>():null;
+            if(!canvas)return;
+            canvas=canvas.rootCanvas;
+            DontDestroyOnLoad(canvas.transform.root.gameObject);
+            DontDestroyOnLoad(startup.transform.root.gameObject);
+            instance=canvas.gameObject.AddComponent<LoadingSceneFade>();instance.boot=startup;
+            instance.group=canvas.GetComponent<CanvasGroup>();if(!instance.group)instance.group=canvas.gameObject.AddComponent<CanvasGroup>();
+            instance.group.alpha=1;instance.group.blocksRaycasts=true;canvas.sortingOrder=2000;
+            if(!canvas.GetComponent<GraphicRaycaster>())canvas.gameObject.AddComponent<GraphicRaycaster>();
+        }
+        public static void EnsureForGameplay(SortingSession session)
+        {
+            if(!instance)
+            {
+                // Direct gameplay entry is an Editor/test path, with no boot artwork to replace.
+                BeginLoading();instance=new GameObject("Startup readiness").AddComponent<LoadingSceneFade>();
+            }
+            var fade=instance;fade.session=session;
+            if(fade.boot){var listener=fade.boot.GetComponent<AudioListener>();if(listener)listener.enabled=false;}
+            if(!fade.revealing){fade.revealing=true;fade.StartCoroutine(fade.Reveal());}
+        }
+        void Update()
+        {
+            if(!session||!boot)return;
+            boot.SetLoadingProgress(.8f+.2f*session.StartupProgress);
+            if(boot.loadingLabel)boot.loadingLabel.text="Loading lab… "+Mathf.RoundToInt((.8f+.2f*session.StartupProgress)*100)+"%";
+        }
         IEnumerator Reveal()
         {
-            yield return null;yield return null;
-            // Keep the cover up while ItemBatchRenderer warms shaders and meshes off-screen (a few frames, capped).
-            for(float waited=0;LabSorting.Sorting.ItemBatchRenderer.WarmingUp&&waited<2f;waited+=Time.unscaledDeltaTime)yield return null;
-            for(float t=0;t<.22f;t+=Time.unscaledDeltaTime){group.alpha=1-t/.22f;yield return null;}Destroy(gameObject);}
-        void OnDestroy(){SceneManager.sceneLoaded-=Loaded;}
+            while(session&&!session.StartupReady)yield return null;
+            if(!session){Cleanup();yield break;}
+            StartupTrace.Mark("fade.begin");
+            if(boot)boot.SetLoadingProgress(1);
+            // The renderer already rendered under this canvas during warmup. No extra hold or black transition.
+            if(group)for(float t=0;t<.12f;t+=Time.unscaledDeltaTime){group.alpha=1-t/.12f;yield return null;}
+            LastLoadingMilliseconds=ElapsedMilliseconds;
+            StartupTrace.Mark("loading.hidden");
+            session.player.SetStartupBlocked(false);
+            Debug.Log($"Lab loading visible from boot: {LastLoadingMilliseconds:F0} ms");
+            Cleanup();
+        }
+        void Cleanup(){if(boot&&boot.gameObject!=gameObject)Destroy(boot.gameObject);Destroy(gameObject);}
+        void OnDestroy(){if(instance==this)instance=null;}
     }
 }

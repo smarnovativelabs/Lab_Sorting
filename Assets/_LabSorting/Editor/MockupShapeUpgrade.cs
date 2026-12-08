@@ -56,7 +56,7 @@ namespace LabSorting.Editor
             Art(scroll.verticalScrollbar.transform,scrollTrack,true,scrollTrack.rect.width/12);Art(scroll.verticalScrollbar.handleRect,scrollHandle,true,scrollHandle.rect.width/12);
             foreach(var button in hud.inventoryButtons)button.image.pixelsPerUnitMultiplier=1.4f;
             var tutorial=hud.GetComponent<GuidedTutorial>();var tutorialImage=tutorial.bubble.GetComponent<UnityEngine.UI.Image>();float th=440*tutorialImage.sprite.rect.height/tutorialImage.sprite.rect.width;Pos(tutorial.bubble,new Vector2(1,1),new Vector2(-254,-185),new Vector2(440,th));
-            Pos(tutorial.message.rectTransform,new Vector2(.5f,.5f),new Vector2(-64,-10),new Vector2(270,64));Pos(tutorial.stepLabel.rectTransform,Vector2.one*.5f,new Vector2(-25,54),new Vector2(210,25));tutorial.message.resizeTextMinSize=16;tutorial.message.resizeTextMaxSize=20;
+            Pos(tutorial.message.rectTransform,new Vector2(.5f,.5f),new Vector2(-64,-10),new Vector2(270,64));Pos(tutorial.stepLabel.rectTransform,Vector2.one*.5f,new Vector2(-25,61),new Vector2(210,25));tutorial.message.resizeTextMinSize=16;tutorial.message.resizeTextMaxSize=20;
             tutorial.stepLabel.font=headingFont;tutorial.stepLabel.alignment=TextAnchor.MiddleCenter;tutorial.stepLabel.color=Color.white;tutorial.stepLabel.resizeTextMaxSize=22;
             var rewards=hud.GetComponent<SortingRewardsHUD>();var old=safe.Find("DesignerTitle_"+rewards.milestone.name);if(old)old.gameObject.SetActive(false);
             var task=Rect("MockupTaskCard",safe,new Vector2(440,th));Pos(task,new Vector2(1,1),new Vector2(-254,-185),new Vector2(440,th));Skin(task,"doctor");

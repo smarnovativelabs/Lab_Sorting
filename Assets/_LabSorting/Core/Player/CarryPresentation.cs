@@ -29,6 +29,9 @@ namespace LabSorting.Player
         void EnsureOverlay()
         {
             if(heldCamera||!view)return;
+            // Startup temporarily suppresses the world camera. Never cache that temporary
+            // zero mask: hiding the hand for the tour would otherwise restore a blank world.
+            if(session&&!session.StartupReady)return;
             heldLayer=LayerMask.NameToLayer("HeldItem");if(heldLayer<0)return;
             var data=view.GetUniversalAdditionalCameraData();
             if(data.renderType!=CameraRenderType.Base||data.cameraStack==null)return;

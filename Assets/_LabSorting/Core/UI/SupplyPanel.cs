@@ -47,8 +47,7 @@ namespace LabSorting.UI
             if(!IsOpen||commerce.Busy)return;
             status.text="";
             if(kind==SupplyKind.Cash){commerce.BuyLargeCash();Refresh();return;}
-            int amount=twoOfferLayout?session.OfferAmount(kind):1;
-            if(kind==SupplyKind.Slot&&session.capacity+session.SlotCredits+amount>session.maxCapacity){Result("Maximum capacity reached");return;}
+            if(kind==SupplyKind.Slot&&session.RemainingSlotUpgrades==0){Result("Max capacity reached");return;}
             int price=twoOfferLayout?session.OfferPrice(kind):session.SupplyPrice(kind);
             if(session.Cash<price)
             {
@@ -74,8 +73,9 @@ namespace LabSorting.UI
             bool cap=kind==SupplyKind.Slot&&session.capacity>=session.maxCapacity;
             cashButton.gameObject.SetActive(true);cashLabel.text="BUY 1\n$"+session.SupplyPrice(kind);cashButton.interactable=!commerce.Busy&&!cap&&(kind!=SupplyKind.Slot||session.capacity+session.SlotCredits<session.maxCapacity);
             if(kind==SupplyKind.Cash){cashLabel.text="BIG PACK +"+(commerce.settings?commerce.settings.largeCashAmount:0)+"\n"+(commerce.LargeCashPrice()??"Unavailable");cashButton.interactable=commerce.CanBuyLargeCash;}
-            adLabel.text="WATCH AD\n+"+commerce.AdAmount(kind)+" "+kind;adButton.interactable=!commerce.Busy&&!cap&&commerce.RewardReady&&(kind!=SupplyKind.Slot||session.capacity+session.SlotCredits+commerce.AdAmount(kind)<=session.maxCapacity);
-            storeLabel.text="PACK +"+commerce.PackAmount(kind)+"\n"+(commerce.Price(kind)??"Unavailable");storeButton.interactable=!cap&&commerce.CanBuy(kind);
+            int adAmount=commerce.AdAmount(kind);
+            adLabel.text="WATCH AD\n+"+adAmount+" "+kind;adButton.interactable=commerce.RewardReady&&adAmount>0;
+            storeLabel.text="PACK +"+commerce.PackAmount(kind)+"\n"+(kind==SupplyKind.Slot&&commerce.SlotPackExceedsCapacity?commerce.SlotPackCapacityMessage:commerce.Price(kind)??"Unavailable");storeButton.interactable=!cap&&commerce.CanBuy(kind);
             useButton.gameObject.SetActive(kind!=SupplyKind.Cash);useLabel.text=cap?"MAX CAPACITY":session.Owned(kind)>0?"USE 1":"USE FOR $"+session.SupplyPrice(kind);
             bool usable=kind==SupplyKind.Slot||session.Active&&!session.Active.Moving;
             if(kind==SupplyKind.Magnet)usable&=session.carried.Count<session.capacity&&session.MagnetSeconds<=0;
@@ -86,16 +86,33 @@ namespace LabSorting.UI
         void RefreshOffers()
         {
             string noun=kind==SupplyKind.Slot?"permanent slots":kind==SupplyKind.Search?"search uses":"magnet uses";
-            title.text=kind==SupplyKind.Slot?"CARRY CAPACITY":kind==SupplyKind.Search?"SEARCH COUNT":"MAGNET COUNT";
+            bool slots=kind==SupplyKind.Slot;
+            bool full=slots&&session.RemainingSlotUpgrades==0;
+            title.text=slots?"CAPACITY "+session.capacity+"/"+session.maxCapacity:kind==SupplyKind.Search?"SEARCH COUNT":"MAGNET COUNT";
+            cashOfferDetails.transform.parent.gameObject.SetActive(!full);
+            adOfferDetails.transform.parent.gameObject.SetActive(!full);
+            storeButton.gameObject.SetActive(false);useButton.gameObject.SetActive(false);
+            closeButton.interactable=!commerce.Busy||commerce.CanClosePurchaseUI;
+            if(full)
+            {
+                string message="Max capacity reached ("+session.capacity+"/"+session.maxCapacity+")";
+                status.text=message;
+                if(!commerce.Busy)
+                {
+                    if(!presentation)presentation=FindFirstObjectByType<ServicePresentation>();
+                    if(presentation){Close();presentation.ShowToast(message);}
+                }
+                return;
+            }
             description.text=kind==SupplyKind.Slot?"Increase your permanent carry capacity.":"Choose how to get more "+noun+".";
             owned.text=kind==SupplyKind.Slot?"Capacity "+session.capacity+" / "+session.maxCapacity:"Uses owned: "+session.Owned(kind)+"   |   Cash "+session.Cash;
-            cashOfferDetails.text="Cash Offer\n$"+session.OfferPrice(kind)+"  →  +"+session.OfferAmount(kind)+"\n"+noun;
-            adOfferDetails.text="Ad Offer\n1 video  →  +"+commerce.AdAmount(kind)+"\n"+noun;
+            int cashAmount=session.OfferAmount(kind),adAmount=commerce.AdAmount(kind);
+            cashOfferDetails.text="Cash Offer\n$"+session.OfferPrice(kind)+"  →  +"+cashAmount+"\n"+(slots&&cashAmount==1?"permanent slot":noun);
+            adOfferDetails.text="Ad Offer\n1 video  →  +"+adAmount+"\n"+(slots&&adAmount==1?"permanent slot":noun);
             var sprite=kind==SupplyKind.Search?searchSprite:kind==SupplyKind.Magnet?magnetSprite:slotSprite;cashRewardIcon.sprite=adRewardIcon.sprite=sprite;
             cashLabel.text="USE CASH";adLabel.text="WATCH AD";
-            cashButton.gameObject.SetActive(true);cashButton.interactable=!commerce.Busy&&(kind!=SupplyKind.Slot||session.capacity+session.SlotCredits+session.OfferAmount(kind)<=session.maxCapacity);
-            adButton.interactable=!commerce.Busy&&commerce.RewardReady&&(kind!=SupplyKind.Slot||session.capacity+session.SlotCredits+commerce.AdAmount(kind)<=session.maxCapacity);
-            storeButton.gameObject.SetActive(false);useButton.gameObject.SetActive(false);closeButton.interactable=!commerce.Busy||commerce.CanClosePurchaseUI;
+            cashButton.gameObject.SetActive(true);cashButton.interactable=!commerce.Busy&&cashAmount>0;
+            adButton.interactable=commerce.RewardReady&&adAmount>0;
             status.text=commerce.Busy?commerce.Status:"";
         }
         void OnDisable(){if(IsOpen){root.SetActive(false);session.player.SetBlocked(previousBlocked);Cursor.lockState=cursor;Cursor.visible=cursorVisible;}}

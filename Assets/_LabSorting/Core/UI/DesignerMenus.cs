@@ -75,6 +75,7 @@ namespace LabSorting.UI
             if(!c.Busy){busyProduct=-1;busyAd=false;}
             if(cashAdButton){cashAdButton.interactable=c.RewardReady;cashAdLabel.text=busyAd&&c.Busy&&!string.IsNullOrEmpty(c.Status)?c.Status.ToUpperInvariant():"WATCH AD  +"+UIFormat.Count(c.AdAmount(SupplyKind.Cash))+" CASH";}
             string[] values={c.AdsRemoved?"ADS REMOVED":c.RemoveAdsPrice,c.Price(SupplyKind.Cash),c.LargeCashPrice(),c.Price(SupplyKind.Magnet),c.Price(SupplyKind.Search),c.Price(SupplyKind.Slot)};
+            if(c.SlotPackExceedsCapacity)values[5]=c.SlotPackCapacityMessage;
             bool[] ready={!c.AdsRemoved&&!c.Busy&&c.RemoveAdsPrice!=null,c.CanBuy(SupplyKind.Cash),c.CanBuyLargeCash,c.CanBuy(SupplyKind.Magnet),c.CanBuy(SupplyKind.Search),c.CanBuy(SupplyKind.Slot)};
             for(int i=0;i<prices.Length;i++){prices[i].text=c.Busy&&i==busyProduct?"...":values[i]??"Unavailable";purchases[i].interactable=ready[i];}
             if(amountValues!=null&&amountUnits!=null&&c.settings)

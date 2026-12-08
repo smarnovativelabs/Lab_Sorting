@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using LabSorting.Services;
 namespace LabSorting.Sorting
 {
     // Optional visual-only optimization. IDs, colliders, inventory and persistence stay authoritative.
@@ -55,6 +56,7 @@ namespace LabSorting.Sorting
             return true;
         }
         readonly List<Source> sources=new List<Source>();
+        readonly HashSet<SortItem> registeredItems=new HashSet<SortItem>();
         readonly HashSet<Source> changedSources=new HashSet<Source>();
         readonly HashSet<Group> changedGroups=new HashSet<Group>();
         public int LastUpdatedSources {get;private set;}
@@ -65,20 +67,38 @@ namespace LabSorting.Sorting
         SortItem[] registered;
         bool dirty=true;
         public void MarkDirty(){dirty=true;}
+        public bool StartupPrepared {get;private set;}
+        bool preparing=true;
         public void Rebuild()
         {
-            Release();if(!session||session.items==null)return;registered=session.items;
-            var lodMap=Resources.Load<ItemMeshLodMap>("ItemMeshLodMap");farMeshes=lodMap?lodMap.Build():null;midMeshes=lodMap?lodMap.BuildMid():null;
-            if(!SystemInfo.supportsInstancing||registered.Length<minimumItems)return;
+            var routine=RebuildRoutine(false);while(routine.MoveNext()){}
+        }
+        IEnumerator RebuildRoutine(bool staged)
+        {
+            var preload=ItemMeshLodMap.Pending;
+            if(staged && preload!=null && !preload.isDone)yield return preload;
+            double work=StartupTrace.Enabled?StartupTrace.Clock:0;
+            Release();if(!session||session.items==null)yield break;registered=session.items;
+            var lodMap=ItemMeshLodMap.GetForRendering();farMeshes=lodMap?lodMap.Build():null;midMeshes=lodMap?lodMap.BuildMid():null;
+            if(!SystemInfo.supportsInstancing||registered.Length<minimumItems)yield break;
+            double slice=Time.realtimeSinceStartupAsDouble;
             foreach(var item in registered)
             {
-                if(!item||!item.visual)continue;var renderer=item.visual as MeshRenderer;var filter=renderer?renderer.GetComponent<MeshFilter>():null;
-                if(item.hitbox&&item.hitbox.attachedRigidbody&&!item.hitbox.attachedRigidbody.isKinematic)continue;
-                if(!renderer||!filter||!filter.sharedMesh||filter.sharedMesh.subMeshCount!=1||renderer.lightmapIndex>=0||renderer.GetComponentInParent<LODGroup>()||renderer.HasPropertyBlock())continue;
-                var shared=renderer.sharedMaterials;if(shared.Length!=1||!shared[0]||shared[0].renderQueue>2500||!shared[0].HasProperty("_BaseColor"))continue;
-                if(shared[0].shader.name!="Universal Render Pipeline/Unlit"&&shared[0].shader.name!="Universal Render Pipeline/Lit")continue;
-                if(renderer.probeAnchor||renderer.lightProbeUsage==LightProbeUsage.UseProxyVolume||renderer.lightProbeUsage==LightProbeUsage.CustomProvided)continue;
-                if(shared[0].shader.name.EndsWith("/Lit")&&renderer.reflectionProbeUsage!=ReflectionProbeUsage.Off)continue;
+                if(staged&&(Time.realtimeSinceStartupAsDouble-slice)*1000>=Mathf.Max(.25f,session.startupSliceMilliseconds)){StartupTrace.AddWork("batches",work);yield return null;slice=Time.realtimeSinceStartupAsDouble;work=StartupTrace.Enabled?StartupTrace.Clock:0;}
+                RegisterReadyItem(item);
+            }
+            StartupTrace.AddWork("batches",work);
+        }
+        public void RegisterReadyItem(SortItem item)
+        {
+                if(registered==null||!session||!isActiveAndEnabled||!SystemInfo.supportsInstancing||registered.Length<minimumItems||!item||!item.StartupInitialized||!item.visual||!registeredItems.Add(item))return;
+                var renderer=item.visual as MeshRenderer;var filter=renderer?renderer.GetComponent<MeshFilter>():null;
+                if(item.hitbox&&item.hitbox.attachedRigidbody&&!item.hitbox.attachedRigidbody.isKinematic)return;
+                if(!renderer||!filter||!filter.sharedMesh||filter.sharedMesh.subMeshCount!=1||renderer.lightmapIndex>=0||renderer.GetComponentInParent<LODGroup>()||renderer.HasPropertyBlock())return;
+                var shared=renderer.sharedMaterials;if(shared.Length!=1||!shared[0]||shared[0].renderQueue>2500||!shared[0].HasProperty("_BaseColor"))return;
+                if(shared[0].shader.name!="Universal Render Pipeline/Unlit"&&shared[0].shader.name!="Universal Render Pipeline/Lit")return;
+                if(renderer.probeAnchor||renderer.lightProbeUsage==LightProbeUsage.UseProxyVolume||renderer.lightProbeUsage==LightProbeUsage.CustomProvided)return;
+                if(shared[0].shader.name.EndsWith("/Lit")&&renderer.reflectionProbeUsage!=ReflectionProbeUsage.Off)return;
                 if(!materials.TryGetValue(shared[0],out var pair))
                 {
                     pair=new[]{new Material(shared[0]),new Material(shared[0])};foreach(var m in pair){m.enableInstancing=true;m.hideFlags=HideFlags.DontSave;}
@@ -87,22 +107,29 @@ namespace LabSorting.Sorting
                 var source=new Source{item=item,renderer=renderer,mesh=filter.sharedMesh,normal=pair[0],search=pair[1],forceOff=renderer.forceRenderingOff};
                 source.changed=()=>changedSources.Add(source);sources.Add(source);
                 item.VisualChanged+=source.changed;
-            }
+                changedSources.Add(source);
         }
         void OnEnable(){RenderPipelineManager.beginCameraRendering+=BeginCamera;Camera.onPreCull+=BeforeCamera;}
         void BeginCamera(ScriptableRenderContext context,Camera camera){if(camera==targetCamera)RenderNow();else if(camera&&camera==warmupCamera)RenderFor(camera);}
         void BeforeCamera(Camera camera){if(GraphicsSettings.currentRenderPipeline!=null)return;if(camera==targetCamera)RenderNow();else if(camera&&camera==warmupCamera)RenderFor(camera);}
-        void LateUpdate(){if(session&&registered!=session.items)Rebuild();if(!targetCamera&&session)targetCamera=session.player.view;}
+        void LateUpdate(){if(!StartupPrepared)return;if(session&&registered!=session.items)Rebuild();if(!targetCamera&&session)targetCamera=session.player.view;}
         static readonly Quaternion[] WarmupDirections={Quaternion.LookRotation(Vector3.forward),Quaternion.LookRotation(Vector3.right),Quaternion.LookRotation(Vector3.back),Quaternion.LookRotation(Vector3.left),Quaternion.LookRotation(Vector3.down,Vector3.forward),Quaternion.LookRotation(Vector3.up,Vector3.back)};
         // Six off-screen views from the player's start (one per frame): every item mesh, its mid/far meshes and the
         // instanced shader variants get used once while LoadingSceneFade still covers the screen.
         IEnumerator Start()
         {
-            if(!warmupOnStart||!Application.isPlaying)yield break;
+            while(session&&!session.CriticalItemsPrepared)yield return null;
+            StartupTrace.Mark("batches.begin");
+            yield return RebuildRoutine(true);
+            StartupTrace.Mark("batches.end");
+            preparing=false;
+            if(session)session.RestoreStartupCamera();
+            if(!warmupOnStart||!Application.isPlaying){StartupPrepared=true;yield break;}
             WarmingUp=true;
+            StartupTrace.Mark("warmup.begin");
             try
             {
-                yield return null; // the first LateUpdate registers the items
+                yield return null; // render the prepared batches before the six-view warmup
                 var main=targetCamera?targetCamera:session?session.player.view:null;
                 if(!main||!main.isActiveAndEnabled)yield break;
                 // A plain scene object: unloading the scene mid-warmup destroys it with everything else.
@@ -113,7 +140,7 @@ namespace LabSorting.Sorting
                 foreach(var direction in WarmupDirections){warmupRig.transform.rotation=direction;yield return null;}
                 yield return null;
             }
-            finally{EndWarmup();}
+            finally{EndWarmup();StartupPrepared=true;StartupTrace.Mark("warmup.end");}
         }
         GameObject warmupRig;RenderTexture warmupTarget;
         // Also runs from OnDisable: a stopped coroutine never reaches its finally block.
@@ -132,6 +159,7 @@ namespace LabSorting.Sorting
         }
         void RenderFor(Camera targetCamera)
         {
+            if(preparing)return;
             long started=System.Diagnostics.Stopwatch.GetTimestamp();SubmittedBatches=VisibleInstances=DrawnInstances=FarInstances=MidInstances=0;
             if(session&&session.SearchType)
             {
@@ -216,7 +244,7 @@ namespace LabSorting.Sorting
             PrepareMilliseconds=(System.Diagnostics.Stopwatch.GetTimestamp()-started)*1000.0/System.Diagnostics.Stopwatch.Frequency;
         }
         void RestoreSources(){foreach(var source in sources){if(source.renderer)source.renderer.forceRenderingOff=source.forceOff;if(source.item)source.item.SetBatchHighlight(false);}}
-        void Release(){RestoreSources();foreach(var source in sources)if(source.item)source.item.VisualChanged-=source.changed;sources.Clear();changedSources.Clear();changedGroups.Clear();groups.Clear();foreach(var pair in materials.Values)foreach(var m in pair)if(m)Destroy(m);materials.Clear();registered=null;dirty=true;}
+        void Release(){RestoreSources();foreach(var source in sources)if(source.item)source.item.VisualChanged-=source.changed;sources.Clear();registeredItems.Clear();changedSources.Clear();changedGroups.Clear();groups.Clear();foreach(var pair in materials.Values)foreach(var m in pair)if(m)Destroy(m);materials.Clear();registered=null;dirty=true;}
         void OnDisable(){RenderPipelineManager.beginCameraRendering-=BeginCamera;Camera.onPreCull-=BeforeCamera;EndWarmup();Release();}
     }
 }
