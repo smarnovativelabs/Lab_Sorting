@@ -15,7 +15,8 @@ namespace LabSorting.Services
         public LabServiceSettings settings;
         public SortingSession session;
         static LabTelemetry instance;
-        FirebaseApp app;BaseTenjin tenjin;bool ready,starting,sessionStarted,iosConsentComplete;
+        FirebaseApp app;BaseTenjin tenjin;bool ready,starting,sessionStarted;
+        LabTrackingAuthorization tracking;
         int placements,retryAttempt;
         double retryAt,flushAt;
         Task<DependencyStatus> dependencies;
@@ -29,7 +30,7 @@ namespace LabSorting.Services
             " | Tenjin waiting: "+outbox.messages.Count(m=>m.kind=="purchase"&&!m.tenjinSent);
 #endif
         string OutboxPath=>Path.Combine(Application.persistentDataPath,"lab-telemetry-outbox.json");
-        [Serializable] sealed class StoreReceipt{public string Payload;}
+        [Serializable] sealed class StoreReceipt{public string Store,TransactionID,Payload;}
         [Serializable] sealed class GoogleReceipt{public string json,signature;}
         [Serializable] sealed class AdRevenueData{public double revenue;public string ad_revenue_currency="USD",country,network_name,ad_unit_id,format,placement,network_placement,creative_id,revenue_precision;}
         public static bool AnalyticsAllowed=>true;
@@ -37,7 +38,16 @@ namespace LabSorting.Services
         public static bool DiagnosticsAllowed=>true;
         public static event Action<string> Observed;
         bool Live=>settings&&settings.enableLiveServices&&!Application.isEditor;
-        bool AttributionReady=>Application.platform!=RuntimePlatform.IPhonePlayer||iosConsentComplete;
+        internal bool ReadyForAttribution(RuntimePlatform platform)
+        {
+            if(platform!=RuntimePlatform.IPhonePlayer)return true;
+            if(!tracking)
+            {
+                tracking=LabTrackingAuthorization.BeginOn(gameObject);
+                tracking.Completed+=Initialize;
+            }
+            return tracking.Complete;
+        }
         void Awake()
         {
             instance=this;outbox=Application.isEditor?new TelemetryOutbox():TelemetryOutbox.Load(OutboxPath);
@@ -56,7 +66,7 @@ namespace LabSorting.Services
             try
             {
                 // Firebase is independent of ads/ATT; attribution waits for the bounded ATT flow.
-                if(!tenjin&&AttributionReady&&!string.IsNullOrWhiteSpace(settings.TenjinApiKey)&&(Application.platform==RuntimePlatform.Android||Application.platform==RuntimePlatform.IPhonePlayer))
+                if(!tenjin&&!string.IsNullOrWhiteSpace(settings.TenjinApiKey)&&(Application.platform==RuntimePlatform.Android||Application.platform==RuntimePlatform.IPhonePlayer)&&ReadyForAttribution(Application.platform))
                 {
                     var go=new GameObject("Tenjin");go.transform.SetParent(transform);
                     try{BaseTenjin t=Application.platform==RuntimePlatform.IPhonePlayer?(BaseTenjin)go.AddComponent<IosTenjin>():go.AddComponent<AndroidTenjin>();t.Init(settings.TenjinApiKey);t.OptIn();if(Application.platform==RuntimePlatform.Android)t.SetAppStoreType(AppStoreType.googleplay);t.Connect();tenjin=t;}
@@ -118,16 +128,33 @@ namespace LabSorting.Services
             if(!tenjin||!AttributionAllowed)return false;
             if(m.kind=="event")tenjin.SendEvent(m.name);
             else if(m.kind=="ad")tenjin.AppLovinImpressionFromJSON(m.payload);
-            else if(m.apple)tenjin.Transaction(m.product,m.currency,1,m.value,m.transaction,null,null);
-            else
-            {
-                var receipt=JsonUtility.FromJson<StoreReceipt>(m.receipt);var google=JsonUtility.FromJson<GoogleReceipt>(receipt.Payload);
-                if(string.IsNullOrEmpty(google.json)||string.IsNullOrEmpty(google.signature))return false;
-                tenjin.Transaction(m.product,m.currency,1,m.value,m.transaction,google.json,google.signature);
-            }
+            else return SendPurchase(m,tenjin.Transaction);
             return true;
         }
-        public void CompleteIosConsent(){iosConsentComplete=true;Initialize();}
+        internal static bool SendPurchase(TelemetryMessage m,Action<string,string,int,double,string,string,string> send)
+        {
+            string payload=m.appleSignedTransaction,signature=null;
+            if(!m.apple||string.IsNullOrWhiteSpace(payload))
+            {
+                // Older Apple journal entries contain Unity's wrapped App Store receipt.
+                if(string.IsNullOrWhiteSpace(m.receipt))return false;
+                var receipt=JsonUtility.FromJson<StoreReceipt>(m.receipt);
+                if(receipt==null||string.IsNullOrWhiteSpace(receipt.Payload))return false;
+                if(m.apple)
+                {
+                    if(receipt.Store!="AppleAppStore"||receipt.TransactionID!=m.transaction)return false;
+                    payload=receipt.Payload;
+                }
+                else
+                {
+                    var google=JsonUtility.FromJson<GoogleReceipt>(receipt.Payload);
+                    if(google==null||string.IsNullOrEmpty(google.json)||string.IsNullOrEmpty(google.signature))return false;
+                    payload=google.json;signature=google.signature;
+                }
+            }
+            send(m.product,m.currency,1,m.value,m.transaction,payload,signature);
+            return true;
+        }
         public static void Event(string name,string context="",double value=0)
         {
             Observed?.Invoke(name);
@@ -144,13 +171,20 @@ namespace LabSorting.Services
             if(order?.Info==null||string.IsNullOrWhiteSpace(order.Info.TransactionID))return false;
             var product=order.CartOrdered.Items().FirstOrDefault()?.Product;if(product==null)return false;
             if(instance.outbox==null)instance.outbox=TelemetryOutbox.Load(instance.OutboxPath);
-            var message=new TelemetryMessage{kind="purchase",transaction=order.Info.TransactionID,product=product.definition.id,currency=product.metadata.isoCurrencyCode,value=(double)product.metadata.localizedPrice,receipt=order.Info.Receipt,apple=Application.platform==RuntimePlatform.IPhonePlayer};
+            var message=PurchaseMessage(order.Info,product,Application.platform==RuntimePlatform.IPhonePlayer);
             // Always save, including duplicate retries: an earlier Add may have succeeded
             // in memory while its disk write failed. Never acknowledge that as durable.
             instance.dirty=true;
             if(!instance.outbox.JournalPurchase(message,instance.OutboxPath))return false;
             instance.dirty=false;
             return true;
+        }
+        internal static TelemetryMessage PurchaseMessage(IOrderInfo info,Product product,bool apple)
+        {
+            string signedTransaction=apple?info.Apple?.jwsRepresentation:null;
+            return new TelemetryMessage{kind="purchase",transaction=info.TransactionID,product=product.definition.id,
+                currency=product.metadata.isoCurrencyCode,value=(double)product.metadata.localizedPrice,apple=apple,
+                appleSignedTransaction=signedTransaction,receipt=string.IsNullOrWhiteSpace(signedTransaction)?info.Receipt:null};
         }
         public static void Revenue(MaxSdkBase.AdInfo info)
         {
@@ -185,6 +219,6 @@ namespace LabSorting.Services
         void OnApplicationPause(bool paused){if(paused){ReportSessionLength();Event("lab_session_pause","placements",placements);if(Live)Persist();}else{activeSince=Time.realtimeSinceStartupAsDouble;retryAt=0;try{if(tenjin&&AttributionAllowed)tenjin.Connect();}catch{Destroy(tenjin.gameObject);tenjin=null;}}}
         void OnApplicationQuit(){ReportSessionLength();if(Live&&outbox!=null)Persist();}
         void OnDisable(){if(session){session.SearchStarted-=Search;session.MagnetCollected-=Magnet;session.RackCompleted-=Rack;session.ItemPlaced-=Placed;session.MilestoneEarned-=Goal;session.ItemFirstSorted-=FirstSorted;session.SuppliesEmpty-=Empty;}}
-        void OnDestroy(){if(Live&&outbox!=null)Persist();if(instance==this)instance=null;}
+        void OnDestroy(){if(tracking)tracking.Completed-=Initialize;if(Live&&outbox!=null)Persist();if(instance==this)instance=null;}
     }
 }

@@ -29,7 +29,7 @@ namespace LabSorting.Services
             // IAP 5 fetches purchases itself after successful Apple AppStore.sync().
             store.RestoreTransactions((success,error)=>{if(success)return;if(Application.isEditor){store.FetchPurchases();return;}restoring=false;Status="Restore cancelled or unsuccessful. Please try again.";});
         }
-        public void RetryServices(){if(consent&&!consent.CanRequestAds){consentRetries=0;consent.Gather(settings.underAgeOfConsent);}else if(initializedAds){LoadAd();LoadInterstitial();}if(store!=null)Reconnect();var telemetry=GetComponent<LabTelemetry>();if(telemetry)telemetry.Initialize();}
+        public void RetryServices(){if(consent&&!consent.CanRequestAds){consentRetries=0;GatherAdConsent();}else if(initializedAds){LoadAd();LoadInterstitial();}if(store!=null)Reconnect();var telemetry=GetComponent<LabTelemetry>();if(telemetry)telemetry.Initialize();}
         async void Reconnect(){if(store==null||storeConnecting)return;if(storeConnected){FetchStoreProducts();return;}storeConnecting=true;try{await store.Connect();}catch{restoring=false;Status="Store unavailable.";ScheduleStoreRetry(StoreRecovery.Connect);}finally{storeConnecting=false;}}
         void AccountChanged(){FetchStoreProducts();}
         // true: Remove Ads verified and granted again. false: not a Remove Ads order. null: verification or saving failed.
@@ -47,7 +47,6 @@ namespace LabSorting.Services
             CancelInvoke(nameof(RetryConsent));consentRetryAt=double.PositiveInfinity;consentRetries=0;
             if(initializedAds){LoadAd();LoadInterstitial();return;}
             if(string.IsNullOrWhiteSpace(settings.maxSdkKey)||string.IsNullOrWhiteSpace(settings.RewardedId)||string.IsNullOrWhiteSpace(settings.MobileAdsAppId))return;
-            if(!PrepareIosTracking())return;
             // MAX revenue callbacks default to a background thread. Our handlers
             // persist telemetry and update game state, so dispatch all callbacks on Unity's thread.
             MaxSdkBase.InvokeEventsOnUnityMainThread=true;
@@ -70,7 +69,7 @@ namespace LabSorting.Services
             if(!consent||consent.CanRequestAds||consent.Busy)return;
             var net=LabServiceRoot.Instance?LabServiceRoot.Instance.internet:null;if(!net)net=FindFirstObjectByType<InternetConnectivity>();
             if(net&&net.Status==ConnectivityStatus.Offline){ScheduleConsentRetry();return;}
-            consent.Gather(settings.underAgeOfConsent);
+            GatherAdConsent();
         }
         void AdRevenue(string id,MaxSdkBase.AdInfo info)=>LabTelemetry.Revenue(info);
         void LoadInterstitial(){if(initializedAds&&consent&&consent.CanRequestAds&&!AdsRemoved&&!string.IsNullOrWhiteSpace(settings.InterstitialId))MaxSdk.LoadInterstitial(settings.InterstitialId);}
@@ -115,7 +114,7 @@ namespace LabSorting.Services
         }
         void CleanupAds()
         {
-            if(tracking)tracking.Completed-=InitializeAds;
+            if(tracking)tracking.Completed-=GatherAdConsent;
             if(consent)consent.Changed-=InitializeAds;
             if(!subscribed)return;MaxSdkCallbacks.Rewarded.OnAdRevenuePaidEvent-=AdRevenue;MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent-=AdRevenue;
             MaxSdkCallbacks.Interstitial.OnAdHiddenEvent-=InterstitialHidden;MaxSdkCallbacks.Interstitial.OnAdDisplayFailedEvent-=InterstitialFailed;MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent-=InterstitialLoadFailed;

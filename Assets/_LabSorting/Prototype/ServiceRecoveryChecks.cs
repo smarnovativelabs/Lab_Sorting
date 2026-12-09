@@ -32,6 +32,71 @@ namespace LabSorting.Prototype
             Check(firebase==2&&tenjin==2&&box.messages.Count==0,"Retry must not duplicate successful destination");
             Check(!box.Add(new TelemetryMessage{kind="purchase",transaction="p1"}),"Duplicate purchase callback suppressed after delivery");
         }
+        public static void IosTelemetryWithoutAdConsent()
+        {
+            foreach(bool adsFirst in new[]{false,true})
+            {
+                var owner=new GameObject("iOS startup check");
+                var settings=ScriptableObject.CreateInstance<LabServiceSettings>();
+                try
+                {
+                    var telemetry=owner.AddComponent<LabTelemetry>();
+                    var consent=owner.AddComponent<LabConsent>();
+                    var commerce=owner.AddComponent<SupplyCommerce>();
+                    commerce.settings=settings;
+                    typeof(SupplyCommerce).GetField("consent",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(commerce,consent);
+                    Check(telemetry.ReadyForAttribution(RuntimePlatform.Android)&&!owner.GetComponent<LabTrackingAuthorization>(),"Android attribution skips ATT");
+                    if(adsFirst)commerce.BeginAdConsent(RuntimePlatform.IPhonePlayer);
+                    Check(!telemetry.ReadyForAttribution(RuntimePlatform.IPhonePlayer),"iOS waits for the Apple decision");
+                    if(!adsFirst)commerce.BeginAdConsent(RuntimePlatform.IPhonePlayer);
+                    Check(!consent.Attempted&&!consent.Busy,"UMP waits its turn to show UI");
+                    var tracking=owner.GetComponents<LabTrackingAuthorization>();
+                    Check(tracking.Length==1,"Ads and attribution share a single ATT request");
+                    if(!adsFirst)consent.BeginRequest(0,120); // A UMP request that has not returned.
+                    typeof(LabTrackingAuthorization).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(tracking[0],null);
+                    Check(telemetry.ReadyForAttribution(RuntimePlatform.IPhonePlayer),"An Apple decision releases Tenjin");
+                    if(adsFirst)Check(consent.Attempted&&consent.EditorBypass,"The ad consent flow runs after ATT");
+                    else Check(consent.Busy&&!consent.CanRequestAds&&!consent.EditorBypass,"Tenjin readiness does not unblock ads or depend on UMP");
+                }
+                finally{UnityEngine.Object.DestroyImmediate(owner);UnityEngine.Object.DestroyImmediate(settings);}
+            }
+        }
+        public static void TenjinStorePurchaseReceipts()
+        {
+            const string transaction="ios-test-transaction",jws="fixture.signed.transaction";
+            var appleType=typeof(IOrderInfo).Assembly.GetType("UnityEngine.Purchasing.AppleOrderInfo",true);
+            var order=(IOrderInfo)Activator.CreateInstance(appleType,transaction,"AppleAppStore",null,null,default(OwnershipType),null,jws,null);
+            var product=(Product)Activator.CreateInstance(typeof(Product),BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public,null,
+                new object[]{new ProductDefinition("coins",ProductType.Consumable),new ProductMetadata("$2","Coins","Coins","USD",2),true},null);
+            var purchase=LabTelemetry.PurchaseMessage(order,product,true);
+            var box=new TelemetryOutbox();
+            var legacy=new TelemetryMessage{kind="purchase",apple=true,transaction=transaction,product="coins",currency="USD",value=2};
+            box.Add(legacy);
+            string path=Path.Combine(Application.temporaryCachePath,"ios-receipt-"+Guid.NewGuid().ToString("N")+".json");
+            int calls=0;string payload=null,signature=null;
+            void Send(string id,string currency,int quantity,double price,string tx,string receipt,string sig)
+            {
+                Check(id=="coins"&&currency=="USD"&&quantity==1&&price==2&&tx==transaction,"Transaction details reach the SDK");
+                calls++;payload=receipt;signature=sig;
+            }
+            try
+            {
+                Check(!LabTelemetry.SendPurchase(legacy,Send)&&calls==0,"A missing receipt never emits a receiptless purchase");
+                legacy.receipt="{\"Store\":\"AppleAppStore\",\"TransactionID\":\"wrong\",\"Payload\":\"YXBwbGU=\"}";
+                Check(!LabTelemetry.SendPurchase(legacy,Send),"Ignore a receipt wrapped for another transaction");
+                legacy.receipt=legacy.receipt.Replace("wrong",transaction);
+                Check(LabTelemetry.SendPurchase(legacy,Send)&&payload=="YXBwbGU="&&signature==null,"Unwrap the receipt saved by older iOS builds");
+                Check(box.JournalPurchase(purchase,path),"A StoreKit redelivery upgrades the existing journal entry");
+                box=TelemetryOutbox.Load(path);
+                int before=calls;
+                box.Drain(m=>true,m=>LabTelemetry.SendPurchase(m,Send));
+                box.Drain(m=>true,m=>LabTelemetry.SendPurchase(m,Send));
+                Check(calls==before+1&&payload==jws&&signature==null&&box.messages.Count==0,"The signed transaction survives restart and is sent once");
+                purchase.apple=false;purchase.receipt="{\"Payload\":\"{\\\"json\\\":\\\"google-data\\\",\\\"signature\\\":\\\"google-signature\\\"}\"}";
+                Check(LabTelemetry.SendPurchase(purchase,Send)&&payload=="google-data"&&signature=="google-signature","Google Play keeps its signed purchase data");
+            }
+            finally{foreach(var file in new[]{path,path+".tmp",path+".bak"})if(File.Exists(file))File.Delete(file);}
+        }
         public static void DurableTelemetry()
         {
             string path=Path.Combine(Application.temporaryCachePath,"telemetry-test-"+Guid.NewGuid().ToString("N")+".json");

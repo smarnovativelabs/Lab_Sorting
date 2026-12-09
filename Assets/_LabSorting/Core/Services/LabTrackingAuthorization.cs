@@ -3,13 +3,20 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 namespace LabSorting.Services
 {
-    // Own ATT separately from MAX initialization: a missing callback must not block ads.
+    // Telemetry and ads share one iOS permission request and its bounded wait.
     public sealed class LabTrackingAuthorization:MonoBehaviour
     {
         public const double TimeoutSeconds=10;
         public bool Complete {get;private set;}
         public event Action Completed;
         bool requested;double deadline;
+        internal static LabTrackingAuthorization BeginOn(GameObject owner)
+        {
+            var tracking=owner.GetComponent<LabTrackingAuthorization>();
+            if(!tracking)tracking=owner.AddComponent<LabTrackingAuthorization>();
+            tracking.Begin();
+            return tracking;
+        }
 #if UNITY_IOS && !UNITY_EDITOR
         [DllImport("__Internal")] static extern int LabTrackingStatus();
         [DllImport("__Internal")] static extern void LabRequestTracking();
@@ -36,7 +43,7 @@ namespace LabSorting.Services
 #endif
             }catch{ }
             if(!WaitFinished(status,Time.realtimeSinceStartupAsDouble,deadline))return;
-            Complete=true;GetComponent<LabTelemetry>()?.CompleteIosConsent();Completed?.Invoke();
+            Complete=true;Completed?.Invoke();
         }
     }
 }

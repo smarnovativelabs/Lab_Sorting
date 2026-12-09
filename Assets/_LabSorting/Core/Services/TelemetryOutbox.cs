@@ -7,7 +7,7 @@ namespace LabSorting.Services
     // Persist payloads, not SDK objects. Each destination is acknowledged independently.
     [Serializable] internal sealed class TelemetryMessage
     {
-        public string kind,name,context,transaction,product,currency,receipt,payload;
+        public string kind,name,context,transaction,product,currency,receipt,payload,appleSignedTransaction;
         public double value;
         public bool apple,firebaseSent,tenjinSent;
     }
@@ -30,7 +30,11 @@ namespace LabSorting.Services
         internal bool JournalPurchase(TelemetryMessage message,string path)
         {
             if(message==null||message.kind!="purchase"||string.IsNullOrWhiteSpace(message.transaction))return false;
-            Add(message);
+            if(!Add(message)&&message.apple&&!string.IsNullOrWhiteSpace(message.appleSignedTransaction))
+            {
+                var pending=messages.Find(m=>m.kind=="purchase"&&m.apple&&!m.tenjinSent&&m.transaction==message.transaction&&m.product==message.product);
+                if(pending!=null&&string.IsNullOrWhiteSpace(pending.appleSignedTransaction))pending.appleSignedTransaction=message.appleSignedTransaction;
+            }
             return Save(path);
         }
         public bool Drain(Func<TelemetryMessage,bool> firebase,Func<TelemetryMessage,bool> tenjin)

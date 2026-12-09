@@ -64,6 +64,7 @@ namespace LabSorting.Services
         double storeRetryAt,nextDeliveryRetry,maxRetryAt;
         double consentRetryAt=double.PositiveInfinity,rewardLoadAt=double.PositiveInfinity,interstitialLoadAt=double.PositiveInfinity;
         LabTrackingAuthorization tracking;
+        bool adConsentWaitingForFocus;
         internal static double RetryDelay(int attempt)=>Math.Min(60,5*Math.Pow(2,Math.Min(Math.Max(0,attempt),4)));
         void ScheduleStoreRetry(StoreRecovery stage)
         {
@@ -109,11 +110,22 @@ namespace LabSorting.Services
                 else{maxStarting=false;TryInitializeMax();}
             }
         }
-        bool PrepareIosTracking()
+        internal void BeginAdConsent(RuntimePlatform platform)
         {
-            if(Application.platform!=RuntimePlatform.IPhonePlayer)return true;
-            if(!tracking){tracking=GetComponent<LabTrackingAuthorization>();if(!tracking)tracking=gameObject.AddComponent<LabTrackingAuthorization>();tracking.Completed+=InitializeAds;}
-            tracking.Begin();return tracking.Complete;
+            if(platform==RuntimePlatform.IPhonePlayer&&!tracking)
+            {
+                tracking=LabTrackingAuthorization.BeginOn(gameObject);
+                tracking.Completed+=GatherAdConsent;
+            }
+            GatherAdConsent();
+        }
+        void GatherAdConsent()
+        {
+            if(tracking&&!tracking.Complete)return;
+            // A system prompt may still cover Unity when the ATT wait expires.
+            adConsentWaitingForFocus=Application.platform==RuntimePlatform.IPhonePlayer&&!Application.isFocused;
+            if(adConsentWaitingForFocus)return;
+            consent.Gather(settings.underAgeOfConsent);
         }
         void TryInitializeMax()
         {

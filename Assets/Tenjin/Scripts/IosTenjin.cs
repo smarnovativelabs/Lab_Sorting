@@ -379,7 +379,7 @@ public class IosTenjin : BaseTenjin
         //only if the receipt and transaction_id are not null, then try to validate the transaction. Otherwise manually record the transaction
         if(receipt != null && transactionId != null){
             if (Debug.isDebugBuild) {
-                Debug.Log ("iOS Transaction with receipt " + productId + ", " + currencyCode + ", " + quantity + ", " + unitPrice + ", " + transactionId + ", " + receipt);
+                Debug.Log ("iOS Transaction with receipt for " + productId);
             }
             iosTenjinTransactionWithReceiptData(productId, currencyCode, quantity, unitPrice, transactionId, receipt);
         }

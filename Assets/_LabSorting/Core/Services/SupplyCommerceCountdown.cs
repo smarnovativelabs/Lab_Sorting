@@ -36,6 +36,6 @@ namespace LabSorting.Services
             if(adCountdown==null)return;StopCoroutine(adCountdown);adCountdown=null;busy=false;bool rewarded=RewardCountdown;rewardToken=null;rewardGranted=false;if(rewarded)Status="Video cancelled. No reward used.";
         }
         void OnApplicationPause(bool paused){if(paused)CancelAdCountdown();else if(store!=null&&storeRecovery==StoreRecovery.None)ScheduleStoreRetry(storeConnected?StoreRecovery.Purchases:StoreRecovery.Connect);}
-        void OnApplicationFocus(bool focused){if(!focused)CancelAdCountdown();}
+        void OnApplicationFocus(bool focused){if(!focused)CancelAdCountdown();else if(adConsentWaitingForFocus)GatherAdConsent();}
     }
 }

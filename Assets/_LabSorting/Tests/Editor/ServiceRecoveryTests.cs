@@ -9,6 +9,8 @@ public class ServiceRecoveryTests
     [TestCase("DurableTelemetry")]
     [TestCase("TelemetryCapacity")]
     [TestCase("RetryAndAttTimeout")]
+    [TestCase("IosTelemetryWithoutAdConsent")]
+    [TestCase("TenjinStorePurchaseReceipts")]
     [TestCase("PendingQueue")]
     [TestCase("ConfirmationWatchdog")]
     [TestCase("SdkConfirmationTimeout")]

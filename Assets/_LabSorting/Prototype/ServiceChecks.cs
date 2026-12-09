@@ -16,7 +16,10 @@ namespace LabSorting.Prototype
         static void Check(bool ok,string text){if(!ok)throw new Exception("SERVICES: "+text);Debug.Log("SERVICES PASS: "+text);}
         public static IEnumerator Run()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var initial=s.Capture();var c=UnityEngine.Object.FindFirstObjectByType<SupplyCommerce>();var f=BindingFlags.Instance|BindingFlags.NonPublic;string ledger=CommerceEntitlements.StorageFile;var oldLocale=LocalizationSettings.SelectedLocale;string oldLanguage=PlayerPrefs.GetString("Lab.Language","en");string oldSave=s.saveName,testSave="services-test-"+Guid.NewGuid().ToString("N")+".json";
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupReady&&settings.StartupReady,"Lab and settings ready for service checks",75);
+            var initial=s.Capture();var c=UnityEngine.Object.FindFirstObjectByType<SupplyCommerce>();var f=BindingFlags.Instance|BindingFlags.NonPublic;string ledger=CommerceEntitlements.StorageFile;var oldLocale=LocalizationSettings.SelectedLocale;string oldLanguage=PlayerPrefs.GetString("Lab.Language","en");string oldSave=s.saveName,testSave="services-test-"+Guid.NewGuid().ToString("N")+".json";
             try
             {
                 Check(DesignerCatalog.Complete(s),"Designer catalog still complete: "+DesignerCatalog.Describe(s));
@@ -32,7 +35,7 @@ namespace LabSorting.Prototype
                 var reward=type.GetMethod("OnReward",f);reward.Invoke(c,new object[]{c.settings.androidRewardedId,default(MaxSdkBase.Reward),null});reward.Invoke(c,new object[]{c.settings.androidRewardedId,default(MaxSdkBase.Reward),null});Check(s.SearchCredits==search+2,"Repeated SDK reward callbacks deliver exactly once");
                 s.capacity=s.maxCapacity;s.GrantSupply(SupplyKind.Slot,1,"test-slot");int before=s.Cash;Check(!s.BuySupply(SupplyKind.Slot)&&s.Cash==before&&!c.CanBuy(SupplyKind.Slot),"Full capacity blocks additional slot purchases without charging");
                 CommerceEntitlements.StorageFile="lab-entitlements-test-"+Guid.NewGuid().ToString("N")+".json";CommerceEntitlements.ResetCacheForTests();Check(!CommerceEntitlements.RemoveAds&&CommerceEntitlements.GrantRemoveAds(),"Remove Ads writes isolated durable entitlement");CommerceEntitlements.ResetCacheForTests();Check(CommerceEntitlements.RemoveAds,"Remove Ads survives a fresh disk read");s.Restore(initial);Check(CommerceEntitlements.RemoveAds,"Game progress restore cannot remove paid entitlement");
-                var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();var panel=settings.GetComponent<ServicesPanel>();settings.OpenSettings();panel.Open();Check(panel.root.activeSelf&&s.player.blocked,"Store/privacy panel opens inside settings and blocks movement");yield return null;Canvas.ForceUpdateCanvases();SortingSmokeChecks.Capture(s,"Logs/LabServicesPanel.png");panel.Close();settings.Close();
+                var panel=settings.GetComponent<ServicesPanel>();settings.OpenSettings();panel.Open();Check(panel.root.activeSelf&&s.player.blocked,"Store/privacy panel opens inside settings and blocks movement");yield return null;Canvas.ForceUpdateCanvases();SortingSmokeChecks.Capture(s,"Logs/LabServicesPanel.png");panel.Close();settings.Close();
                 yield return LocalizationSettings.InitializationOperation;float timeout=Time.realtimeSinceStartup+10;while(!LabLocalization.Ready&&Time.realtimeSinceStartup<timeout)yield return null;Check(LabLocalization.Ready,"Localization initialization completes");LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("es");timeout=Time.realtimeSinceStartup+10;
                 if(LabLocalization.EnglishOnly)
                 {
@@ -41,9 +44,12 @@ namespace LabSorting.Prototype
                     yield return null;while(LocalizationSettings.SelectedLocale.Identifier.Code!="en"&&Time.realtimeSinceStartup<timeout)yield return null;
                     Check(LocalizationSettings.SelectedLocale.Identifier.Code=="en"&&LabLocalization.Text("SETTINGS")=="SETTINGS","English-only build reverts a Spanish selection; actual="+LabLocalization.Text("SETTINGS")+" locale="+LocalizationSettings.SelectedLocale.Identifier.Code);
                     var spanish=LocalizationSettings.StringDatabase.GetTableAsync("LabUI",LocalizationSettings.AvailableLocales.GetLocale("es"));yield return spanish;
-                    Check(spanish.Result&&spanish.Result.GetEntry("SETTINGS")?.LocalizedValue=="AJUSTES","Spanish String Table still loads and translates UI");
+                    Check(spanish.Result&&spanish.Result.GetEntry("SETTINGS")?.LocalizedValue=="Ajustes","Spanish String Table still loads and translates UI");
                 }
-                else{while(LabLocalization.Text("SETTINGS")!="AJUSTES"&&Time.realtimeSinceStartup<timeout)yield return null;Check(LabLocalization.Text("SETTINGS")=="AJUSTES","Spanish String Table loads and translates UI; actual="+LabLocalization.Text("SETTINGS")+" locale="+LocalizationSettings.SelectedLocale.Identifier.Code);}LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("en");timeout=Time.realtimeSinceStartup+10;while(!LabLocalization.Ready&&Time.realtimeSinceStartup<timeout)yield return null;Check(LabLocalization.Text("SETTINGS")=="SETTINGS","English locale can be restored");
+                else{while(LabLocalization.Text("SETTINGS")!="Ajustes"&&Time.realtimeSinceStartup<timeout)yield return null;Check(LabLocalization.Text("SETTINGS")=="Ajustes","Spanish String Table loads and translates UI; actual="+LabLocalization.Text("SETTINGS")+" locale="+LocalizationSettings.SelectedLocale.Identifier.Code);}
+                LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("en");
+                yield return CurrentGameplayChecks.Until(()=>LabLocalization.Code=="en"&&!LabLocalization.IsLoading,"English table finishes loading",15);
+                Check(LabLocalization.Text("SETTINGS")=="SETTINGS","English locale can be restored");
                 Check(UnityEngine.Object.FindObjectsByType<InternetConnectivity>(FindObjectsSortMode.None).Length==1,"Exactly one advisory connectivity service");
                 Check(AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="Firebase.Analytics")&&AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="Firebase.Crashlytics"),"Firebase Analytics and Crashlytics SDK assemblies loaded");
                 Check(UnityEngine.Object.FindFirstObjectByType<LabTelemetry>()&&typeof(AndroidTenjin)!=null&&typeof(GoogleMobileAds.Ump.Api.ConsentInformation)!=null,"Telemetry, Tenjin and Google UMP are available");

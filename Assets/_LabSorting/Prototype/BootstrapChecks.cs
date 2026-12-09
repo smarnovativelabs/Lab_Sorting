@@ -23,7 +23,9 @@ namespace LabSorting.Prototype
             yield return null;yield return null;
             Check(LabServiceRoot.Instance&&LabServiceRoot.Instance.GetInstanceID()==id,"Same service root survives automatic scene transition");
             Check(UnityEngine.Object.FindObjectsByType<LabServiceRoot>(FindObjectsSortMode.None).Length==1&&UnityEngine.Object.FindObjectsByType<SupplyCommerce>(FindObjectsSortMode.None).Length==1&&UnityEngine.Object.FindObjectsByType<LabTelemetry>(FindObjectsSortMode.None).Length==1&&UnityEngine.Object.FindObjectsByType<InternetConnectivity>(FindObjectsSortMode.None).Length==1,"No duplicate SDK/connectivity owners after transition");
-            var session=UnityEngine.Object.FindFirstObjectByType<SortingSession>();Check(session&&session.Initialized&&root.commerce.session==session&&root.telemetry.session==session,"Services bind to initialized gameplay session");
+            var session=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(()=>session&&session.Initialized,"Gameplay session initializes after scene load",60);
+            Check(root.commerce.session==session&&root.telemetry.session==session,"Services bind to initialized gameplay session");
             Check(UnityEngine.Object.FindFirstObjectByType<SupplyPanel>(FindObjectsInactive.Include).commerce==root.commerce&&UnityEngine.Object.FindFirstObjectByType<ServicesPanel>(FindObjectsInactive.Include).commerce==root.commerce,"Both UI panels reference persistent commerce owner");
         }
     }

@@ -91,7 +91,6 @@ void iosTenjinTransactionWithReceiptData(const char* productId, const char* curr
     NSString *rec = [NSString stringWithUTF8String: receipt];
 
     //call manual tenjin call with receipt data
-    NSLog(@"Called Tenjin [TenjinSDK transactionWithProductName:%@ andCurrencyCode:%@ andQuantity:%d andUnitPrice:%f andTransactionId:%@ andBase64Receipt:%@]", prodId, curCode, quantity, price, tid, rec);
     [TenjinSDK transactionWithProductName: prodId andCurrencyCode:curCode andQuantity:quantity andUnitPrice:pr andTransactionId:tid andBase64Receipt:rec];
 }
     

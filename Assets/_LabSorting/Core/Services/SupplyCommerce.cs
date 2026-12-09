@@ -99,7 +99,8 @@ namespace LabSorting.Services
             if(!FindFirstObjectByType<InternetConnectivity>()){var go=new GameObject("Lab Connectivity");DontDestroyOnLoad(go);var connection=go.AddComponent<InternetConnectivity>();connection.StartCoroutine(connection.InitializeRoutine());}
             if(!settings)return;
             if(!EditorTestServices&&(!settings.enableLiveServices||Application.isEditor||(Application.platform!=RuntimePlatform.Android&&Application.platform!=RuntimePlatform.IPhonePlayer)))return;
-            consent=GetComponent<LabConsent>();if(!consent)consent=gameObject.AddComponent<LabConsent>();consent.Changed+=InitializeAds;consent.Gather(settings.underAgeOfConsent);
+            consent=GetComponent<LabConsent>();if(!consent)consent=gameObject.AddComponent<LabConsent>();consent.Changed+=InitializeAds;
+            BeginAdConsent(Application.platform);
             products=Enum.GetValues(typeof(SupplyKind)).Cast<SupplyKind>().Select(ProductId).Where(id=>!string.IsNullOrWhiteSpace(id)).Distinct().Select(id=>new ProductDefinition(id,ProductType.Consumable)).ToList();
             if(!string.IsNullOrWhiteSpace(settings.largeCashProductId)&&products.All(p=>p.id!=settings.largeCashProductId))products.Add(new ProductDefinition(settings.largeCashProductId,ProductType.Consumable));
             if(!string.IsNullOrWhiteSpace(settings.removeAdsProductId))products.Add(new ProductDefinition(settings.removeAdsProductId,ProductType.NonConsumable));
@@ -222,7 +223,7 @@ namespace LabSorting.Services
             return BeginAdCountdown(true);
         }
         // Start the first wait only once the SDK is ready: 85 seconds plus the 5-second warning by default.
-        void OnAdsInitialized(MaxSdkBase.SdkConfiguration config){if(initializedAds)return;initializedAds=true;maxStarting=false;maxRetryAttempt=0;consentRetries=0;if(Application.platform==RuntimePlatform.IPhonePlayer)GetComponent<LabTelemetry>()?.CompleteIosConsent();interstitialTimer=settings?Mathf.Max(30,settings.firstInterstitialSeconds):85;LoadAd();LoadInterstitial();}
+        void OnAdsInitialized(MaxSdkBase.SdkConfiguration config){if(initializedAds)return;initializedAds=true;maxStarting=false;maxRetryAttempt=0;consentRetries=0;interstitialTimer=settings?Mathf.Max(30,settings.firstInterstitialSeconds):85;LoadAd();LoadInterstitial();}
         void LoadAd(){if(initializedAds&&consent&&consent.CanRequestAds)MaxSdk.LoadRewardedAd(settings.RewardedId);}
         void OnReward(string id,MaxSdkBase.Reward reward,MaxSdkBase.AdInfo info)
         {if(id!=settings.RewardedId||rewardToken==null||rewardGranted)return;rewardGranted=true;SaveAdReward();}
