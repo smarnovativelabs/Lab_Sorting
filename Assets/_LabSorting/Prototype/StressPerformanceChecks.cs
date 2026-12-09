@@ -54,7 +54,7 @@ namespace LabSorting.Prototype
                     int baselinePixels=CaptureRenderedTexture(texture,"Logs/StressBaseline-"+count+".png");
                     batch.enabled=true;batch.Rebuild();yield return SampleFrames(count,"spatial instancing",batch,camera);
                     int optimizedPixels=CaptureRenderedTexture(texture,"Logs/StressBatched-"+count+".png");Check(baselinePixels>count*2&&optimizedPixels>=baselinePixels*.95&&optimizedPixels<=baselinePixels*1.05,"Rendered frames preserve colored item coverage at "+count+" [baseline="+baselinePixels+", batched="+optimizedPixels+"]");
-                    Check(batch.BatchedItems==count&&batch.VisibleInstances==count,"All "+count+" items submitted without missing renderers");Check(batch.SubmittedBatches<count/5&&batch.SubmittedBatches<=250,"Bounded draw submissions for "+count);
+                    Check(batch.BatchedItems==count&&batch.DrawnInstances==count,"All "+count+" items submitted without missing renderers");Check(batch.SubmittedBatches<count/5&&batch.SubmittedBatches<=250,"Bounded draw submissions for "+count);
                     if(count==3500)
                     {
                         float originalCell=batch.cellSize;
@@ -70,7 +70,7 @@ namespace LabSorting.Prototype
                             batch.enabled=false;camera.Render();int ordinary=CaptureRenderedTexture(texture,"Logs/FrustumOrdinary-"+view+".png");
                             batch.enabled=true;batch.Rebuild();camera.Render();int instanced=CaptureRenderedTexture(texture,"Logs/FrustumBatched-"+view+".png");
                             Check(ordinary>0&&instanced>=ordinary*.99&&instanced<=ordinary*1.01,"Cropped frustum preserves edge items in view "+view);
-                            Check(batch.VisibleInstances>0&&batch.VisibleInstances<count,"Offscreen groups culled in view "+view);
+                            Check(batch.DrawnInstances>0&&batch.DrawnInstances<count,"Offscreen instances culled in view "+view);
                         }
                         camera.transform.position=position;camera.orthographicSize=size;
                     }

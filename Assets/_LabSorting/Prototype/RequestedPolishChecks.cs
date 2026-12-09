@@ -139,7 +139,7 @@ namespace LabSorting.Prototype
         public static IEnumerator Run()
         {
             var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
-            while(!s.Initialized)yield return null;
+            yield return CurrentGameplayChecks.Until(()=>s.StartupReady,"Lab ready for item presentation",75);
             s.player.SendMessage("OnApplicationFocus",true);s.player.SetBlocked(false);s.player.SetNetworkBlocked(false);
             var initial=s.Capture();var presentation=s.hand.GetComponent<CarryPresentation>();
             var report=new StringBuilder("Item,Width,Height,Scale,InsideSafeRegion\n");
@@ -159,7 +159,7 @@ namespace LabSorting.Prototype
                     Check(fits,"UI clearance "+item.definition.displayName+" "+rect+" safe="+safe);
                     Check(Mathf.Max(rect.width,rect.height)>=Screen.height*.10f,"Readable held size "+item.definition.displayName);
                     var rat=item.GetComponent<LabRat>();if(rat)Check(!rat.Running&&!rat.animator.GetBool("Running"),"Held rat animation stopped");
-                    ScreenCapture.CaptureScreenshot(folder+"/"+(n++).ToString("D3")+".png");yield return new WaitForSecondsRealtime(.15f);
+                    yield return FirstLaunchFlowChecks.CaptureGameView((n++).ToString("D3"),folder);
                     int before=s.carried.Count;s.ThrowActive();
                     Check(item.location==ItemLocation.Loose&&s.carried.Count==before-1&&!s.DropPending,"Immediate crowded drop "+item.definition.displayName);
                     float end=Time.realtimeSinceStartup+4;while(item.Moving&&Time.realtimeSinceStartup<end)yield return null;
@@ -171,7 +171,7 @@ namespace LabSorting.Prototype
                 Check(s.ItemsOfType(quick.definition).Where(i=>i.location==ItemLocation.Loose).All(i=>i.Searched),"All matching loose items highlighted");
                 var locator=UnityEngine.Object.FindFirstObjectByType<ItemLocatorHUD>();
                 Check(locator.beacons.Any(b=>b.gameObject.activeInHierarchy),"Search marker visible after camera focus");
-                ScreenCapture.CaptureScreenshot(folder+"/search.png");yield return new WaitForSecondsRealtime(.2f);
+                yield return FirstLaunchFlowChecks.CaptureGameView("search",folder);
                 Debug.Log("REQUESTED_POLISH_CHECKS_OK unique="+unique.Length);
             }
             finally{DG.Tweening.DOTween.CompleteAll();s.Restore(initial);}

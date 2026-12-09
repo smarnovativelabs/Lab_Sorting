@@ -137,7 +137,13 @@ namespace LabSorting.Sorting
                 warmupTarget=new RenderTexture(256,256,24){name="Item Warmup Target"};
                 var camera=warmupRig.AddComponent<Camera>();camera.CopyFrom(main);camera.targetTexture=warmupTarget;camera.fieldOfView=90;camera.aspect=1;camera.depth=main.depth-1;
                 warmupRig.transform.position=main.transform.position;warmupCamera=camera;dirty=true;
-                foreach(var direction in WarmupDirections){warmupRig.transform.rotation=direction;yield return null;}
+                foreach(var direction in WarmupDirections)
+                {
+                    // Disabling this component releases the camera between frames.
+                    if(!warmupRig)yield break;
+                    warmupRig.transform.rotation=direction;
+                    yield return null;
+                }
                 yield return null;
             }
             finally{EndWarmup();StartupPrepared=true;StartupTrace.Mark("warmup.end");}

@@ -253,10 +253,11 @@ namespace LabSorting.Prototype
             yield return CaptureView("WelcomeBack");
         }
 
-        public static IEnumerator CaptureView(string name)
+        public static IEnumerator CaptureView(string name) => CaptureGameView(name,"Logs/MainGameplayVerification/Views");
+
+        public static IEnumerator CaptureGameView(string name,string directory)
         {
             yield return new WaitForSecondsRealtime(.5f);
-            string directory = "Logs/MainGameplayVerification/Views";
             System.IO.Directory.CreateDirectory(directory);
             // Read the composited Game View. ScreenCapture also services the small Camera
             // preview in the Inspector, which can have a different render-target size.

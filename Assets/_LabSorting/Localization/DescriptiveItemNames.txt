@@ -7,7 +7,7 @@ lab-face-mask-box-2|Purple Mask Box|Caja de mascarillas morada
 lab-first-aid-box|Green First Aid Box|Botiquín verde
 lab-first-aid-box-2|Red First Aid Box|Botiquín rojo
 lab-food-rations-1|Cream Ration Pack|Ración en paquete crema
-lab-food-rations-2|Green Ration Pack|Ración en paquete verde
+lab-food-rations-2|Green Ration Pack|Paquete de raciones verde
 lab-medicine-bottle-2|Blue Medicine Bottle|Frasco medicinal azul
 lab-medicine-bottle-3|Red Medicine Bottle|Frasco medicinal rojo
 lab-medicine-bottle-4|Yellow Medicine Bottle|Frasco medicinal amarillo

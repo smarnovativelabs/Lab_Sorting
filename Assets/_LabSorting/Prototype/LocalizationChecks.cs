@@ -189,6 +189,7 @@ namespace LabSorting.Prototype
             var settings=UnityEngine.Object.FindFirstObjectByType<SettingsTutorialPanel>();var panel=settings.GetComponent<LabLanguagePanel>();
             var picker=settings.settingsContent.GetComponentInChildren<LanguageDropdown>(true);var saved=session.Capture();
             Check(panel&&picker,"Panel and existing dropdown installed");
+            yield return CurrentGameplayChecks.Until(()=>settings.StartupReady&&!session.player.blocked,"Settings ready for player input",75);
             settings.OpenSettings();yield return new WaitForSecondsRealtime(.4f);
             Check(settings.IsOpen,"Settings opens");
             var originals=settings.settingsContent.GetComponentsInChildren<Text>(true).Select(t=>t.transform.localScale).ToArray();

@@ -23,8 +23,8 @@ namespace LabSorting.Editor
             tour.overlay=overlay.gameObject;
             var curtain=Rect("Curtain",overlay,Vector2.zero);curtain.anchorMin=Vector2.zero;curtain.anchorMax=Vector2.one;curtain.offsetMin=curtain.offsetMax=Vector2.zero;var image=Ensure<UnityEngine.UI.Image>(curtain);image.color=Color.black;image.raycastTarget=true;tour.curtain=Ensure<CanvasGroup>(curtain);
             var safe=Rect("SafeArea",overlay,Vector2.zero);safe.anchorMin=Vector2.zero;safe.anchorMax=Vector2.one;safe.offsetMin=safe.offsetMax=Vector2.zero;Ensure<SafeAreaPanel>(safe);
-            var title=Label("Title",safe,"LAB SORTING",Vector2.zero,new Vector2(340,50),28);Pos(title.rectTransform,new Vector2(.5f,1),new Vector2(0,-60),new Vector2(340,50));title.font=headingFont;BackTitle(title);
-            var skip=Button("Skip",safe,"SKIP",Vector2.zero,new Vector2(150,58),tour.Skip,"gold");Pos((RectTransform)skip.transform,new Vector2(1,0),new Vector2(-110,65),new Vector2(150,58));
+            var title=Label("Title",safe,"LAB SORTING",Vector2.zero,new Vector2(480,50),28);Pos(title.rectTransform,new Vector2(.5f,1),new Vector2(0,-60),new Vector2(480,50));title.font=headingFont;BackTitle(title);
+            var skip=Button("Skip",safe,"SKIP",Vector2.zero,new Vector2(224,58),tour.Skip,"gold");Pos((RectTransform)skip.transform,new Vector2(1,0),new Vector2(-147,65),new Vector2(224,58));
             tour.overlay.SetActive(false);UnityEditor.EditorUtility.SetDirty(tour);EditorSceneManager.MarkSceneDirty(hud.gameObject.scene);if(!EditorSceneManager.SaveScene(hud.gameObject.scene))throw new System.Exception("Tour scene save failed");
         }
     }

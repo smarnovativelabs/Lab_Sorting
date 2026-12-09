@@ -14,7 +14,9 @@ namespace LabSorting.Prototype
         static void Check(bool ok,string text){if(!ok)throw new Exception("DESIGNER UI: "+text);Debug.Log("DESIGNER UI PASS: "+text);}
         public static IEnumerator Run()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var saved=s.Capture();var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var menus=hud.GetComponent<DesignerMenus>();var settings=hud.GetComponent<SettingsTutorialPanel>();var progress=hud.GetComponent<ItemsProgressPanel>();var supply=hud.GetComponent<SupplyPanel>();
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var hud=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var menus=hud.GetComponent<DesignerMenus>();var settings=hud.GetComponent<SettingsTutorialPanel>();var progress=hud.GetComponent<ItemsProgressPanel>();var supply=hud.GetComponent<SupplyPanel>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupReady&&settings.StartupReady&&!s.player.blocked,"Lab ready for menu checks",75);
+            var saved=s.Capture();
             Check(DesignerCatalog.Complete(s)&&menus&&hud.designerSkin,"Designer skin wired with "+DesignerCatalog.Describe(s));
             StoreReferenceChecks.Run(menus);
             Check(hud.progress.font.name=="Onlygraphic Bold"&&hud.active.font.name=="Onlygraphic Rounded","Requested heading/body fonts assigned");
