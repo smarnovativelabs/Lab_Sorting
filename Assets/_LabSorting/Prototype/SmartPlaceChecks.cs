@@ -28,7 +28,8 @@ namespace LabSorting.Prototype
         {
             if(!Application.isPlaying)throw new InvalidOperationException("Play Mode required");
             Directory.CreateDirectory(Folder);File.WriteAllText(Folder+"/checks.txt","");
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();while(!s.Initialized)yield return null;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(() => s.StartupReady && !s.player.blocked,"Lab ready for Smart Place",75);
             var saved=s.Capture();bool persistence=s.persistence;s.persistence=false;
             var gates=UnityEngine.Object.FindObjectsByType<ServicePresentation>(FindObjectsSortMode.None);var gateStates=gates.Select(g=>g.enabled).ToArray();foreach(var gate in gates)gate.enabled=false;
             try

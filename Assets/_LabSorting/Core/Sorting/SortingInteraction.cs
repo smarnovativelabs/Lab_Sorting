@@ -15,11 +15,36 @@ namespace LabSorting.Sorting
         [Range(0,.15f)] public float targetSwitchDelay=.075f;
         public bool TryTouchPick(Vector2 screen)
         {
-            // A deliberate screen tap can start the next pickup while the previous item is flying.
             if(player.blocked||player.PickTutorialLocked)return false;
-            // An item under the crosshair (outlined, PICK showing) wins a tap anywhere on the camera area.
-            // Resolve the aim at the tap, not the target cached by the last frame.
             RefreshTarget();
+            return PickAtScreenPoint(screen);
+        }
+
+        public void TapAt(Vector2 screen)
+        {
+            if (player.blocked || player.PickTutorialLocked) return;
+            RefreshTarget();
+            if (Active && TargetRack && PlaceableType(TargetRack))
+            {
+                var ray = player.view.ScreenPointToRay(screen);
+                ray.origin = player.view.transform.position;
+                Physics.Raycast(ray,out var hit,reach,~(1<<2),QueryTriggerInteraction.Ignore);
+                var item = hit.collider ? hit.collider.GetComponentInParent<SortItem>() : null;
+                if ((!item || item.location == ItemLocation.Rack) && RackAlongRay(ray,hit) == TargetRack)
+                {
+                    CancelPendingDrop();
+                    CancelHold();
+                    BeginTargetAction(true);
+                    EndHold(true);
+                    return;
+                }
+            }
+            PickAtScreenPoint(screen);
+        }
+
+        bool PickAtScreenPoint(Vector2 screen)
+        {
+            // An item under the crosshair (outlined, PICK showing) wins a tap anywhere on the camera area.
             if(TargetItem&&!TargetItem.Moving&&!TargetItem.PickLocked&&TargetItem.location!=ItemLocation.Hand)return TryPick(TargetItem);
             // Nothing aimed: pick what is under the finger.
             // Exact visible geometry wins; short pixel offsets assist tiny models in dense clutter.
@@ -37,6 +62,23 @@ namespace LabSorting.Sorting
                 if(i==0&&hit.distance<.4f)return false;
             }
             return false;
+        }
+
+        SortRack RackAlongRay(Ray ray, RaycastHit hit)
+        {
+            var nearestRack = hit.collider ? hit.collider.GetComponentInParent<SortRack>() : null;
+            float nearest = reach;
+            float obstacle = hit.collider ? hit.distance : reach;
+            foreach (var candidate in racks)
+            {
+                if (!candidate || !candidate.gameObject.activeInHierarchy) continue;
+                if (RackBounds(candidate).IntersectRay(ray,out float distance) && distance <= nearest && distance <= obstacle+.01f)
+                {
+                    nearestRack = candidate;
+                    nearest = distance;
+                }
+            }
+            return nearestRack;
         }
         bool holding,holdPlace;
         float repeatAt;
@@ -78,14 +120,7 @@ namespace LabSorting.Sorting
             // Real foreground geometry still wins, so this cannot select through a wall or loose item.
             if(!item||item.location==ItemLocation.Rack)
             {
-                var ray=new Ray(origin,forward);float nearest=reach;
-                float obstacle=direct.collider?direct.distance:reach;
-                foreach(var candidate in racks)
-                {
-                    if(!candidate||!candidate.gameObject.activeInHierarchy)continue;
-                    if(RackBounds(candidate).IntersectRay(ray,out float distance)&&distance<=nearest&&distance<=obstacle+.01f)
-                    {rack=candidate;nearest=distance;}
-                }
+                rack=RackAlongRay(new Ray(origin,forward),direct);
             }
             // A tiny edge wobble gets a short grace period, but deliberate look/movement or occlusion releases immediately.
             bool steady=TargetItem&&Vector3.Angle(lockedAim,forward)<1.25f&&(origin-lockedOrigin).sqrMagnitude<.0064f;
@@ -122,6 +157,10 @@ namespace LabSorting.Sorting
         public void BeginHold(bool place)
         {
             CancelPendingDrop();CancelHold();if(player.blocked)return;RefreshTarget();
+            BeginTargetAction(place);
+        }
+        void BeginTargetAction(bool place)
+        {
             if(!place&&TargetItem&&carried.Count>=capacity){FullInventoryNotice();return;}
             var placeType=place?PlaceableType(TargetRack):null;
             if(!Ready()||(place&&Active&&Active.Moving))

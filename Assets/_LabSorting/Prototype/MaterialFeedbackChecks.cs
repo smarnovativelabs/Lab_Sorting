@@ -11,6 +11,7 @@ namespace LabSorting.Prototype
         public static IEnumerator Run()
         {
             var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var f=s.GetComponent<SortingFeedback>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupFullyReady && !s.player.blocked,"Gameplay accepts input before pickup",60);
             var initial=s.Capture();bool sound=f.SoundEnabled;var go=new GameObject("Disposable completion rack");var rack=go.AddComponent<SortRack>();rack.id="feedback-test-rack";
             var label=new GameObject("Label").AddComponent<TextMesh>();label.transform.SetParent(go.transform);rack.label=label;rack.slots=new[]{go.transform};rack.Initialize();
             var definition=ScriptableObject.CreateInstance<ItemDefinition>();

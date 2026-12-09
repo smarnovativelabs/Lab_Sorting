@@ -13,7 +13,8 @@ namespace LabSorting.Prototype
         static void Check(bool ok,string message){if(!ok)throw new Exception("MOBILE POLISH: "+message);Debug.Log("MOBILE POLISH PASS: "+message);}
         public static IEnumerator Run()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();while(!s.Initialized)yield return null;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupFullyReady && !s.player.blocked,"Gameplay and item batches ready",60);
             s.player.SendMessage("OnApplicationFocus",true);s.player.SetBlocked(false);
             var saved=s.Capture();var batch=s.GetComponent<ItemBatchRenderer>();
             var rack=s.racks.First(r=>r.SizeBased&&!r.ratsOnly);var routes=LabRackRoutes.For(s);
@@ -47,7 +48,9 @@ namespace LabSorting.Prototype
                 item.Highlight(true);batch.RenderNow();
                 Check(batch.LastUpdatedSources==1&&batch.LastRebuiltGroups<=1,"One hover updates only one source and its former group");
                 Check(batch.BatchedItems==count-1&&!item.visual.forceRenderingOff,"Hovered item switches to direct rendering exactly once");
-                item.Highlight(false);batch.RenderNow();Check(batch.BatchedItems==count&&item.visual.forceRenderingOff,"Leaving hover returns the instance");
+                item.Highlight(false);
+                yield return CurrentGameplayChecks.Until(()=>!ItemHoverPresentation.IsShowing(item),"Hover return animation finishes");
+                batch.RenderNow();Check(batch.BatchedItems==count&&item.visual.forceRenderingOff,"Leaving hover returns the instance");
                 item.gameObject.SetActive(false);batch.RenderNow();Check(batch.BatchedItems==count-1,"Disabled item removed from instance buffers");
                 item.gameObject.SetActive(true);batch.RenderNow();Check(batch.BatchedItems==count,"Re-enabled item restored without duplicates");
                 var body=rack.GetComponentsInChildren<Renderer>(true).Where(rack.IsFrameRenderer).ToArray();var materials=body.Select(r=>r.sharedMaterials).ToArray();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 namespace LabSorting.Sorting
 {
@@ -39,6 +40,31 @@ namespace LabSorting.Sorting
         [Min(0)] public float itemGap=.01f;
         [NonSerialized] public SortItem[] contents=Array.Empty<SortItem>();
         public TextMesh label;
+        public RackSignFace signPrefab;
+        readonly List<RackSignFace> signs = new List<RackSignFace>(1);
+        bool signHighlighted;
+
+        public void SetSignHighlighted(bool value)
+        {
+            signHighlighted = value;
+            foreach (var sign in signs) sign.SetHighlighted(value);
+        }
+
+        public void InstallSign(Transform parent, Vector3 position, float scale)
+        {
+            var sign = Instantiate(signPrefab,parent,false);
+            if (!parent.TryGetComponent<Canvas>(out _))
+            {
+                var canvas = sign.gameObject.AddComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                canvas.sortingOrder = 8;
+            }
+            sign.transform.localPosition = position;
+            sign.transform.localScale = Vector3.one * scale;
+            signs.Add(sign);
+            sign.SetHighlighted(signHighlighted);
+            if (label) sign.Refresh(this);
+        }
         public SpriteRenderer labelIcon;
         public Renderer indicator;
         public Material neutral, valid, invalid, compatible;
@@ -206,6 +232,18 @@ namespace LabSorting.Sorting
             label.text=ratsOnly?"RATS\n"+Count+" / "+Capacity:Type?Type.displayName+"\n"+Count+" / "+Capacity:SizeBased?"EMPTY / NEW ITEM":"EMPTY / NEW ITEM\n0 / "+Capacity;
             if(AvailabilityHint.Length>0)label.text+="  |  "+AvailabilityHint;
             LabSorting.UI.LabLocalizedWorldText.Apply(label,label.text);
+            if (Application.isPlaying && signPrefab)
+            {
+                if (!ratsOnly && signs.Count == 0)
+                {
+                    var pos = label.transform.localPosition;
+                    InstallSign(transform,new Vector3(0,pos.y-.04f,pos.z-.03f),.001f);
+                    label.GetComponent<Renderer>().forceRenderingOff = true;
+                    if (labelIcon) labelIcon.forceRenderingOff = true;
+                    if (indicator) indicator.forceRenderingOff = true;
+                }
+                foreach (var sign in signs) sign.Refresh(this);
+            }
             languageRevision=LabSorting.Services.LabLocalization.Revision;
         }
         public void SetCompatibleHint(bool value){if(CompatibleHint==value)return;CompatibleHint=value;ApplyIndicator();}

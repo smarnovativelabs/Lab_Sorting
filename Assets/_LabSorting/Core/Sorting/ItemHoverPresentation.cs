@@ -32,6 +32,11 @@ namespace LabSorting.Sorting
             return null;
         }
         public static bool IsShowing(SortItem item) => item && Find(item);
+        internal static void FinishForRackWave(SortItem item)
+        {
+            var presentation=Find(item);
+            if (presentation) presentation.Release();
+        }
 
         public static bool Show(SortItem item)
         {

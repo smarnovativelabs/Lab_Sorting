@@ -22,6 +22,15 @@ namespace LabSorting.Sorting
             rack = GetComponent<SortRack>();
             enclosure = GetComponent<Renderer>();
             if (!presentation) Build();
+            if (rack.signPrefab && presentation)
+            {
+                foreach (RectTransform panel in presentation)
+                {
+                    foreach (Transform oldGraphic in panel) oldGraphic.gameObject.SetActive(false);
+                    panel.GetComponent<Canvas>().sortingOrder = 8;
+                    rack.InstallSign(panel,Vector3.zero,panel.rect.width/1550f);
+                }
+            }
             HideOldLabel();
         }
 

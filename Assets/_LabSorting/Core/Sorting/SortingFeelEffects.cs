@@ -6,18 +6,8 @@ namespace LabSorting.Sorting
     public sealed partial class SortingFeedback
     {
         readonly List<SortRack> awaitingCelebration=new List<SortRack>();
-        readonly List<SortItem> floatingItems=new List<SortItem>();
-        public bool CompletionPending => awaitingCelebration.Count>0 || floatingItems.Exists(i=>i&&i.CompletionFloating);
-        void FloatRack(SortRack rack)
-        {
-            floatingItems.RemoveAll(i=>!i||!i.CompletionFloating);
-            for(int i=0;i<rack.contents.Length;i++)
-            {
-                var item=rack.contents[i];if(!item)continue;
-                rack.CompletionWave(i,out float delay,out float height);
-                item.PlayCompletionFloat(delay,height);floatingItems.Add(item);
-            }
-        }
+        readonly Dictionary<SortRack,SortItem> lastLandings = new Dictionary<SortRack,SortItem>();
+        public bool CompletionPending => awaitingCelebration.Count>0 || Waving;
         ParticleSystem sparkles;
         Material sparkleMaterial;
         Texture2D sparkleTexture;
@@ -32,6 +22,7 @@ namespace LabSorting.Sorting
             if(!isActiveAndEnabled||!item)return;
             // Resolve the material at arrival, not from whichever item was most recently reserved.
             lastPlaced=item.definition;PlacementArrivals++;
+            if(item.rack && item.rack.IsFull) lastLandings[item.rack]=item;
             item.ShineAtPlacement();
             var bounds=item.hitbox.bounds;
             EmitSparkles(new Vector3(bounds.center.x,bounds.min.y+.025f,bounds.center.z),4);
@@ -47,11 +38,21 @@ namespace LabSorting.Sorting
                 bool moving=false;foreach(var item in rack.contents)if(item&&item.Moving){moving=true;break;}
                 if(moving)continue;
                 awaitingCelebration.RemoveAt(i);
-                if(rack.Count==rack.Capacity&&(!session||!session.player.blocked))Celebrate(rack);
+                if(rack.Count==rack.Capacity && session && !session.player.blocked)
+                {
+                    if(lastLandings.TryGetValue(rack,out var landed)) EmitGold(landed);
+                    Celebrate(rack);
+                }
+                lastLandings.Remove(rack);
             }
+            DrawWaves();
         }
         void ResetPresentation()
-        {awaitingCelebration.Clear();foreach(var item in floatingItems)if(item)item.StopCompletionFloat();floatingItems.Clear();StopCelebration();if(sparkles)sparkles.Clear(true);}
+        {
+            awaitingCelebration.Clear(); lastLandings.Clear(); CancelWaves(); StopCelebration();
+            if(sparkles) sparkles.Clear(true);
+            if(gold) gold.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
         void EmitSparkles(Vector3 position,int count)
         {
             if(Time.unscaledTime<nextSparkle)return;nextSparkle=Time.unscaledTime+.07f;
@@ -82,6 +83,13 @@ namespace LabSorting.Sorting
                 sparkles.Emit(p,1);
             }
         }
-        void OnDestroy(){if(sparkleMaterial)Destroy(sparkleMaterial);if(sparkleTexture)Destroy(sparkleTexture);}
+        void OnDestroy()
+        {
+            if(sparkleMaterial) Destroy(sparkleMaterial);
+            if(sparkleTexture) Destroy(sparkleTexture);
+            if(goldMaterial) Destroy(goldMaterial);
+            if(glint) Destroy(glint);
+            foreach(var material in instanceMaterials.Values) Destroy(material);
+        }
     }
 }

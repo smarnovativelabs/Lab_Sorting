@@ -15,13 +15,27 @@ namespace LabSorting.UI
         public Text label;
         public GuidedTutorial tutorial;
         public SortRack GuidedRack {get;private set;}
-        public SortRack MarkerRack {get;private set;}
+        SortRack markerRack;
+        public SortRack MarkerRack
+        {
+            get => markerRack;
+            private set
+            {
+                if (markerRack == value) return;
+                if (markerRack) markerRack.SetSignHighlighted(false);
+                markerRack = value;
+                if (markerRack) markerRack.SetSignHighlighted(true);
+            }
+        }
         public bool MarkerVisible=>marker&&marker.gameObject.activeSelf;
         public bool MarkerIsPin {get;private set;}
         public bool MarkerOccluded {get;private set;}
         public Rect MarkerScreenRect {get;private set;}
         public Vector3 MarkerWorldPoint {get;private set;}
         Image marker;RackLocationPin pin;Sprite arrow;
+        TutorialRackArrow pinArrow;
+        RectTransform progressPlate;
+        const float ArrowWidth = 108f, ArrowHeight = 98f;
         RectTransform area;Camera uiCamera;CarryPresentation carry;
         sealed class Blocker {public RectTransform rect;public CanvasGroup[] groups;}
         readonly List<Blocker> blockers=new List<Blocker>();
@@ -85,6 +99,12 @@ namespace LabSorting.UI
         }
         void LateUpdate()
         {
+            UpdateMarker();
+            if (pinArrow) pinArrow.enabled = MarkerVisible && MarkerIsPin && PositionAbovePin();
+        }
+
+        void UpdateMarker()
+        {
             MarkerIsPin=false;MarkerOccluded=false;MarkerScreenRect=default;
             if(!session||!session.Initialized||session.player.blocked||!session.Active||(tutorial&&tutorial.IsRunning)||!GuidedRack||!routeValid)
             {if(marker)marker.gameObject.SetActive(false);MarkerRack=null;SetOutline(null);return;}
@@ -129,6 +149,39 @@ namespace LabSorting.UI
             }
             marker.gameObject.SetActive(false);
         }
+        bool PositionAbovePin()
+        {
+            var pin = MarkerScreenRect;
+            var rect = pinArrow.rectTransform;
+            float scale = pinArrow.canvas.scaleFactor;
+            float tipAtRest = pin.yMax + 5 * scale;
+            float ceiling = Mathf.Min(Screen.safeArea.yMax, session.player.view.pixelRect.yMax);
+
+            // The arrow is a HUD graphic. Room geometry cannot cut it off above the pin.
+            // Reserve the sorted counter's space and the full stroke before moving the tip.
+            if (progressPlate && progressPlate.gameObject.activeInHierarchy)
+            {
+                progressPlate.GetWorldCorners(corners);
+                var lo = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[0]);
+                var hi = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[2]);
+                if (pin.center.x + ArrowWidth * .5f * scale > lo.x && pin.center.x - ArrowWidth * .5f * scale < hi.x && lo.y > pin.yMax)
+                    ceiling = Mathf.Min(ceiling, lo.y);
+            }
+            float room = (ceiling - tipAtRest) / scale - 5;
+            if (room < 18) return false;
+            float travel = Mathf.Min(14, room * .14f);
+            float height = Mathf.Min(ArrowHeight, room - travel);
+            float width = Mathf.Min(ArrowWidth, height * 1.25f);
+            float sideRoom = Mathf.Min(pin.center.x - Screen.safeArea.xMin, Screen.safeArea.xMax - pin.center.x);
+            if (width * scale * .5f + 2 > sideRoom) return false;
+            rect.sizeDelta = new Vector2(width, height);
+            float bob = .5f - .5f * Mathf.Cos(Time.unscaledTime * Mathf.PI * 1.6f);
+            var tip = new Vector2(pin.center.x, tipAtRest + bob * travel * scale);
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(area, tip, uiCamera, out var local)) return false;
+            rect.localPosition = local;
+            return true;
+        }
+
         Vector3 Anchor(SortRack rack,int index)
         {
             if(!rackGeometry.TryGetValue(rack,out var bounds))
@@ -226,6 +279,20 @@ namespace LabSorting.UI
             pin=pinObject.GetComponent<RackLocationPin>();pin.color=GuidanceGold;pin.raycastTarget=false;
             var p=pin.rectTransform;p.anchorMin=Vector2.zero;p.anchorMax=Vector2.one;p.offsetMin=p.offsetMax=Vector2.zero;
             var rim=pinObject.GetComponent<UnityEngine.UI.Outline>();rim.effectColor=outline.effectColor;rim.effectDistance=Vector2.one*1.5f;
+
+            var graphic = new GameObject("Animated rack arrow", typeof(RectTransform), typeof(CanvasRenderer),
+                typeof(TutorialRackArrow), typeof(UnityEngine.UI.Outline));
+            graphic.transform.SetParent(area, false);
+            graphic.transform.SetAsFirstSibling();
+            pinArrow = graphic.GetComponent<TutorialRackArrow>();
+            pinArrow.rectTransform.pivot = new Vector2(.5f, 0);
+            pinArrow.color = GuidanceGold;
+            pinArrow.raycastTarget = false;
+            pinArrow.enabled = false;
+            var border = graphic.GetComponent<UnityEngine.UI.Outline>();
+            border.effectColor = outline.effectColor;
+            border.effectDistance = new Vector2(2, -2);
+            if (hud && hud.progress) progressPlate = hud.progress.rectTransform;
         }
         void SetOutline(SortRack rack)
         {
@@ -249,8 +316,8 @@ namespace LabSorting.UI
             var rim=rack.GetComponent<Outline>();if(rim)rim.SetReadableFeedback(true,false);
             return highlight;
         }
-        void Hide(){if(label){label.text="";label.gameObject.SetActive(false);}if(marker)marker.gameObject.SetActive(false);SetOutline(null);MarkerRack=null;GuidedRack=null;selectedType=null;routeValid=false;nextRefresh=0;}
+        void Hide(){if(pinArrow)pinArrow.enabled=false;if(label){label.text="";label.gameObject.SetActive(false);}if(marker)marker.gameObject.SetActive(false);SetOutline(null);MarkerRack=null;GuidedRack=null;selectedType=null;routeValid=false;nextRefresh=0;}
         void OnDisable(){Hide();}
-        void OnDestroy(){if(marker)Destroy(marker.gameObject);}
+        void OnDestroy(){if(marker)Destroy(marker.gameObject);if(pinArrow)Destroy(pinArrow.gameObject);}
     }
 }

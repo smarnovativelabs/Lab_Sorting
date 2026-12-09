@@ -4,6 +4,7 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using LabSorting.Sorting;
+using LabSorting.Services;
 using LabSorting.UI;
 namespace LabSorting.Prototype
 {
@@ -13,7 +14,7 @@ namespace LabSorting.Prototype
         static bool backedLanguage,hadLanguage;static string previousLanguage;
         static bool hadConfirmation;static int previousConfirmation;
         static void Check(bool ok,string text){if(!ok)throw new Exception("FIRST FLOW: "+text);Debug.Log("FIRST FLOW PASS: "+text);}
-        public static void Cleanup(){foreach(string key in new[]{"Tour","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);if(backedLanguage){if(hadLanguage)PlayerPrefs.SetString(Services.LabLocalization.PreferenceKey,previousLanguage);else PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);if(hadConfirmation)PlayerPrefs.SetInt(Services.LabLocalization.ConfirmationKey,previousConfirmation);else PlayerPrefs.DeleteKey(Services.LabLocalization.ConfirmationKey);backedLanguage=false;PlayerPrefs.Save();}}
+        public static void Cleanup(){foreach(string key in new[]{"Tour","TutorialDone","TutorialPage","GuidedDone","GuidedStep","GuidedToolPage","RackTurnShown.v1"})PlayerPrefs.DeleteKey(Prefix+key);if(backedLanguage){if(hadLanguage)PlayerPrefs.SetString(Services.LabLocalization.PreferenceKey,previousLanguage);else PlayerPrefs.DeleteKey(Services.LabLocalization.PreferenceKey);if(hadConfirmation)PlayerPrefs.SetInt(Services.LabLocalization.ConfirmationKey,previousConfirmation);else PlayerPrefs.DeleteKey(Services.LabLocalization.ConfirmationKey);backedLanguage=false;PlayerPrefs.Save();}}
         public static void Configure()
         {
             var tour=UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();tour.autoPlay=true;tour.completionKey=Prefix+"Tour";
@@ -90,6 +91,289 @@ namespace LabSorting.Prototype
             var menus=g.GetComponent<DesignerMenus>();Check(!menus.pauseRoot.GetComponentsInChildren<UnityEngine.UI.Text>(true).Any(t=>t.text.ToUpperInvariant().Contains("MAIN MENU")),"Pause has no main-menu navigation");
             SortingSmokeChecks.Capture(s,"Logs/FirstFlow-Gameplay.png");
         }
+        public static IEnumerator StartSorting()
+        {
+            var tour = UnityEngine.Object.FindFirstObjectByType<FirstLaunchTour>();
+            var session = tour.session;
+            LabLanguagePanel language = null;
+            yield return CurrentGameplayChecks.Until(() => (language = tour.settings.GetComponent<LabLanguagePanel>()) && language.IsStartupFlow && language.IsOpen,
+                "Language selection opens after Main Menu", 60);
+            yield return CaptureView("Language");
+            language.ApplyButton.onClick.Invoke();
+            yield return CurrentGameplayChecks.Until(() => tour.IsRunning, "Tour starts after Apply", 60);
+            yield return CaptureView("Tour");
+            var tutorial = tour.GetComponent<GuidedTutorial>();
+            yield return CurrentGameplayChecks.Until(() => tutorial.IsRunning, "Tour hands control to tutorial", 90);
+            yield return CaptureView("GuidedTutorial");
+            tutorial.Skip();
+            yield return CurrentGameplayChecks.Until(() => session.StartupReady && !session.player.blocked &&
+                LabRackRoutes.For(session).Ready, "Gameplay and navigation ready after Skip", 90);
+
+            var menus = tour.GetComponent<DesignerMenus>();
+            var settings = tour.settings;
+            var progress = tour.GetComponent<ItemsProgressPanel>();
+            var supply = tour.GetComponent<SupplyPanel>();
+            yield return CaptureView("Gameplay");
+            menus.OpenPause();
+            Check(menus.pauseRoot.activeSelf, "Pause opens");
+            yield return CaptureView("Pause");
+            menus.Settings();
+            Check(settings.IsOpen, "Settings opens");
+            yield return CaptureView("Settings");
+            settings.OpenHowToPlay();
+            while (settings.IsOpen && settings.ShowingTutorial)
+            {
+                yield return CaptureView("HowToPlay" + (settings.TutorialPage + 1));
+                settings.Next();
+            }
+            menus.OpenStore();
+            Check(menus.storeRoot.activeSelf, "Store opens");
+            yield return CaptureView("Store");
+            menus.Close();
+            progress.Open();
+            Check(progress.IsOpen, "Items panel opens");
+            yield return CaptureView("Items");
+            progress.Close();
+            foreach (SupplyKind kind in new[] { SupplyKind.Search, SupplyKind.Magnet, SupplyKind.Slot })
+            {
+                supply.Open(kind);
+                Check(supply.IsOpen, "Offer opens for " + kind);
+                yield return CaptureView(kind.ToString());
+                supply.Close();
+            }
+        }
+
+        // Isolate conditional UI states for visual review, without making a purchase or submitting a rating.
+        public static IEnumerator CapturePanelGallery()
+        {
+            var hud = UnityEngine.Object.FindFirstObjectByType<SortingHUD>();
+            var session = hud.session;
+            var settings = hud.GetComponent<SettingsTutorialPanel>();
+            var ui = hud.GetComponent<ServicePresentation>();
+            var commerce = LabServiceRoot.Instance.commerce;
+            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var supply = hud.GetComponent<SupplyPanel>();
+            supply.Open(SupplyKind.Cash);
+            yield return CaptureView("CashOffer");
+            supply.Close();
+
+            settings.OpenSettings();
+            var dropdown = settings.settingsContent.GetComponentInChildren<UnityEngine.UI.Dropdown>();
+            if (dropdown)
+            {
+                dropdown.Show();
+                yield return CaptureView("LanguageOptions");
+                dropdown.Hide();
+            }
+            var services = hud.GetComponent<ServicesPanel>();
+            if (services)
+            {
+                services.Open();
+                yield return CaptureView("Services");
+                services.Close();
+            }
+            settings.Close();
+
+            var internet = LabServiceRoot.Instance.internet;
+            var status = typeof(InternetConnectivity).GetMethod("SetStatus", hidden);
+            ui.automaticConnectivity = true;
+            try
+            {
+                status.Invoke(internet, new object[] { ConnectivityStatus.Offline });
+                yield return CurrentGameplayChecks.Until(() => ui.offlineRoot.activeSelf, "Offline panel opens", 8);
+                yield return CaptureView("Offline");
+            }
+            finally
+            {
+                status.Invoke(internet, new object[] { ConnectivityStatus.Online });
+                ui.automaticConnectivity = false;
+            }
+            yield return null;
+            try
+            {
+                typeof(SupplyCommerce).GetMethod("BeginPurchase", hidden).Invoke(commerce, null);
+                yield return CurrentGameplayChecks.Until(() => ui.loadingRoot.activeSelf, "Purchase loader visible", 8);
+                yield return CaptureView("PurchaseLoading");
+            }
+            finally { typeof(SupplyCommerce).GetField("busy", hidden).SetValue(commerce, false); }
+            yield return null;
+            var review = hud.GetComponent<LabReviewPrompt>();
+            review.root.SetActive(true);
+            review.root.transform.SetAsLastSibling();
+            try { yield return CaptureView("Review"); }
+            finally { review.root.SetActive(false); }
+
+            CommerceDebugPanel.Open(commerce, hud.progress.font);
+            yield return CaptureView("CommerceDebug");
+            commerce.GetComponent<CommerceDebugPanel>().Hide();
+
+            var item = session.items.First(i => !i.definition.isRat && i.location == ItemLocation.Loose && !i.Moving);
+            var tutorial = hud.GetComponent<GuidedTutorial>();
+            tutorial.Begin(true);
+            foreach (var step in new[] { GuidedTutorial.Step.Look, GuidedTutorial.Step.Pick, GuidedTutorial.Step.Place, GuidedTutorial.Step.Throw, GuidedTutorial.Step.Tools })
+            {
+                // Display each authored tutorial state, including steps the player can skip.
+                if (step == GuidedTutorial.Step.Place)
+                {
+                    Check(session.TryPick(item), "Pick an item for the placement lesson");
+                    item.CompleteMotion();
+                }
+                tutorial.SendMessage("Enter", step);
+                if (step != GuidedTutorial.Step.Tools) yield return CaptureView("Tutorial" + step);
+            }
+            for (int page = 0; page < 3; page++)
+            {
+                yield return CaptureView("Tool" + page);
+                tutorial.GotIt();
+            }
+            tutorial.Skip();
+
+
+            Check(session.Active == item, "Selected item remains in hand after tutorial");
+            item.CompleteMotion();
+            var collected = hud.inventoryPanel.GetComponent<CollectedDropdown>();
+            if (!collected.Expanded) collected.toggle.onClick.Invoke();
+            yield return CaptureView("Inventory");
+            if (collected.Expanded) collected.toggle.onClick.Invoke();
+            var rack = session.racks.First(r => r.name == "Rack 27" && r.CanAccept(item.definition));
+            session.player.character.Motor.SetPosition(rack.transform.position - rack.transform.forward * 2.05f + Vector3.up * .03f);
+            yield return null;
+            session.player.look.SnapToDirection(rack.transform.position + Vector3.up * 1.65f - session.player.view.transform.position);
+            var guide = hud.GetComponent<MatchingRackGuide>();
+            yield return CurrentGameplayChecks.Until(() => guide.MarkerRack == rack && guide.MarkerVisible && guide.MarkerIsPin,
+                "Low-roof rack receives its location pin", 8);
+            yield return CaptureView("LowRoofRack");
+            Check(session.TryPlace(rack), "Low-roof rack accepts its item");
+            item.CompleteMotion();
+            // Stage the returning-player notification with a real partial inventory.
+            var welcome = hud.GetComponent<WelcomeBackSummary>();
+            typeof(WelcomeBackSummary).GetField("pending", hidden).SetValue(welcome, true);
+            welcome.SendMessage("OnApplicationFocus", true);
+            yield return CurrentGameplayChecks.Until(() => welcome.Shown, "Welcome back summary appears", 15);
+            yield return CaptureView("WelcomeBack");
+        }
+
+        public static IEnumerator CaptureView(string name)
+        {
+            yield return new WaitForSecondsRealtime(.5f);
+            string directory = "Logs/MainGameplayVerification/Views";
+            System.IO.Directory.CreateDirectory(directory);
+            // Read the composited Game View. ScreenCapture also services the small Camera
+            // preview in the Inspector, which can have a different render-target size.
+            var type = typeof(UnityEditor.EditorWindow).Assembly.GetType("UnityEditor.GameView");
+            var view = UnityEditor.EditorWindow.GetWindow(type);
+            view.Focus();
+            var field = type.GetField("m_RenderTexture", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            RenderTexture frame = null;
+            float deadline = Time.realtimeSinceStartup + 10f;
+            do
+            {
+                view.Repaint();
+                yield return null;
+                frame = field?.GetValue(view) as RenderTexture;
+                if (frame && frame.IsCreated() && frame.width == Screen.width && frame.height == Screen.height) break;
+            } while (Time.realtimeSinceStartup < deadline);
+            if (!frame || !frame.IsCreated() || frame.width != Screen.width || frame.height != Screen.height)
+                throw new Exception("Missing full-size Game View for " + name);
+            var previous = RenderTexture.active;
+            var pixels = new Texture2D(frame.width, frame.height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = frame;
+                pixels.ReadPixels(new Rect(0, 0, frame.width, frame.height), 0, 0);
+                if (SystemInfo.graphicsUVStartsAtTop)
+                {
+                    var rows = pixels.GetPixels32();
+                    var buffer = new Color32[frame.width];
+                    for (int row = 0; row < frame.height / 2; row++)
+                    {
+                        int top = row * frame.width;
+                        int bottom = (frame.height - row - 1) * frame.width;
+                        Array.Copy(rows, top, buffer, 0, buffer.Length);
+                        Array.Copy(rows, bottom, rows, top, buffer.Length);
+                        Array.Copy(buffer, 0, rows, bottom, buffer.Length);
+                    }
+                    pixels.SetPixels32(rows);
+                }
+                pixels.Apply();
+                System.IO.File.WriteAllBytes(directory + "/" + name + ".png", pixels.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                UnityEngine.Object.Destroy(pixels);
+            }
+        }
+
+        public static IEnumerator FinishLab()
+        {
+            var guide = UnityEngine.Object.FindFirstObjectByType<MatchingRackGuide>();
+            var session = guide.session;
+            var panel = UnityEngine.Object.FindFirstObjectByType<LabCompletionPanel>();
+            Check(!session.persistence && session.SortedCount == 0, "Fresh lab ready for sorting");
+            panel.autoShow = true;
+            bool inspectedArrow = false;
+            int placements = 0;
+            foreach (var group in session.items.Where(item => item.location == ItemLocation.Loose).GroupBy(item => item.definition).ToArray())
+            {
+                var rack = session.racks.FirstOrDefault(r => r.Type == group.Key && r.CanAccept(group.Key)) ?? session.racks.First(r => r.CanAccept(group.Key));
+                foreach (var item in group)
+                {
+                    if (item.Moving) yield return CurrentGameplayChecks.Until(() => !item.Moving, "Loose item settles", 12);
+                    if (!session.TryPick(item)) throw new Exception("Pickup failed for " + item.id + ": " + session.Message);
+                    item.CompleteMotion();
+                    if (!inspectedArrow && !item.definition.isRat)
+                    {
+                        rack = MatchingRackGuide.FindRack(session, item.definition) ?? rack;
+                        var feet = rack.transform.position - rack.transform.forward * 2.85f + Vector3.up * .03f;
+                        session.player.character.Motor.SetPosition(feet);
+                        yield return new WaitForSecondsRealtime(.3f);
+                        session.player.look.SnapToDirection(rack.transform.position + Vector3.up * 1.65f - session.player.view.transform.position);
+                        var host = guide.label.transform.parent;
+                        yield return CurrentGameplayChecks.Until(() => guide.MarkerVisible && guide.MarkerIsPin &&
+                            guide.MarkerRack == rack && host.Find("Animated rack arrow"), "Main scene supplies the pin and arrow", 6);
+                        var arrow = host.Find("Animated rack arrow").GetComponent<TutorialRackArrow>();
+                        Canvas.ForceUpdateCanvases();
+                        Check(arrow.enabled && !arrow.raycastTarget && arrow.rectTransform.rect.width > 92, "Large arrow is visible and passes touches through");
+                        var uiCamera = arrow.canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : arrow.canvas.worldCamera;
+                        float minGap = float.PositiveInfinity, maxGap = 0;
+                        float until = Time.unscaledTime + 1.4f;
+                        do
+                        {
+                            yield return null;
+                            Vector2 tip = RectTransformUtility.WorldToScreenPoint(uiCamera, arrow.rectTransform.position);
+                            var pin = guide.MarkerScreenRect;
+                            if (!arrow.enabled || !guide.MarkerIsPin || Mathf.Abs(tip.x - pin.center.x) >= 1 || tip.y <= pin.yMax)
+                                throw new Exception("Main gameplay arrow lost alignment with its rack pin");
+                            float gap = tip.y - pin.yMax;
+                            minGap = Mathf.Min(minGap, gap);
+                            maxGap = Mathf.Max(maxGap, gap);
+                        } while (Time.unscaledTime < until);
+                        Check(maxGap - minGap > 2, "The arrow moves vertically above the stationary pin");
+                        yield return CaptureView("RackArrow");
+                        inspectedArrow = true;
+                    }
+                    if (!session.TryPlace(rack)) throw new Exception("Placement failed for " + item.id + ": " + session.Message);
+                    // Advance repeated flights to their callbacks; let the final landing run in real time.
+                    if (session.SortedCount != session.items.Length) item.CompleteMotion();
+                    if (++placements % 10 == 0) yield return null;
+                }
+                Check(rack.IsFull, "Full rack for " + group.Key.displayName);
+            }
+            Check(inspectedArrow && session.SortedCount == session.items.Length && session.carried.Count == 0,
+                "All " + session.items.Length + " scene items sorted using pickup and placement");
+            yield return CurrentGameplayChecks.Until(() => panel.IsOpen, "Final landing opens the lab completion panel", 90);
+            Check(session.player.blocked && !guide.MarkerVisible && !guide.OutlinedRack &&
+                !guide.label.transform.parent.Find("Animated rack arrow").GetComponent<TutorialRackArrow>().enabled,
+                "Completed lab releases guidance and the summary owns input");
+            yield return CaptureView("CompletedLab");
+            panel.ContinueExploring();
+            Check(!session.player.blocked && !panel.IsOpen && session.CompletionAcknowledged, "Keep Exploring returns control after completion");
+            panel.OpenReplayConfirmation();
+            Check(panel.ConfirmingReplay, "Replay requires confirmation");
+            yield return CaptureView("Replay");
+        }
+
         static IEnumerator CheckTourLanguages(FirstLaunchTour tour)
         {
             // Test the real tour labels, including the heading omitted from the original catalog.

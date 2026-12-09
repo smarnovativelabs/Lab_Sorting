@@ -63,7 +63,8 @@ namespace LabSorting.Prototype
         {
             if(!Application.isPlaying)throw new InvalidOperationException("Play Mode required");
             Directory.CreateDirectory(Folder);File.WriteAllText(Folder+"/checks.txt","");
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();while(!s.Initialized)yield return null;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupFullyReady && !s.player.blocked,"Gameplay and item batches ready",60);
             var saved=s.Capture();var all=s.racks;bool persistence=s.persistence;s.persistence=false;
             var gates=UnityEngine.Object.FindObjectsByType<ServicePresentation>(FindObjectsSortMode.None);var gateStates=gates.Select(g=>g.enabled).ToArray();foreach(var gate in gates)gate.enabled=false;
             var sizes=UnityEngine.Object.FindFirstObjectByType<ControlSizes>();float size=sizes.ActionScale;

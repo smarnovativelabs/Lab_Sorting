@@ -32,7 +32,8 @@ namespace LabSorting.Prototype
         }
         static IEnumerator HeldSizingAt()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();while(!s.Initialized)yield return null;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupReady && !s.player.blocked,"Lab ready for held sizing checks",75);
             s.player.SendMessage("OnApplicationFocus",true);s.player.SetBlocked(false);s.player.SetNetworkBlocked(false);
             var initial=s.Capture();var carry=s.hand.GetComponent<CarryPresentation>();
             string folder="Logs/HeldSizeReview/"+Screen.width+"x"+Screen.height;Directory.CreateDirectory(folder);

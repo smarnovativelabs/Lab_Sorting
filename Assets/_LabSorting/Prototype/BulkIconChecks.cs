@@ -12,7 +12,9 @@ namespace LabSorting.Prototype
         static void Check(bool ok,string message){if(!ok)throw new Exception("BULK ICON: "+message);Debug.Log("BULK ICON PASS: "+message);}
         public static IEnumerator Run()
         {
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();var h=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var panel=h.GetComponent<ItemsProgressPanel>();var initial=s.Capture();
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(() => s.StartupReady && !s.player.blocked,"Inventory ready for pickups",75);
+            var h=UnityEngine.Object.FindFirstObjectByType<SortingHUD>();var panel=h.GetComponent<ItemsProgressPanel>();var initial=s.Capture();
             try
             {
                 var types=s.items.Select(i=>i.definition).Distinct().ToArray();Check(types.Length>=DesignerCatalog.BaselineTypes&&types.All(d=>d.icon),"All "+types.Length+" types have icons; missing: "+string.Join(",",types.Where(d=>!d.icon).Select(d=>d.id)));Check(types.Select(d=>d.icon).Distinct().Count()==types.Length,"Each type has its own sprite");

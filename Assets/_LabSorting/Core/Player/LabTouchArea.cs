@@ -64,7 +64,15 @@ namespace LabSorting.Player
             input.SetMove(v);
             if(knob) knob.anchoredPosition=v*radius;
         }
-        public void OnPointerUp(PointerEventData e) { if(e.pointerId!=pointer)return;if(!movement&&session&&!input.blocked&&Time.unscaledTime-touchAt<.28f&&travel<Screen.height*.018f&&Vector2.Distance(touchStart,e.position)<Screen.height*.018f)session.TryTouchPick(e.position);ResetGesture(); }
+        public void OnPointerUp(PointerEventData e)
+        {
+            if (e.pointerId != pointer) return;
+            float tapSlop = Screen.height * .018f;
+            if (!movement && session && !input.blocked && Time.unscaledTime-touchAt < .28f &&
+                travel < tapSlop && Vector2.Distance(touchStart,e.position) < tapSlop)
+                session.TapAt(e.position);
+            ResetGesture();
+        }
         public void OnEndDrag(PointerEventData e) { OnPointerUp(e); }
         void ResetGesture()
         {

@@ -61,7 +61,8 @@ namespace LabSorting.Prototype
         public static IEnumerator Run()
         {
             if(!Application.isPlaying)throw new InvalidOperationException("Carry checks require Play Mode");
-            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();while(!s.Initialized)yield return null;
+            var s=UnityEngine.Object.FindFirstObjectByType<SortingSession>();
+            yield return CurrentGameplayChecks.Until(()=>s.StartupReady && !s.player.blocked,"Lab ready for carry checks",75);
             Directory.CreateDirectory(Folder);File.WriteAllText(Folder+"/checks.txt","");
             var saved=s.Capture();bool persistence=s.persistence;string saveName=s.saveName;
             var carry=s.hand.GetComponent<CarryPresentation>();var sizes=UnityEngine.Object.FindFirstObjectByType<ControlSizes>();float controls=sizes.ActionScale;

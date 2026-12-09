@@ -7,7 +7,14 @@ namespace LabSorting.Sorting
         Tween completionFloat;
         GameObject completionVisual;
         bool completionVisualEnabled;
-        public bool CompletionFloating => completionFloat!=null && completionFloat.IsActive();
+        internal bool RackWaveActive { get; private set; }
+        public bool CompletionFloating => RackWaveActive || (completionFloat!=null && completionFloat.IsActive());
+        internal void BeginRackWave()
+        {
+            ClearShine(); Highlight(false);
+            RackWaveActive=true; visual.enabled=false;
+            VisualChanged?.Invoke();
+        }
 
         // A render-only copy leaves the authoritative mesh transform, collider and save pose untouched.
         public void PlayCompletionFloat(float delay,float height)
@@ -35,6 +42,12 @@ namespace LabSorting.Sorting
         }
         public void StopCompletionFloat()
         {
+            if (RackWaveActive)
+            {
+                RackWaveActive=false;
+                if(visual) visual.enabled=true;
+                VisualChanged?.Invoke();
+            }
             var tween=completionFloat;completionFloat=null;tween?.Kill();
             if(completionVisual){completionVisual.SetActive(false);Destroy(completionVisual);completionVisual=null;if(visual)visual.enabled=completionVisualEnabled;VisualChanged?.Invoke();}
         }

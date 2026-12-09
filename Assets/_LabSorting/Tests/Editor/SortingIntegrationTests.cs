@@ -9,6 +9,49 @@ using UnityEngine.TestTools;
 
 public class SortingIntegrationTests
 {
+    [UnityTest, Timeout(180000)] public IEnumerator MainGameplayRackTap()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");
+        PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;
+        EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();
+        Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.RackTapChecks")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Run").Invoke(null,null);
+        yield return new ExitPlayMode();
+    }
+    [UnityTest,Timeout(180000)] public IEnumerator MainGameplayRackSigns()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity");
+        PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;
+        EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();
+        Assert.AreEqual("Assets/Scenes/Lab_Sorting.unity",UnityEngine.SceneManagement.SceneManager.GetActiveScene().path);
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.RackSignReview")).First(t=>t!=null);
+        var ready=type.GetMethod("CanStage");
+        float deadline=Time.realtimeSinceStartup+75;
+        while (!(bool)ready.Invoke(null,null) && Time.realtimeSinceStartup<deadline) yield return null;
+        Assert.IsTrue((bool)ready.Invoke(null,null),"Production lab ready for rack sign checks");
+        yield return RackSignPreviewTests.CaptureViews(Activator.CreateInstance(type),"Logs/MainRackSigns");
+        yield return new ExitPlayMode();
+    }
+    [UnityTest,Timeout(360000)] public IEnumerator SlotShineOpenLowAndCompletion()
+    {
+        const string key="LabSorting.GraphicsQuality";
+        bool hadQuality=PlayerPrefs.HasKey(key); int previousQuality=PlayerPrefs.GetInt(key);
+        testFlowCleanup=()=>{if(hadQuality)PlayerPrefs.SetInt(key,previousQuality);else PlayerPrefs.DeleteKey(key); PlayerPrefs.Save();};
+        PlayerPrefs.SetInt(key,1); // LabQuality.Low
+        EditorSceneManager.OpenScene("Assets/Scenes/Lab_Sorting.unity"); PrepareDesignerSession();
+        EditorSettings.enterPlayModeOptionsEnabled=true;
+        EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
+        yield return EnterPreparedPlayMode();
+        Application.runInBackground=true;
+        var type=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Editor.SlotShineCapture")).First(t=>t!=null);
+        yield return (IEnumerator)type.GetMethod("Run").Invoke(null,null);
+        yield return new ExitPlayMode();
+    }
     [UnityTest,Timeout(600000)] public IEnumerator StartupLanguageScenarios()
     {
         bool hadLanguage=PlayerPrefs.HasKey("Lab.Language");string previousLanguage=PlayerPrefs.GetString("Lab.Language");
@@ -767,7 +810,13 @@ public class SortingIntegrationTests
         }
         finally {UnityEngine.SceneManagement.SceneManager.sceneLoaded-=loaded;}
     }
-      [UnityTest,Timeout(180000)] public IEnumerator CompleteFirstLaunchFlow()
+    [UnityTest,Timeout(180000)] public IEnumerator CompleteFirstLaunchFlow() => RunFirstLaunchFlow(false);
+
+    [UnityTest,Timeout(1200000)] public IEnumerator MainMenuThroughFullLabCompletion() => RunFirstLaunchFlow(true);
+
+    [UnityTest,Timeout(360000)] public IEnumerator MainMenuPanelGallery() => RunFirstLaunchFlow(false, true);
+
+    IEnumerator RunFirstLaunchFlow(bool sortEntireLab, bool gallery = false)
       {
           EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");EditorSettings.enterPlayModeOptionsEnabled=true;EditorSettings.enterPlayModeOptions=EnterPlayModeOptions.DisableDomainReload;
           var helper=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Prototype.FirstLaunchFlowChecks")).First(t=>t!=null);
@@ -778,11 +827,15 @@ public class SortingIntegrationTests
           try
           {
               yield return EnterPreparedPlayMode();Application.runInBackground=true;yield return null;
+              if (gallery) yield return (IEnumerator)helper.GetMethod("CaptureView").Invoke(null,new object[]{"Loading"});
               var networkType=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("LabSorting.Services.InternetConnectivity")).First(t=>t!=null);
               var network=(MonoBehaviour)UnityEngine.Object.FindFirstObjectByType(networkType);network.enabled=false;networkType.GetProperty("IsReady").SetValue(network,true);networkType.GetMethod("SetStatus",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(network,new[]{Enum.Parse(networkType.GetProperty("Status").PropertyType,"Online")});
               float deadline=Time.realtimeSinceStartup+45;while(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!="Assets/Scenes/Lab_Sorting.unity"&&Time.realtimeSinceStartup<deadline)yield return null;
               Assert.AreEqual("Assets/Scenes/Lab_Sorting.unity",UnityEngine.SceneManagement.SceneManager.GetActiveScene().path);
-              yield return (IEnumerator)helper.GetMethod("Run").Invoke(null,null);yield return new ExitPlayMode();
+              yield return (IEnumerator)helper.GetMethod(sortEntireLab || gallery ? "StartSorting" : "Run").Invoke(null,null);
+              if (gallery) yield return (IEnumerator)helper.GetMethod("CapturePanelGallery").Invoke(null,null);
+              if (sortEntireLab) yield return (IEnumerator)helper.GetMethod("FinishLab").Invoke(null,null);
+              yield return new ExitPlayMode();
           }
           finally{UnityEngine.SceneManagement.SceneManager.sceneLoaded-=loaded;helper.GetMethod("Cleanup").Invoke(null,null);}
       }
